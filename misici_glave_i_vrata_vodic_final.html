@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mišići glave i vrata (musculi capitis et colli) — Interaktivni anatomski vodič</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f1f6f8;
+      --card: #ffffff;
+      --surface: #f7fafb;
+      --ink: #172730;
+      --muted: #4b616c;
+      --border: #d2e0e4;
+      --primary: #0f7c8a;
+      --primary-dark: #0a5560;
+      --nav-bg: #132229;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0c161b;
+      --card: #142229;
+      --surface: #1a2c34;
+      --ink: #e8f1f3;
+      --muted: #9eb3bc;
+      --border: #2a4049;
+      --primary: #4fb8c6;
+      --primary-dark: #bfe6eb;
+      --nav-bg: #081014;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+    }
+    .surface {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .muted { color: var(--muted); }
+    .latin { font-style: italic; font-weight: 600; }
+
+    /* Interactive SVG parts */
+    .svg-part {
+      cursor: pointer;
+      transition: opacity 0.2s ease, filter 0.16s ease, stroke-width 0.16s ease, fill 0.2s ease;
+    }
+    .svg-part:hover {
+      filter: brightness(1.08) drop-shadow(0 0 5px rgba(15, 124, 138, 0.5));
+    }
+    .svg-part.active-part {
+      stroke: #0f172a !important;
+      stroke-width: 2.8px !important;
+      filter: brightness(1.12) drop-shadow(0 0 7px rgba(15, 124, 138, 0.85));
+    }
+    [data-theme="dark"] .svg-part.active-part {
+      stroke: #ffffff !important;
+    }
+    .svg-dimmed { opacity: 0.12 !important; }
+    .svg-deep-hidden { opacity: 0.04 !important; pointer-events: none; }
+
+    /* Nerve Color Mode */
+    .nerve-mode .svg-part[data-nerve="facialis"] { fill: #e05263 !important; stroke: #881337 !important; }
+    .nerve-mode .svg-part[data-nerve="mandibularis"] { fill: #2563eb !important; stroke: #1e3a8a !important; }
+    .nerve-mode .svg-part[data-nerve="ansa"] { fill: #16a34a !important; stroke: #14532d !important; }
+    .nerve-mode .svg-part[data-nerve="c1"] { fill: #9333ea !important; stroke: #581c87 !important; }
+    .nerve-mode .svg-part[data-nerve="accessorius"] { fill: #f97316 !important; stroke: #7c2d12 !important; }
+    .nerve-mode .svg-part[data-nerve="rami"] { fill: #0d9488 !important; stroke: #134e4a !important; }
+    .nerve-mode .svg-part[data-nerve="phrenicus"] { fill: #eab308 !important; stroke: #854d0e !important; }
+
+    /* Selective Exam Mode */
+    .recall-cell.is-hidden {
+      cursor: pointer;
+      user-select: none;
+      background-color: rgba(15, 124, 138, 0.06);
+    }
+    .recall-cell.is-hidden .recall-inner {
+      filter: blur(6px);
+      opacity: 0.35;
+      pointer-events: none;
+      transition: filter 0.18s ease, opacity 0.18s ease;
+    }
+    .recall-cell.is-revealed {
+      cursor: pointer;
+      box-shadow: inset 3px 0 0 #16a34a;
+    }
+
+    /* Flashcards 3D Flip */
+    .perspective-1000 { perspective: 1000px; }
+    .preserve-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    .backface-hidden { backface-visibility: hidden; }
+
+    .svg-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- LJEPLJIVA GORNJA NAVIGACIJA -->
+  <nav class="sticky top-0 z-50 text-white border-b border-[#2a4049] shadow-md" style="background-color: var(--nav-bg);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-extrabold text-sm sm:text-base tracking-tight">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#4fb8c6]"></span>
+        <span>Mišići glave i vrata</span>
+      </div>
+
+      <div class="flex items-center gap-1 overflow-x-auto text-xs sm:text-sm font-semibold py-0.5">
+        <a href="#prikazi" class="px-2.5 py-1.5 rounded-lg text-[#d2e6ea] hover:bg-[#1e333c] whitespace-nowrap transition">Prikazi</a>
+        <a href="#koncepti" class="px-2.5 py-1.5 rounded-lg text-[#d2e6ea] hover:bg-[#1e333c] whitespace-nowrap transition">Koncepti</a>
+        <a href="#tablica" class="px-2.5 py-1.5 rounded-lg text-[#d2e6ea] hover:bg-[#1e333c] whitespace-nowrap transition">Tablica</a>
+        <a href="#kartice" class="px-2.5 py-1.5 rounded-lg text-[#d2e6ea] hover:bg-[#1e333c] whitespace-nowrap transition">Flashcards</a>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <button onclick="resetEverything()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[#1e333c] border border-[#334e59] text-amber-300 hover:bg-[#2a4551] transition">
+          Resetiraj sve
+        </button>
+        <button id="themeBtn" onclick="toggleTheme()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[#0f7c8a] text-white hover:opacity-90 transition">
+          Tamni prikaz
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-7">
+
+    <!-- HERO -->
+    <header class="card rounded-2xl p-6 sm:p-8 border-t-4 border-t-[#0f7c8a] shadow-sm">
+      <div class="inline-block text-xs font-bold uppercase tracking-wider text-[#0f7c8a] bg-[#e3f1f3] px-3 py-1 rounded-full mb-3">
+        1. Pars cranialis &amp; 2. Pars cervicalis systematis muscularis
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-2">
+        Mišići glave i vrata (<span class="latin">musculi capitis et colli</span>)
+      </h1>
+      <p class="text-sm sm:text-base muted max-w-4xl leading-relaxed">
+        Interaktivni anatomski vodič za svih <strong>44 mišića</strong> (28 glava + 16 vrat), s tri slojevita i potpuno odvojena SVG prikaza, izolacijom skupina, bojanjem prema inervaciji, dopunskim pojmovima iz PDF skripte (<span class="latin">plexus cervicalis</span>, mehanika mimičnih, biomehanika SCM-a, <span class="latin">m. omohyoideus</span>), tablicom s miješanjem redoslijeda i selektivnim ispitnim modom te proširenim karticama za učenje.
+      </p>
+    </header>
+
+    <!-- SEKCIJA 0: ISPRAVLJENE GREŠKE IZ PDF SKRIPTE -->
+    <section id="errata" class="card rounded-2xl p-5 sm:p-6 border-l-4 border-l-amber-500 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+          Sekcija 0: Ispravljene greške iz PDF skripte
+        </h2>
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">Verificirano</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs sm:text-sm">
+        <div class="surface rounded-xl p-3">
+          <strong>1. <span class="latin">m. procerus</span></strong> = sinonim za <span class="latin">m. depressor glabellae</span> (zaseban od <span class="latin">m. depressor septi nasi</span>).
+        </div>
+        <div class="surface rounded-xl p-3">
+          <strong>2. <span class="latin">m. thyreohyoideus</span>:</strong> inervacija je <strong><span class="latin">r. anterior C1</span></strong> putem <span class="latin">n. hypoglossus</span> (u PDF-u pogrešno navedena <span class="line-through text-rose-600">ansa cervicalis</span>).
+        </div>
+        <div class="surface rounded-xl p-3">
+          <strong>3. <span class="latin">n. phrenicus</span>:</strong> primarno <strong>motorno inervira dijafragmu (ošit)</strong>, a osjetno pleuru, perikard i peritoneum.
+        </div>
+        <div class="surface rounded-xl p-3">
+          <strong>4. <span class="latin">m. sternocleidomastoideus</span>:</strong> uklonjen pogrešno kopirani tekst od mišića uške; inervacija <strong><span class="latin">n. accessorius</span> i <span class="latin">plexus cervicalis</span></strong>.
+        </div>
+        <div class="surface rounded-xl p-3 md:col-span-2">
+          <strong>5. Ispravljeni tipfeleri:</strong> <span class="latin">pars palpebralis</span> (ne <span class="line-through">palepbralis</span>), <span class="latin">ossis temporalis</span> (ne <span class="line-through">osis</span>), <span class="latin">linea mylohyoidea</span> (ne <span class="line-through">mylohioidea</span>), <span class="latin">m. scalenus medius</span> (ne <span class="line-through">media</span>), <span class="latin">linea obliqua mandibulae</span>, <span class="latin">sulcus a. subclaviae</span>, <strong>dojenčadi</strong>.
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKCIJA 1: TRI INTERAKTIVNA SLOJEVITA SVG PRIKAZA -->
+    <section id="prikazi" class="card rounded-2xl p-5 sm:p-8 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--border)] pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0f7c8a]">Sekcija 1 · Anatomski atlas</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Tri interaktivna slojevita SVG prikaza</h2>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="switchDiagram('face', this)" class="diag-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-[#0f7c8a] text-white transition">1. Mimični mišići</button>
+          <button onclick="switchDiagram('mastic', this)" class="diag-tab px-3.5 py-2 rounded-xl text-xs font-bold surface hover:border-[#0f7c8a] transition">2. Mišići žvakači</button>
+          <button onclick="switchDiagram('neck', this)" class="diag-tab px-3.5 py-2 rounded-xl text-xs font-bold surface hover:border-[#0f7c8a] transition">3. Vrat i Plexus cervicalis</button>
+        </div>
+      </div>
+
+      <!-- KONTROLE IZNAD SVG-OVA -->
+      <div class="flex flex-wrap items-center justify-between gap-2 surface rounded-xl p-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="toggleDeepBtn" onclick="toggleDeepLayer()" class="px-3 py-1.5 rounded-lg text-xs font-bold card hover:border-[#0f7c8a] transition">
+            Sakrij duboke mišiće
+          </button>
+          <button id="toggleNerveBtn" onclick="toggleNerveMode()" class="px-3 py-1.5 rounded-lg text-xs font-bold card hover:border-[#0f7c8a] transition">
+            Bojaj prema inervaciji
+          </button>
+        </div>
+        <span class="text-xs muted">Klikni na bilo koji dio sheme za Polazište, Hvatište, Funkciju i Inervaciju.</span>
+      </div>
+
+      <!-- LEGENDA INERVACIJE -->
+      <div id="nerveLegend" class="hidden flex-wrap items-center gap-3 text-xs font-semibold px-3.5 py-2 rounded-xl surface">
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#e05263]"></span> n. facialis</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#2563eb]"></span> n. mandibularis</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#16a34a]"></span> ansa cervicalis</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#9333ea]"></span> r. anterior C1</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#f97316]"></span> n. accessorius</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#0d9488]"></span> rr. anteriores C2–C7</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#eab308]"></span> n. phrenicus</span>
+      </div>
+
+      <!-- PRIKAZ 1: MIMIČNI MIŠIĆI GLAVE (faceSvg) -->
+      <div id="diag-face" class="diag-panel space-y-4">
+        <div class="flex flex-wrap items-center gap-1.5 surface rounded-xl p-2.5">
+          <span class="text-xs font-bold muted mr-1">Izoliraj skupinu:</span>
+          <button onclick="isolateFace('all', this)" class="iso-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0f7c8a] text-white transition">Sve</button>
+          <button onclick="isolateFace('epicranius', this)" class="iso-btn px-3 py-1.5 rounded-lg text-xs font-bold card hover:border-[#0f7c8a] transition">Lubanjski krov</button>
+          <button onclick="isolateFace('vjede', this)" class="iso-btn px-3 py-1.5 rounded-lg text-xs font-bold card hover:border-[#0f7c8a] transition">Oči/Vjeđe</button>
+          <button onclick="isolateFace('nos', this)" class="iso-btn px-3 py-1.5 rounded-lg text-xs font-bold card hover:border-[#0f7c8a] transition">Nos</button>
+          <button onclick="isolateFace('usta', this)" class="iso-btn px-3 py-1.5 rounded-lg text-xs font-bold card hover:border-[#0f7c8a] transition">Usta</button>
+          <button onclick="isolateFace('uska', this)" class="iso-btn px-3 py-1.5 rounded-lg text-xs font-bold card hover:border-[#0f7c8a] transition">Uška</button>
+          <button onclick="isolateFace('platysma', this)" class="iso-btn px-3 py-1.5 rounded-lg text-xs font-bold card hover:border-[#0f7c8a] transition">Platysma</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+          <div class="lg:col-span-2 surface rounded-2xl p-3 svg-scroll flex justify-center">
+            <svg id="faceSvg" viewBox="0 0 680 540" class="w-full min-w-[420px] max-w-[640px] h-auto" aria-label="Mimični mišići glave">
+              <!-- Kontura glave -->
+              <path d="M 340 28 C 228 28, 162 110, 162 216 C 162 325, 212 426, 340 458 C 468 426, 518 325, 518 216 C 518 110, 452 28, 340 28 Z" fill="#f7ebe1" stroke="#c8afa0" stroke-width="2.5"/>
+              <ellipse cx="152" cy="236" rx="18" ry="40" fill="#f1dccc" stroke="#c8afa0" stroke-width="2"/>
+              <ellipse cx="528" cy="236" rx="18" ry="40" fill="#f1dccc" stroke="#c8afa0" stroke-width="2"/>
+
+              <!-- Lubanjski krov -->
+              <g data-fgroup="epicranius">
+                <path class="svg-part" data-id="galea" data-nerve="" d="M 232 68 Q 340 30 448 68 L 434 102 Q 340 80 246 102 Z" fill="#dce7ea" stroke="#6d868f" stroke-width="1.8"/>
+                <path class="svg-part" data-id="frontalis" data-nerve="facialis" d="M 240 102 Q 286 92 334 108 L 330 160 Q 278 148 228 162 Z" fill="#cf5c6e" stroke="#8b2635" stroke-width="1.8"/>
+                <path class="svg-part" data-id="frontalis" data-nerve="facialis" d="M 440 102 Q 394 92 346 108 L 350 160 Q 402 148 452 162 Z" fill="#cf5c6e" stroke="#8b2635" stroke-width="1.8"/>
+                <path class="svg-part" data-id="occipitalis" data-nerve="facialis" d="M 206 80 Q 218 54 244 48 L 250 70 Q 228 76 218 98 Z" fill="#a83244" stroke="#661420" stroke-width="1.5"/>
+                <path class="svg-part" data-id="occipitalis" data-nerve="facialis" d="M 474 80 Q 462 54 436 48 L 430 70 Q 452 76 462 98 Z" fill="#a83244" stroke="#661420" stroke-width="1.5"/>
+                <path class="svg-part" data-id="temporoparietalis" data-nerve="facialis" d="M 166 150 L 208 130 L 210 200 L 170 206 Z" fill="#d97a87" stroke="#8b2635" stroke-width="1.6"/>
+                <path class="svg-part" data-id="temporoparietalis" data-nerve="facialis" d="M 514 150 L 472 130 L 470 200 L 510 206 Z" fill="#d97a87" stroke="#8b2635" stroke-width="1.6"/>
+              </g>
+
+              <!-- Uška -->
+              <g data-fgroup="uska">
+                <path class="svg-part" data-id="aur_sup" data-nerve="facialis" d="M 144 166 L 164 166 L 158 198 L 148 198 Z" fill="#e07b87" stroke="#8b2635" stroke-width="1.5"/>
+                <path class="svg-part" data-id="aur_sup" data-nerve="facialis" d="M 516 166 L 536 166 L 532 198 L 522 198 Z" fill="#e07b87" stroke="#8b2635" stroke-width="1.5"/>
+                <path class="svg-part" data-id="aur_ant" data-nerve="facialis" d="M 174 212 L 194 218 L 178 232 L 164 226 Z" fill="#cf5c6e" stroke="#8b2635" stroke-width="1.5"/>
+                <path class="svg-part" data-id="aur_ant" data-nerve="facialis" d="M 506 212 L 486 218 L 502 232 L 516 226 Z" fill="#cf5c6e" stroke="#8b2635" stroke-width="1.5"/>
+                <path class="svg-part" data-id="aur_post" data-nerve="facialis" d="M 124 232 L 144 228 L 144 248 L 124 244 Z" fill="#a83244" stroke="#661420" stroke-width="1.5"/>
+                <path class="svg-part" data-id="aur_post" data-nerve="facialis" d="M 556 232 L 536 228 L 536 248 L 556 244 Z" fill="#a83244" stroke="#661420" stroke-width="1.5"/>
+              </g>
+
+              <!-- Oči / Vjeđe -->
+              <g data-fgroup="vjede">
+                <ellipse class="svg-part" data-id="orb_oculi_orb" data-nerve="facialis" cx="266" cy="208" rx="58" ry="34" fill="#d9626f" stroke="#8b1e3f" stroke-width="2"/>
+                <ellipse class="svg-part" data-id="orb_oculi_orb" data-nerve="facialis" cx="414" cy="208" rx="58" ry="34" fill="#d9626f" stroke="#8b1e3f" stroke-width="2"/>
+                <ellipse class="svg-part" data-id="orb_oculi_palp" data-nerve="facialis" cx="266" cy="208" rx="37" ry="19" fill="#eb9aa4" stroke="#8b1e3f" stroke-width="1.5"/>
+                <ellipse class="svg-part" data-id="orb_oculi_palp" data-nerve="facialis" cx="414" cy="208" rx="37" ry="19" fill="#eb9aa4" stroke="#8b1e3f" stroke-width="1.5"/>
+                <ellipse cx="266" cy="208" rx="19" ry="8.5" fill="#ffffff" stroke="#8b1e3f" stroke-width="1.2"/>
+                <circle cx="266" cy="208" r="4.5" fill="#172730"/>
+                <ellipse cx="414" cy="208" rx="19" ry="8.5" fill="#ffffff" stroke="#8b1e3f" stroke-width="1.2"/>
+                <circle cx="414" cy="208" r="4.5" fill="#172730"/>
+                <path class="svg-part deep-muscle" data-id="orb_oculi_lac" data-nerve="facialis" d="M 304 201 L 321 198 L 323 218 L 304 215 Z" fill="#3b82f6" stroke="#1e40af" stroke-width="1.5"/>
+                <path class="svg-part deep-muscle" data-id="orb_oculi_lac" data-nerve="facialis" d="M 376 201 L 359 198 L 357 218 L 376 215 Z" fill="#3b82f6" stroke="#1e40af" stroke-width="1.5"/>
+                <path class="svg-part" data-id="procerus" data-nerve="facialis" d="M 326 158 Q 340 154 354 158 L 350 208 Q 340 212 330 208 Z" fill="#a83244" stroke="#661420" stroke-width="1.6"/>
+                <path class="svg-part deep-muscle" data-id="corrugator" data-nerve="facialis" d="M 324 172 Q 294 164 268 162 L 270 174 Q 296 176 324 184 Z" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.4"/>
+                <path class="svg-part deep-muscle" data-id="corrugator" data-nerve="facialis" d="M 356 172 Q 386 164 412 162 L 410 174 Q 384 176 356 184 Z" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.4"/>
+                <path class="svg-part" data-id="dep_supercilii" data-nerve="facialis" d="M 320 190 L 296 172 L 288 182 L 312 200 Z" fill="#b83b4a" stroke="#661420" stroke-width="1.4"/>
+                <path class="svg-part" data-id="dep_supercilii" data-nerve="facialis" d="M 360 190 L 384 172 L 392 182 L 368 200 Z" fill="#b83b4a" stroke="#661420" stroke-width="1.4"/>
+              </g>
+
+              <!-- Nos -->
+              <g data-fgroup="nos">
+                <path class="svg-part" data-id="nasalis_trans" data-nerve="facialis" d="M 314 232 Q 340 222 366 232 L 372 268 Q 340 262 308 268 Z" fill="#c75262" stroke="#7d222e" stroke-width="1.6"/>
+                <path class="svg-part" data-id="nasalis_alar" data-nerve="facialis" d="M 304 270 L 324 272 L 318 294 L 296 286 Z" fill="#e07b87" stroke="#7d222e" stroke-width="1.5"/>
+                <path class="svg-part" data-id="nasalis_alar" data-nerve="facialis" d="M 376 270 L 356 272 L 362 294 L 384 286 Z" fill="#e07b87" stroke="#7d222e" stroke-width="1.5"/>
+                <rect class="svg-part" data-id="dep_septi" data-nerve="facialis" x="331" y="284" width="18" height="24" rx="4" fill="#9c2738" stroke="#590f19" stroke-width="1.4"/>
+                <path class="svg-part" data-id="lev_nasolab" data-nerve="facialis" d="M 306 218 L 316 218 L 294 300 L 284 294 Z" fill="#b83b4a" stroke="#661420" stroke-width="1.4"/>
+                <path class="svg-part" data-id="lev_nasolab" data-nerve="facialis" d="M 374 218 L 364 218 L 386 300 L 396 294 Z" fill="#b83b4a" stroke="#661420" stroke-width="1.4"/>
+              </g>
+
+              <!-- Usta -->
+              <g data-fgroup="usta">
+                <path class="svg-part deep-muscle" data-id="buccinator" data-nerve="facialis" d="M 190 294 Q 225 292 262 316 L 262 360 Q 222 362 190 356 Z" fill="#60a5fa" fill-opacity="0.82" stroke="#1d4ed8" stroke-width="1.7"/>
+                <path class="svg-part deep-muscle" data-id="buccinator" data-nerve="facialis" d="M 490 294 Q 455 292 418 316 L 418 360 Q 458 362 490 356 Z" fill="#60a5fa" fill-opacity="0.82" stroke="#1d4ed8" stroke-width="1.7"/>
+                <g stroke="#1e3a8a" stroke-width="1" stroke-dasharray="2,2" pointer-events="none" class="deep-muscle">
+                  <line x1="202" y1="306" x2="258" y2="352"/><line x1="202" y1="348" x2="258" y2="318"/>
+                  <line x1="478" y1="306" x2="422" y2="352"/><line x1="478" y1="348" x2="422" y2="318"/>
+                </g>
+                <path class="svg-part deep-muscle" data-id="lev_anguli" data-nerve="facialis" d="M 264 268 L 280 268 L 270 334 L 256 334 Z" fill="#2563eb" fill-opacity="0.85" stroke="#1e3a8a" stroke-width="1.4"/>
+                <path class="svg-part deep-muscle" data-id="lev_anguli" data-nerve="facialis" d="M 416 268 L 400 268 L 410 334 L 424 334 Z" fill="#2563eb" fill-opacity="0.85" stroke="#1e3a8a" stroke-width="1.4"/>
+                <path class="svg-part" data-id="lev_labii_sup" data-nerve="facialis" d="M 274 242 L 296 242 L 302 312 L 280 312 Z" fill="#e07b87" stroke="#8b2635" stroke-width="1.5"/>
+                <path class="svg-part" data-id="lev_labii_sup" data-nerve="facialis" d="M 406 242 L 384 242 L 378 312 L 400 312 Z" fill="#e07b87" stroke="#8b2635" stroke-width="1.5"/>
+                <path class="svg-part" data-id="zyg_minor" data-nerve="facialis" d="M 234 246 L 248 242 Q 268 278 282 312 L 268 318 Q 254 282 234 246 Z" fill="#e57a88" stroke="#8b2635" stroke-width="1.6"/>
+                <path class="svg-part" data-id="zyg_minor" data-nerve="facialis" d="M 446 246 L 432 242 Q 412 278 398 312 L 412 318 Q 426 282 446 246 Z" fill="#e57a88" stroke="#8b2635" stroke-width="1.6"/>
+                <path class="svg-part" data-id="zyg_major" data-nerve="facialis" d="M 192 252 L 208 244 Q 238 292 268 336 L 254 344 Q 222 300 192 252 Z" fill="#a82839" stroke="#661420" stroke-width="1.8"/>
+                <path class="svg-part" data-id="zyg_major" data-nerve="facialis" d="M 488 252 L 472 244 Q 442 292 412 336 L 426 344 Q 458 300 488 252 Z" fill="#a82839" stroke="#661420" stroke-width="1.8"/>
+                <path class="svg-part" data-id="risorius" data-nerve="facialis" d="M 176 336 L 258 338 L 258 349 L 176 348 Z" fill="#d97a87" stroke="#8b2635" stroke-width="1.5"/>
+                <path class="svg-part" data-id="risorius" data-nerve="facialis" d="M 504 336 L 422 338 L 422 349 L 504 348 Z" fill="#d97a87" stroke="#8b2635" stroke-width="1.5"/>
+                <ellipse class="svg-part" data-id="orb_oris_lab" data-nerve="facialis" cx="340" cy="342" rx="68" ry="31" fill="#c74052" stroke="#781825" stroke-width="2"/>
+                <ellipse class="svg-part" data-id="orb_oris_marg" data-nerve="facialis" cx="340" cy="342" rx="46" ry="16" fill="#e56072" stroke="#781825" stroke-width="1.6"/>
+                <line x1="298" y1="342" x2="382" y2="342" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" pointer-events="none"/>
+                <path class="svg-part" data-id="dep_anguli" data-nerve="facialis" d="M 262 352 L 230 420 L 274 424 L 270 352 Z" fill="#a83244" stroke="#661420" stroke-width="1.6"/>
+                <path class="svg-part" data-id="dep_anguli" data-nerve="facialis" d="M 418 352 L 450 420 L 406 424 L 410 352 Z" fill="#a83244" stroke="#661420" stroke-width="1.6"/>
+                <path class="svg-part deep-muscle" data-id="dep_labii_inf" data-nerve="facialis" d="M 278 368 L 316 368 L 308 428 L 276 424 Z" fill="#3b82f6" fill-opacity="0.82" stroke="#1d4ed8" stroke-width="1.5"/>
+                <path class="svg-part deep-muscle" data-id="dep_labii_inf" data-nerve="facialis" d="M 402 368 L 364 368 L 372 428 L 404 424 Z" fill="#3b82f6" fill-opacity="0.82" stroke="#1d4ed8" stroke-width="1.5"/>
+                <path class="svg-part deep-muscle" data-id="mentalis" data-nerve="facialis" d="M 320 378 L 360 378 L 356 438 L 324 438 Z" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.6"/>
+                <circle class="svg-part" data-id="modiolus" data-nerve="" cx="264" cy="342" r="9.5" fill="#facc15" stroke="#854d0e" stroke-width="2.5"/>
+                <circle class="svg-part" data-id="modiolus" data-nerve="" cx="416" cy="342" r="9.5" fill="#facc15" stroke="#854d0e" stroke-width="2.5"/>
+              </g>
+
+              <!-- Platysma -->
+              <g data-fgroup="platysma">
+                <path class="svg-part" data-id="platysma" data-nerve="facialis" d="M 232 430 L 312 450 L 302 512 L 185 512 Z" fill="#b86e00" fill-opacity="0.82" stroke="#784500" stroke-width="1.8"/>
+                <path class="svg-part" data-id="platysma" data-nerve="facialis" d="M 448 430 L 368 450 L 378 512 L 495 512 Z" fill="#b86e00" fill-opacity="0.82" stroke="#784500" stroke-width="1.8"/>
+              </g>
+
+              <g font-size="10" font-weight="700" fill="#172730" pointer-events="none">
+                <text x="340" y="64" text-anchor="middle">Galea aponeurotica</text>
+                <text x="340" y="134" text-anchor="middle" fill="#fff">Venter frontalis</text>
+                <text x="108" y="256" text-anchor="end">M. zyg. major</text>
+                <line x1="112" y1="252" x2="196" y2="252" stroke="#4b616c" stroke-width="1.1"/>
+                <text x="572" y="246">M. zyg. minor</text>
+                <line x1="444" y1="244" x2="566" y2="244" stroke="#4b616c" stroke-width="1.1"/>
+                <text x="572" y="344" fill="#854d0e">Modiolus (7)</text>
+                <line x1="428" y1="342" x2="566" y2="342" stroke="#854d0e" stroke-dasharray="3,2"/>
+                <text x="340" y="532" text-anchor="middle" fill="#4b616c">Plavo = duboki mišići • Žuto = modiolus (20 mm lateralno od kuta usana)</text>
+              </g>
+            </svg>
+          </div>
+          <div class="surface border-l-4 border-l-[#0f7c8a] rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span id="fGroup" class="text-xs font-bold uppercase tracking-wider text-[#0f7c8a]">Mimični mišići</span>
+              <span id="fNerve" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#e3f1f3] text-[#0a5560]">n. facialis</span>
+            </div>
+            <h3 id="fTitle" class="text-lg font-extrabold italic">Klikni na mišić na shemi</h3>
+            <div class="text-xs sm:text-sm space-y-2">
+              <div><strong class="text-[#0f7c8a]">Polazište (Origo):</strong> <span id="fOrigo" class="muted">Odaberi bilo koji mišić na prikazu.</span></div>
+              <div><strong class="text-[#16a34a]">Hvatište (Insertio):</strong> <span id="fInsertio" class="muted">—</span></div>
+              <div><strong class="text-[#b86e00]">Funkcija:</strong> <span id="fFunc" class="muted">—</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRIKAZ 2: MIŠIĆI ŽVAKAČI I TM ZGLOB (masticatorySvg) -->
+      <div id="diag-mastic" class="diag-panel hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+          <div class="lg:col-span-2 surface rounded-2xl p-3 svg-scroll flex justify-center">
+            <svg id="masticatorySvg" viewBox="0 0 640 440" class="w-full min-w-[420px] max-w-[600px] h-auto" aria-label="Mišići žvakači i temporomandibularni zglob">
+              <path d="M 165 112 C 185 35, 355 25, 438 86 C 500 132, 505 220, 462 282 L 430 286 L 420 344 L 342 355 L 295 388 L 190 382 L 170 330 L 148 276 L 134 236 Z" fill="#f7ebe1" stroke="#c8afa0" stroke-width="2.5"/>
+              <path class="svg-part" data-id="temporalis" data-nerve="mandibularis" d="M 222 112 C 272 64, 398 70, 442 148 C 430 194, 352 220, 264 220 L 254 260 L 228 254 L 224 192 Z" fill="#cf5c6e" stroke="#8b2635" stroke-width="2"/>
+              <path class="svg-part deep-muscle" data-id="pteryg_lat" data-nerve="mandibularis" d="M 272 216 L 368 208 L 370 223 L 272 226 Z" fill="#2563eb" fill-opacity="0.92" stroke="#1e40af" stroke-width="1.6"/>
+              <path class="svg-part deep-muscle" data-id="pteryg_lat" data-nerve="mandibularis" d="M 272 229 L 368 226 L 370 242 L 272 239 Z" fill="#3b82f6" fill-opacity="0.92" stroke="#1e40af" stroke-width="1.6"/>
+              <path class="svg-part deep-muscle" data-id="pteryg_med" data-nerve="mandibularis" d="M 282 244 L 340 244 L 360 348 L 296 342 Z" fill="#60a5fa" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="1.8"/>
+              <path d="M 374 216 L 390 216 L 388 334 C 386 360, 360 374, 322 376 L 202 376 L 192 332 L 230 332 L 240 250 L 260 250 L 266 328 L 330 328 L 348 228 Z" fill="#ece3d0" fill-opacity="0.72" stroke="#8d7b51" stroke-width="2.2"/>
+              <circle class="svg-part" data-id="fovea" data-nerve="" cx="370" cy="234" r="5.5" fill="#10b981" stroke="#065f46" stroke-width="1.5"/>
+              <ellipse class="svg-part" data-id="tmj" data-nerve="" cx="380" cy="214" rx="20" ry="12" fill="#facc15" stroke="#854d0e" stroke-width="2"/>
+              <path d="M 364 213 Q 380 206 396 213 Q 380 219 364 213 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="1" pointer-events="none"/>
+              <rect x="206" y="200" width="170" height="17" rx="6" fill="#e5d9b6" stroke="#8d7b51" stroke-width="1.8" fill-opacity="0.93"/>
+              <path class="svg-part" data-id="masseter_sup" data-nerve="mandibularis" d="M 232 217 L 290 217 L 326 352 L 272 352 Z" fill="#a82839" fill-opacity="0.88" stroke="#661420" stroke-width="2"/>
+              <path class="svg-part deep-muscle" data-id="masseter_prof" data-nerve="mandibularis" d="M 292 217 L 334 217 L 360 346 L 327 350 Z" fill="#7c1d2c" fill-opacity="0.9" stroke="#450a14" stroke-width="1.8"/>
+              <g stroke="#fff" stroke-width="1.6" stroke-dasharray="3,2" pointer-events="none">
+                <line x1="258" y1="226" x2="298" y2="340"/>
+                <line x1="316" y1="226" x2="342" y2="336"/>
+                <line x1="268" y1="126" x2="246" y2="202"/>
+                <line x1="398" y1="142" x2="270" y2="196"/>
+              </g>
+              <g font-size="10.5" font-weight="700" fill="#172730" pointer-events="none">
+                <text x="342" y="138" text-anchor="middle" fill="#fff">M. temporalis</text>
+                <text x="424" y="210" fill="#854d0e">TM zglob + discus</text>
+                <text x="424" y="236" fill="#065f46">Fovea pterygoidea</text>
+                <text x="424" y="266" fill="#1d4ed8">M. pterygoideus lateralis</text>
+                <text x="424" y="312" fill="#1d4ed8">M. pterygoideus medialis</text>
+                <text x="116" y="286" text-anchor="end" fill="#8b2635">M. masseter</text>
+                <text x="116" y="302" text-anchor="end" font-size="9" fill="#4b616c">(sup. ↓↘ | prof. ↓↙)</text>
+                <text x="320" y="420" text-anchor="middle" fill="#4b616c">Isprekidane linije prikazuju stvarni smjer vlakana</text>
+              </g>
+            </svg>
+          </div>
+          <div class="surface border-l-4 border-l-[#2563eb] rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span id="mGroup" class="text-xs font-bold uppercase tracking-wider text-[#2563eb]">Mišići žvakači</span>
+              <span id="mNerve" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900">n. mandibularis</span>
+            </div>
+            <h3 id="mTitle" class="text-lg font-extrabold italic">Klikni na mišić na shemi</h3>
+            <div class="text-xs sm:text-sm space-y-2">
+              <div><strong class="text-[#0f7c8a]">Polazište (Origo):</strong> <span id="mOrigo" class="muted">Odaberi mišić, fovea pterygoidea ili TM zglob.</span></div>
+              <div><strong class="text-[#16a34a]">Hvatište (Insertio):</strong> <span id="mInsertio" class="muted">—</span></div>
+              <div><strong class="text-[#b86e00]">Funkcija:</strong> <span id="mFunc" class="muted">—</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRIKAZ 3: MIŠIĆI VRATA I PLEXUS CERVICALIS (neckSvg) -->
+      <div id="diag-neck" class="diag-panel hidden space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+          <div class="lg:col-span-2 surface rounded-2xl p-3 svg-scroll flex justify-center">
+            <svg id="neckSvg" viewBox="0 0 680 460" class="w-full min-w-[440px] max-w-[640px] h-auto" aria-label="Mišići vrata i plexus cervicalis">
+              <path d="M 225 36 L 455 36 L 465 312 L 605 390 L 75 390 L 215 312 Z" fill="#f7ebe1" stroke="#c8afa0" stroke-width="2.5"/>
+              <path d="M 225 36 Q 340 80 455 36" fill="#ece3d0" stroke="#a69570" stroke-width="2"/>
+              <rect x="312" y="340" width="56" height="60" rx="6" fill="#e5d9b6" stroke="#8d7b51" stroke-width="2"/>
+              <line x1="145" y1="360" x2="312" y2="360" stroke="#c2b086" stroke-width="11" stroke-linecap="round"/>
+              <line x1="368" y1="360" x2="535" y2="360" stroke="#c2b086" stroke-width="11" stroke-linecap="round"/>
+              <rect x="280" y="148" width="120" height="15" rx="7" fill="#e5d9b6" stroke="#8d7b51" stroke-width="2"/>
+              <path d="M 312 206 L 368 206 L 358 236 L 322 236 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="1.8"/>
+
+              <!-- Suprahioidni -->
+              <path class="svg-part" data-id="mylohyoideus" data-nerve="mandibularis" d="M 262 72 Q 340 86 418 72 L 388 148 L 292 148 Z" fill="#e8949e" stroke="#8b2635" stroke-width="1.4"/>
+              <path class="svg-part" data-id="geniohyoideus" data-nerve="c1" d="M 328 72 L 352 72 L 350 148 L 330 148 Z" fill="#9333ea" stroke="#581c87" stroke-width="1.3"/>
+              <path class="svg-part" data-id="digastricus" data-nerve="mandibularis" d="M 306 76 L 322 76 L 312 144 L 296 144 Z" fill="#c74052" stroke="#661420" stroke-width="1.5"/>
+              <path class="svg-part" data-id="digastricus" data-nerve="facialis" d="M 222 72 L 238 68 L 298 142 L 284 146 Z" fill="#b83b4a" stroke="#661420" stroke-width="1.5"/>
+              <rect class="svg-part" data-id="digastricus" data-nerve="" x="292" y="141" width="22" height="7" rx="3" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+              <path class="svg-part" data-id="stylohyoideus" data-nerve="facialis" d="M 438 72 L 452 72 L 400 148 L 386 148 Z" fill="#a82839" stroke="#661420" stroke-width="1.4"/>
+
+              <!-- Infrahioidni -->
+              <rect class="svg-part deep-muscle" data-id="thyreohyoideus" data-nerve="c1" x="318" y="163" width="18" height="43" rx="3" fill="#9333ea" stroke="#581c87" stroke-width="1.4"/>
+              <rect class="svg-part deep-muscle" data-id="thyreohyoideus" data-nerve="c1" x="344" y="163" width="18" height="43" rx="3" fill="#9333ea" stroke="#581c87" stroke-width="1.4"/>
+              <path class="svg-part deep-muscle" data-id="sternothyreoideus" data-nerve="ansa" d="M 318 236 L 336 236 L 334 340 L 314 340 Z" fill="#16a34a" stroke="#14532d" stroke-width="1.4"/>
+              <path class="svg-part deep-muscle" data-id="sternothyreoideus" data-nerve="ansa" d="M 344 236 L 362 236 L 366 340 L 346 340 Z" fill="#16a34a" stroke="#14532d" stroke-width="1.4"/>
+              <path class="svg-part" data-id="sternohyoideus" data-nerve="ansa" d="M 294 163 L 310 163 L 308 340 L 292 340 Z" fill="#d9626f" stroke="#8b2635" stroke-width="1.5"/>
+              <path class="svg-part" data-id="sternohyoideus" data-nerve="ansa" d="M 370 163 L 386 163 L 388 340 L 372 340 Z" fill="#d9626f" stroke="#8b2635" stroke-width="1.5"/>
+              <path class="svg-part" data-id="omohyoideus" data-nerve="ansa" d="M 282 163 L 292 163 L 254 274 L 242 268 Z" fill="#e07b87" stroke="#8b2635" stroke-width="1.5"/>
+              <rect class="svg-part" data-id="omohyoideus" data-nerve="" x="236" y="268" width="18" height="10" rx="3" transform="rotate(-30 245 273)" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
+              <path class="svg-part" data-id="omohyoideus" data-nerve="ansa" d="M 238 278 L 248 288 L 160 356 L 150 344 Z" fill="#e07b87" stroke="#8b2635" stroke-width="1.5"/>
+
+              <!-- SCM -->
+              <path class="svg-part" data-id="scm" data-nerve="accessorius" d="M 480 86 L 446 78 L 372 348 L 418 348 Z" fill="#f97316" stroke="#7c2d12" stroke-width="2" fill-opacity="0.9"/>
+
+              <!-- Skaleni -->
+              <path class="svg-part deep-muscle" data-id="scalenus_ant" data-nerve="rami" d="M 194 214 L 214 214 L 208 344 L 180 344 Z" fill="#0d9488" stroke="#134e4a" stroke-width="1.5"/>
+              <path class="svg-part deep-muscle" data-id="scalenus_med" data-nerve="rami" d="M 172 220 L 192 220 L 172 344 L 146 344 Z" fill="#14b8a6" stroke="#134e4a" stroke-width="1.5"/>
+              <path class="svg-part deep-muscle" data-id="scalenus_post" data-nerve="rami" d="M 150 250 L 170 250 L 140 344 L 116 344 Z" fill="#2dd4bf" stroke="#134e4a" stroke-width="1.5"/>
+
+              <!-- N. phrenicus na prednjoj strani m. scalenus anterior -->
+              <g class="svg-part" data-id="phrenicus" data-nerve="phrenicus">
+                <line x1="202" y1="168" x2="196" y2="352" stroke="#eab308" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="202" cy="184" r="7" fill="#facc15" stroke="#854d0e" stroke-width="2"/>
+              </g>
+
+              <!-- Zasebno razdvojeni prevertebralni mišići -->
+              <g class="deep-muscle">
+                <rect class="svg-part" data-id="rectus_ant" data-nerve="c1" x="458" y="88" width="22" height="26" rx="4" fill="#9333ea" stroke="#581c87" stroke-width="1.4"/>
+                <rect class="svg-part" data-id="rectus_lat" data-nerve="c1" x="484" y="88" width="20" height="26" rx="4" fill="#a855f7" stroke="#581c87" stroke-width="1.4"/>
+                <rect class="svg-part" data-id="longus_cap" data-nerve="rami" x="458" y="120" width="26" height="58" rx="4" fill="#0d9488" stroke="#134e4a" stroke-width="1.4"/>
+                <rect class="svg-part" data-id="longus_colli" data-nerve="rami" x="458" y="184" width="26" height="84" rx="4" fill="#0f766e" stroke="#134e4a" stroke-width="1.4"/>
+              </g>
+
+              <g font-size="9.5" font-weight="700" fill="#172730" pointer-events="none">
+                <text x="148" y="96" text-anchor="end">M. digastricus (+ tetiva)</text>
+                <text x="148" y="140" text-anchor="end">M. omohyoideus (+ tetiva)</text>
+                <text x="180" y="184" text-anchor="end" fill="#854d0e">N. phrenicus</text>
+                <text x="108" y="318" text-anchor="end" fill="#0f766e">Mm. scaleni</text>
+                <text x="514" y="102" fill="#581c87">M. rectus capitis ant./lat.</text>
+                <text x="492" y="154" fill="#134e4a">M. longus capitis</text>
+                <text x="492" y="232" fill="#134e4a">M. longus colli</text>
+                <text x="446" y="318" fill="#9a3412">SCM</text>
+                <text x="340" y="424" text-anchor="middle" fill="#4b616c">Bijeli pravokutnici = intermedijarne tetive • N. phrenicus leži na m. scalenus anterior</text>
+              </g>
+            </svg>
+          </div>
+          <div class="surface border-l-4 border-l-[#0f7c8a] rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span id="nGroup" class="text-xs font-bold uppercase tracking-wider text-[#0f7c8a]">Mišići vrata</span>
+              <span id="nNerve" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#e3f1f3] text-[#0a5560]">Inervacija</span>
+            </div>
+            <h3 id="nTitle" class="text-lg font-extrabold italic">Klikni na mišić na shemi</h3>
+            <div class="text-xs sm:text-sm space-y-2">
+              <div><strong class="text-[#0f7c8a]">Polazište (Origo):</strong> <span id="nOrigo" class="muted">Odaberi bilo koji mišić vrata ili n. phrenicus.</span></div>
+              <div><strong class="text-[#16a34a]">Hvatište (Insertio):</strong> <span id="nInsertio" class="muted">—</span></div>
+              <div><strong class="text-[#b86e00]">Funkcija:</strong> <span id="nFunc" class="muted">—</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="surface rounded-xl p-3.5 text-xs sm:text-sm">
+            <strong class="text-[#0f7c8a]">Submandibularni trokut</strong>
+            <p class="muted mt-1">Donji rub mandibule te <span class="latin">venter anterior</span> i <span class="latin">venter posterior m. digastrici</span>.</p>
+          </div>
+          <div class="surface rounded-xl p-3.5 text-xs sm:text-sm">
+            <strong class="text-[#0f7c8a]">Karotidni trokut</strong>
+            <p class="muted mt-1"><span class="latin">M. sternocleidomastoideus</span>, <span class="latin">venter superior m. omohyoidei</span> i <span class="latin">venter posterior m. digastrici</span>.</p>
+          </div>
+          <div class="surface rounded-xl p-3.5 text-xs sm:text-sm">
+            <strong class="text-[#0f7c8a]">Posteriorni (stražnji) trokut</strong>
+            <p class="muted mt-1">Iza <span class="latin">m. sternocleidomastoideus</span>, iznad ključne kosti; sadrži <span class="latin">mm. scaleni</span> i <span class="latin">plexus cervicalis</span>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKCIJA 2: KLJUČNI KONCEPTI I KLINIČKE NAPOMENE -->
+    <section id="koncepti" class="card rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
+      <div class="border-b border-[var(--border)] pb-3">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#0f7c8a]">Sekcija 2 · Sinteza i klinika</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Ključni koncepti i kliničke napomene</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+        <div class="surface rounded-xl p-4 border-l-4 border-l-[#e05263]">
+          <h3 class="font-bold uppercase tracking-wide text-[#e05263] mb-1.5">Modiolus (7 mišića)</h3>
+          <p class="muted leading-relaxed">
+            Vezivno-mišićno čvorište 20 mm lateralno od kuta usana. Završava 7 mišića: <span class="latin">m. zygomaticus major, platysma (pars modiolaris), m. orbicularis oris (pars marginalis), m. levator anguli oris, m. depressor labii inferioris, m. depressor anguli oris, m. risorius</span>.
+          </p>
+        </div>
+        <div class="surface rounded-xl p-4 border-l-4 border-l-[#2563eb]">
+          <h3 class="font-bold uppercase tracking-wide text-[#2563eb] mb-1.5">Elevacija / Propulzija / Retropulzija / Didukcija</h3>
+          <p class="muted leading-relaxed">
+            <strong>Elevacija:</strong> masseter, temporalis, pterygoideus medialis. <strong>Propulzija:</strong> pterygoideus lateralis (obostrano) + medialis + masseter sup. <strong>Retropulzija:</strong> stražnja vlakna temporalis + masseter profunda. <strong>Didukcija:</strong> jednostrani pterygoideus lateralis.
+          </p>
+        </div>
+        <div class="surface rounded-xl p-4 border-l-4 border-l-[#16a34a]">
+          <h3 class="font-bold uppercase tracking-wide text-[#16a34a] mb-1.5">Ansa cervicalis (C1–C3)</h3>
+          <p class="muted leading-relaxed">
+            Inervira <span class="latin">m. sternohyoideus, m. sternothyreoideus</span> i <span class="latin">m. omohyoideus</span>. Iznimka je <span class="latin">m. thyreohyoideus</span> kojeg inervira <strong><span class="latin">r. anterior C1</span></strong> putem <span class="latin">n. hypoglossus</span>.
+          </p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+        <div class="rounded-xl p-3.5 bg-rose-500/10 border border-rose-500/25">
+          <strong>Pareza <span class="latin">n. facialis</span>:</strong> nemogućnost zatvaranja oka, izravnane bore čela, spušten kut usana i zaostajanje hrane u obrazu (<span class="latin">m. buccinator</span>).
+        </div>
+        <div class="rounded-xl p-3.5 bg-blue-500/10 border border-blue-500/25">
+          <strong>Bruksizam:</strong> tenzija i hipertrofija <span class="latin">m. masseter</span> i <span class="latin">m. temporalis</span> s bolovima u TM zglobu.
+        </div>
+        <div class="rounded-xl p-3.5 bg-amber-500/10 border border-amber-500/25">
+          <strong>Ozljeda <span class="latin">n. phrenicus</span>:</strong> paraliza i podizanje istostrane kupole dijafragme (ošita).
+        </div>
+      </div>
+
+      <!-- NOVE DOPUNE IZ PDF-a: Podjela glave, mehanika mimičnih, SCM biomehanika, m. omohyoideus i Plexus cervicalis -->
+      <div class="pt-4 border-t border-[var(--border)] space-y-4">
+        <h3 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-[#0f7c8a]"></span>
+          Dopunski anatomski pojmovi iz PDF skripte
+        </h3>
+
+        <!-- 1. Svih 7 skupina mišića glave -->
+        <div class="surface rounded-xl p-4 text-xs sm:text-sm">
+          <h4 class="font-bold uppercase tracking-wide text-[#0f7c8a] mb-2">1.1. Potpuna podjela mišića glave (7 skupina)</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 muted">
+            <div class="card rounded-lg p-2.5"><strong>a)</strong> Vanjski mišići očne jabučice (<span class="latin">mm. externi bulbi oculi</span>)</div>
+            <div class="card rounded-lg p-2.5 border-l-2 border-l-[#0f7c8a]"><strong>b)</strong> Površinski mišići glave (<span class="latin">mm. superficiales capitis</span>: <span class="latin">m. epicranius, mm. faciales, mm. auriculares externi</span>) ✓</div>
+            <div class="card rounded-lg p-2.5"><strong>c)</strong> Unutarnji mišići uške (<span class="latin">mm. auriculares interni</span>)</div>
+            <div class="card rounded-lg p-2.5"><strong>d)</strong> Mišići slušnih koščica (<span class="latin">mm. ossiculorum auditus</span>)</div>
+            <div class="card rounded-lg p-2.5 border-l-2 border-l-[#2563eb]"><strong>e)</strong> Mišići žvakači (<span class="latin">mm. masticatorii</span>) ✓</div>
+            <div class="card rounded-lg p-2.5"><strong>f)</strong> Mišići jezika (<span class="latin">mm. linguae</span>)</div>
+            <div class="card rounded-lg p-2.5"><strong>g)</strong> Mišići mekog nepca (<span class="latin">mm. palati mollis</span>)</div>
+          </div>
+        </div>
+
+        <!-- 2. Slojevi/mehanika mimičnih, SCM biomehanika i m. omohyoideus -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="surface rounded-xl p-4 border-l-4 border-l-[#e05263]">
+            <h4 class="font-bold uppercase tracking-wide text-[#e05263] mb-1.5">Mehanika i slojevi mimičnih mišića</h4>
+            <ul class="muted space-y-1.5 list-disc list-inside leading-relaxed">
+              <li>Smješteni su pretežno u <strong>površinskom mišićno-aponeurotičnom sloju (3. sloj u građi lica)</strong>.</li>
+              <li>Pružaju se okomito od kosti do dermisa; <strong>bore na koži uvijek nastaju okomito na smjer mišićnih vlakana</strong>.</li>
+              <li><strong><span class="latin">M. orbicularis oculi</span>:</strong> gornja vlakna se spajaju s <span class="latin">m. occipitofrontalis, m. corrugator supercilii</span> i <span class="latin">m. depressor supercilii</span>, a donja/medijalna s <span class="latin">m. levator labii superioris</span> i <span class="latin">m. zygomaticus minor</span>.</li>
+            </ul>
+          </div>
+
+          <div class="surface rounded-xl p-4 border-l-4 border-l-[#f97316]">
+            <h4 class="font-bold uppercase tracking-wide text-[#f97316] mb-1.5">SCM: uspravni vs. ležeći položaj</h4>
+            <ul class="muted space-y-1.5 list-disc list-inside leading-relaxed">
+              <li><strong>Uspravni stav:</strong> vlakna leže iza osi <span class="latin">art. atlantooccipitalis</span> → vrši <strong>ekstenziju (pregibanje prema natrag)</strong>; fleksiju naprijed tada pokreće gravitacija.</li>
+              <li><strong>Ležeći položaj na leđima:</strong> oslonac je na potiljku, brada se spušta prema prsima, vlakna dolaze ispred osi zgloba → <span class="latin">m. sternocleidomastoideus</span> postaje <strong>fleksor glave i vrata prema naprijed</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="surface rounded-xl p-4 border-l-4 border-l-[#16a34a]">
+            <h4 class="font-bold uppercase tracking-wide text-[#16a34a] mb-1.5"><span class="latin">M. omohyoideus</span> i optok krvi</h4>
+            <p class="muted leading-relaxed">
+              Intermedijarna tetiva <span class="latin">m. omohyoideus</span> hvata se za <strong>srednji list vratne fascije</strong>, koji je vezivnim tračcima izravno povezan s <strong><span class="latin">v. jugularis interna</span></strong>. Kontrakcija <span class="latin">venter inferior</span> napinje tu fasciju i pridonosi normalnom otjecanju krvi iz glave i vrata.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3. Poglavlje 2.1.4.1. Plexus cervicalis -->
+        <div class="surface rounded-xl p-4 sm:p-5 border-l-4 border-l-[#eab308] text-xs sm:text-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-extrabold text-[#b86e00] dark:text-[#facc15] uppercase tracking-wide">2.1.4.1. Inervacija vratne regije — <span class="latin">Plexus cervicalis</span> (C1–C4)</h4>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">Topografija + Grane</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 muted leading-relaxed">
+            <div class="card rounded-lg p-3">
+              <strong class="text-[var(--ink)] block mb-1">Sastav i topografija</strong>
+              Izgrađuju ga <strong><span class="latin">rr. anteriores</span> C1–C4</strong>. Ispred spleta nalaze se <strong><span class="latin">v. jugularis interna</span></strong> i <strong><span class="latin">m. sternocleidomastoideus</span></strong>, a sam splet leži na prednjoj površini <strong><span class="latin">m. scalenus medius</span></strong> i <strong><span class="latin">m. levator scapulae</span></strong>.
+            </div>
+            <div class="card rounded-lg p-3">
+              <strong class="text-[var(--ink)] block mb-1">Površinske (osjetne) grane</strong>
+              Koža prednje strane vrata, zatiljne regije i iznad <span class="latin">proc. mastoideus</span>, koža prednje i stražnje strane uške, koža iznad ključne kosti te prednja strana prsnog koša <strong>do 2. međurebrenog prostora</strong>.
+            </div>
+            <div class="card rounded-lg p-3">
+              <strong class="text-[var(--ink)] block mb-1">Duboke (motorne) grane i <span class="latin">n. phrenicus</span></strong>
+              Motorno inervira skalenske i duboke mišiće vrata, infrahioidne mišiće (<span class="latin">ansa cervicalis</span> C1–C3), SCM i <span class="latin">m. trapezius</span> (<span class="latin">n. accessorius</span>). <strong><span class="latin">N. phrenicus</span></strong> (najveća grana) primarno <strong>motorno inervira dijafragmu</strong>, a osjetno pleuru, perikard i peritoneum.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKCIJA 3: INTERAKTIVNA TABLICA SVIH 44 MIŠIĆA -->
+    <section id="tablica" class="card rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0f7c8a]">Sekcija 3 · Active Recall</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Interaktivna tablica svih 44 mišića</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="shuffleTableOrder()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0f7c8a] text-white hover:opacity-90">Izmiješaj redoslijed</button>
+          <button onclick="restoreTableOrder()" class="px-3 py-1.5 rounded-lg text-xs font-bold surface hover:border-[#0f7c8a]">Vrati izvorni redoslijed</button>
+          <button onclick="revealAllCells()" class="px-3 py-1.5 rounded-lg text-xs font-bold surface hover:border-[#16a34a]">Otkrij sve</button>
+          <button onclick="blurAllActiveCols()" class="px-3 py-1.5 rounded-lg text-xs font-bold surface hover:border-rose-500">Zamuti sve</button>
+        </div>
+      </div>
+
+      <!-- SELEKTIVNI ISPITNI MOD (CHECKBOXOVI) -->
+      <div class="surface rounded-xl p-3.5 flex flex-wrap items-center gap-4 text-xs sm:text-sm font-semibold">
+        <span class="uppercase tracking-wider text-xs muted">Selektivni ispitni mod (sakrij stupce):</span>
+        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="exam-cb accent-[#0f7c8a]" value="name" onchange="updateExamCols()" /> Ime mišića (obrnuti recall)</label>
+        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="exam-cb accent-[#0f7c8a]" value="origo" onchange="updateExamCols()" /> Polazište</label>
+        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="exam-cb accent-[#0f7c8a]" value="insertio" onchange="updateExamCols()" /> Hvatište</label>
+        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="exam-cb accent-[#0f7c8a]" value="func" onchange="updateExamCols()" /> Funkcija</label>
+        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="exam-cb accent-[#0f7c8a]" value="nerve" onchange="updateExamCols()" /> Inervacija</label>
+      </div>
+
+      <!-- FILTERI -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+        <input id="searchInput" type="search" oninput="renderTable()" placeholder="Pretraži naziv, origo, insertio, funkciju, živac..." class="md:col-span-2 px-4 py-2.5 rounded-xl text-sm card border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[#0f7c8a]" />
+        <select id="groupFilter" onchange="renderTable()" class="px-3.5 py-2.5 rounded-xl text-sm card border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[#0f7c8a]">
+          <option value="all">Sve skupine (44)</option>
+          <option value="epicranius">Lubanjski krov (3)</option>
+          <option value="vjede">Vjeđe (4)</option>
+          <option value="nos">Nos (3)</option>
+          <option value="usta_pov">Usta — površinski (5)</option>
+          <option value="usta_dub">Usta — duboki (4)</option>
+          <option value="usta_orb">Usta — orbicularis (1)</option>
+          <option value="platysma">Platysma (1)</option>
+          <option value="uska">Uška (3)</option>
+          <option value="zvakaci">Žvakači (4)</option>
+          <option value="modiolus">Modiolus (7)</option>
+          <option value="vrat_pov">Vrat — površinski (1)</option>
+          <option value="suprahioidni">Suprahioidni (4)</option>
+          <option value="infrahioidni">Infrahioidni (4)</option>
+          <option value="duboki_vrat">Duboki vrat (7)</option>
+        </select>
+        <select id="nerveFilter" onchange="renderTable()" class="px-3.5 py-2.5 rounded-xl text-sm card border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[#0f7c8a]">
+          <option value="all">Sve inervacije</option>
+          <option value="facialis">n. facialis</option>
+          <option value="mandibularis">n. mandibularis</option>
+          <option value="ansa">ansa cervicalis</option>
+          <option value="c1">r. anterior C1</option>
+          <option value="accessorius">n. accessorius</option>
+          <option value="rami">rami anteriores C2–C7</option>
+        </select>
+      </div>
+
+      <div id="tableCount" class="text-xs font-bold muted">Prikazano: 44 / 44 mišića</div>
+
+      <div class="overflow-x-auto border border-[var(--border)] rounded-xl">
+        <table class="w-full text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-[#e3f1f3] dark:bg-[#1c353d] text-[#0a5560] dark:text-[#bfe6eb] text-xs uppercase tracking-wider select-none">
+              <th class="p-3 border-b border-[var(--border)] cursor-pointer hover:underline" onclick="sortTable('name')">Mišić (latinski) ⇅</th>
+              <th class="p-3 border-b border-[var(--border)] cursor-pointer hover:underline" onclick="sortTable('groupLabel')">Skupina ⇅</th>
+              <th class="p-3 border-b border-[var(--border)]">Polazište (Origo)</th>
+              <th class="p-3 border-b border-[var(--border)]">Hvatište (Insertio)</th>
+              <th class="p-3 border-b border-[var(--border)]">Kretnja / Funkcija</th>
+              <th class="p-3 border-b border-[var(--border)] cursor-pointer hover:underline" onclick="sortTable('nerve')">Inervacija ⇅</th>
+            </tr>
+          </thead>
+          <tbody id="muscleTbody" class="divide-y divide-[var(--border)]"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SEKCIJA 4: FLASHCARDS -->
+    <section id="kartice" class="card rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0f7c8a]">Sekcija 4 · Aktivno ponavljanje</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Flashcards (<span id="fcMastered">0</span> / 44 naučeno)</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="shuffleCards()" class="px-3 py-1.5 rounded-lg text-xs font-bold surface hover:border-[#0f7c8a]">Promiješaj</button>
+          <button onclick="resetMastered()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-100 text-rose-800 hover:bg-rose-200">Resetiraj naučeno</button>
+        </div>
+      </div>
+
+      <div class="max-w-2xl mx-auto space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <select id="fcGroupFilter" onchange="applyFcFilter()" class="px-3 py-1.5 rounded-lg card border border-[var(--border)] font-semibold">
+            <option value="all">Sve skupine (44)</option>
+            <option value="review">Samo za ponavljanje</option>
+            <option value="modiolus">Modiolus (7)</option>
+            <option value="zvakaci">Žvakači (4)</option>
+            <option value="suprahioidni">Suprahioidni (4)</option>
+            <option value="infrahioidni">Infrahioidni (4)</option>
+            <option value="duboki_vrat">Duboki vrat (7)</option>
+          </select>
+          <div class="flex gap-1">
+            <button onclick="setFcMode('all', this)" class="fcmode-btn px-2.5 py-1.5 rounded-lg font-bold bg-[#0f7c8a] text-white">Sve</button>
+            <button onclick="setFcMode('nerve', this)" class="fcmode-btn px-2.5 py-1.5 rounded-lg font-bold surface">Samo inervacija</button>
+            <button onclick="setFcMode('func', this)" class="fcmode-btn px-2.5 py-1.5 rounded-lg font-bold surface">Samo funkcija</button>
+          </div>
+        </div>
+
+        <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+          <div id="fcProgressBar" class="h-full bg-[#16a34a] transition-all duration-300" style="width: 0%;"></div>
+        </div>
+
+        <div onclick="flipFlashcard()" class="perspective-1000 cursor-pointer h-64 select-none">
+          <div id="fcInner" class="relative w-full h-full preserve-3d">
+            <div class="absolute inset-0 backface-hidden bg-gradient-to-br from-[#132229] to-[#0a5560] text-white rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-md">
+              <div class="flex justify-between items-center text-xs font-bold uppercase tracking-wider text-[#9fdcb7]">
+                <span id="fcGroupTag">Skupina</span>
+                <span id="fcCounter">1 / 44</span>
+              </div>
+              <div class="text-center my-auto">
+                <div id="fcFrontName" class="text-2xl sm:text-3xl font-extrabold italic"></div>
+              </div>
+              <div class="text-xs text-[#d2e6ea] text-center">Klikni za okretanje kartice ↻</div>
+            </div>
+            <div class="absolute inset-0 backface-hidden rotate-y-180 card border-2 border-[#0f7c8a] rounded-2xl p-5 sm:p-6 flex flex-col justify-between shadow-md overflow-y-auto">
+              <div class="flex justify-between items-center gap-2">
+                <span id="fcBackName" class="font-extrabold italic text-[#0f7c8a] text-base"></span>
+                <span id="fcBackNerve" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#e3f1f3] text-[#0a5560]"></span>
+              </div>
+              <div id="fcBackBody" class="text-xs sm:text-sm space-y-2 my-2"></div>
+              <div class="text-xs muted text-center">Klikni za povratak ↺</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button onclick="prevCard()" class="px-4 py-2 rounded-xl surface text-xs sm:text-sm font-bold hover:border-[#0f7c8a]">← Prethodna</button>
+          <div class="flex gap-2">
+            <button onclick="markCard(false)" class="px-4 py-2 rounded-xl bg-rose-100 text-rose-800 text-xs sm:text-sm font-bold hover:bg-rose-200">Ponovi kasnije</button>
+            <button onclick="markCard(true)" class="px-4 py-2 rounded-xl bg-[#16a34a] text-white text-xs sm:text-sm font-bold hover:bg-green-700">Znam ovaj mišić</button>
+          </div>
+          <button onclick="nextCard()" class="px-4 py-2 rounded-xl surface text-xs sm:text-sm font-bold hover:border-[#0f7c8a]">Sljedeća →</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center py-6 px-4 text-xs muted border-t border-[var(--border)] mt-6">
+    Mišići glave i vrata (<span class="latin">musculi capitis et colli</span>) — Interaktivni anatomski vodič.
+  </footer>
+
+  <script>
+    const SVG_DATA = {
+      galea: { group: "Lubanjski krov", name: "Galea aponeurotica", origo: "Središnja tetivna ploča krova lubanje", insertio: "Povezuje venter frontalis, venter occipitalis i m. temporoparietalis", func: "Prenosi silu kontrakcije mišića lubanjskog krova", nerve: "—" },
+      frontalis: { group: "Lubanjski krov", name: "M. occipitofrontalis – venter frontalis", origo: "Koža u području obrva i čela", insertio: "Prednji rub galea aponeurotica", func: "Nabire kožu čela u poprečne nabore, podiže obrve, vuče galeu naprijed i dolje", nerve: "n. facialis" },
+      occipitalis: { group: "Lubanjski krov", name: "M. occipitofrontalis – venter occipitalis", origo: "Linea nuchalis superior, proc. mastoideus ossis temporalis", insertio: "Stražnji rub galea aponeurotica", func: "Vuče galeu natrag i dolje, ublažava bore na čelu", nerve: "n. facialis" },
+      temporoparietalis: { group: "Lubanjski krov", name: "M. temporoparietalis", origo: "Koža sljepoočne regije, sljepoočna fascija", insertio: "Galea aponeurotica", func: "Vuče kožu skalpa prema dolje", nerve: "n. facialis" },
+      aur_ant: { group: "Uška", name: "M. auricularis anterior", origo: "Fascia temporalis", insertio: "Prednja strana uške", func: "Povlači ušnu školjku naprijed i gore", nerve: "n. facialis" },
+      aur_sup: { group: "Uška", name: "M. auricularis superior", origo: "Galea aponeurotica", insertio: "Vrh uške", func: "Povlači ušnu školjku gore", nerve: "n. facialis" },
+      aur_post: { group: "Uška", name: "M. auricularis posterior", origo: "Processus mastoideus ossis temporalis", insertio: "Stražnja strana uške", func: "Povlači ušnu školjku natrag", nerve: "n. facialis" },
+      orb_oculi_orb: { group: "Oči/Vjeđe", name: "M. orbicularis oculi – pars orbitalis", origo: "Lig. palpebrale mediale, pars nasalis ossis frontalis, proc. frontalis maxillae", insertio: "Kružna vlakna izvan rubova aditus orbitae", func: "Snažno zatvara oko i sužava procijep između vjeđa", nerve: "n. facialis" },
+      orb_oculi_palp: { group: "Oči/Vjeđe", name: "M. orbicularis oculi – pars palpebralis", origo: "Lig. palpebrale mediale", insertio: "Lig. palpebrale laterale", func: "Nježno zatvara oko pri treptanju i spavanju", nerve: "n. facialis" },
+      orb_oculi_lac: { group: "Oči/Vjeđe (duboki)", name: "M. orbicularis oculi – pars lacrimalis", origo: "Crista lacrimalis posterior", insertio: "Saccus lacrimalis i medijalni kut oka", func: "Odvodi suze iz oka", nerve: "n. facialis" },
+      dep_supercilii: { group: "Oči/Vjeđe", name: "M. depressor supercilii", origo: "Pars nasalis ossis frontalis", insertio: "Medijalna trećina kože obrve", func: "Povlači medijalni dio obrve dolje", nerve: "n. facialis" },
+      corrugator: { group: "Oči/Vjeđe (duboki)", name: "M. corrugator supercilii", origo: "Pars nasalis ossis frontalis", insertio: "Srednja trećina kože obrve", func: "Vuče obrvu medijalno i približava obrve", nerve: "n. facialis" },
+      procerus: { group: "Oči/Vjeđe", name: "M. procerus (m. depressor glabellae)", origo: "Os nasale", insertio: "Koža glabele", func: "Spušta kožu glabele i stvara poprečni nabor na korijenu nosa", nerve: "n. facialis" },
+      nasalis_trans: { group: "Nos", name: "M. nasalis – pars transversa", origo: "Jugum alveolare maksile", insertio: "Aponeuroza na hrptu nosa", func: "Sužava nosnice (compressor naris)", nerve: "n. facialis" },
+      nasalis_alar: { group: "Nos", name: "M. nasalis – pars alaris", origo: "Maksila u području 2. sjekutića", insertio: "Koža nosnice iznad alarne hrskavice", func: "Širi nosnice (dilatator naris)", nerve: "n. facialis" },
+      dep_septi: { group: "Nos", name: "M. depressor septi nasi", origo: "M. orbicularis oris, fossa incisiva maksile", insertio: "Medijalni krak alarne hrskavice", func: "Spušta nosnu pregradu i vršak nosa", nerve: "n. facialis" },
+      lev_nasolab: { group: "Nos", name: "M. levator nasolabialis", origo: "Proc. frontalis maxillae", insertio: "Koža nosnog krila i nazolabijalne brazde", func: "Diže gornju usnu i širi nosnice", nerve: "n. facialis" },
+      orb_oris_lab: { group: "Usta (orbicularis)", name: "M. orbicularis oris – pars labialis", origo: "Vlakna od maksile i mandibule", insertio: "Maksila → donja usna; mandibula → gornja usna", func: "Potiskuje usne prema zubima i okreće rub prema unutra", nerve: "n. facialis" },
+      orb_oris_marg: { group: "Usta (orbicularis)", name: "M. orbicularis oris – pars marginalis", origo: "Modiolus i vezivno tkivo usana", insertio: "Crveni rub usana", func: "Zatvara usni otvor i okreće rub prema van", nerve: "n. facialis" },
+      lev_labii_sup: { group: "Usta (površinski)", name: "M. levator labii superioris", origo: "Prednja površina maksile ispod aditus orbitae", insertio: "Koža medijalne polovice gornje usne", func: "Podiže gornju usnu", nerve: "n. facialis" },
+      zyg_minor: { group: "Usta (površinski)", name: "M. zygomaticus minor", origo: "Lateralna ploha os zygomaticum", insertio: "Kut usana", func: "Vuče gornju usnu gore", nerve: "n. facialis" },
+      zyg_major: { group: "Usta (površinski)", name: "M. zygomaticus major", origo: "Lateralna ploha os zygomaticum (lateralno od minor)", insertio: "Modiolus – kut usana", func: "Vuče usni kut gore, natrag i lateralno (smijeh)", nerve: "n. facialis" },
+      lev_anguli: { group: "Usta (duboki)", name: "M. levator anguli oris", origo: "Fossa canina na maksili", insertio: "Modiolus – kut usana", func: "Vuče gornju usnu gore i lateralno; stabilizira modiolus", nerve: "n. facialis" },
+      risorius: { group: "Usta (površinski)", name: "M. risorius", origo: "Fascia masseterica", insertio: "Modiolus – kut usana", func: "Vuče kut usana lateralno, natrag i gore", nerve: "n. facialis" },
+      dep_anguli: { group: "Usta (površinski)", name: "M. depressor anguli oris", origo: "Lateralna površina mandibule (linea obliqua mandibulae)", insertio: "Modiolus – kut usana", func: "Vuče kut usana dolje (tuga/prezir)", nerve: "n. facialis" },
+      dep_labii_inf: { group: "Usta (duboki)", name: "M. depressor labii inferioris", origo: "Mandibula ispod foramen mentale", insertio: "Koža donje usne i modiolus", func: "Povlači donju usnu dolje i lateralno (ironija)", nerve: "n. facialis" },
+      mentalis: { group: "Usta (duboki)", name: "M. mentalis", origo: "Prednja površina mandibule (korijen 2. sjekutića)", insertio: "Koža brade", func: "Podiže i napinje kožu brade; izbočuje donju usnu", nerve: "n. facialis" },
+      buccinator: { group: "Usta (duboki)", name: "M. buccinator", origo: "Proc. alveolaris maksile i mandibule, raphe pterygomandibularis", insertio: "Koža i sluznica usana (križanje vlakana)", func: "Napinje obraz, štiti od ugriza, pomaže kod dojenčadi (sisanje)", nerve: "n. facialis" },
+      modiolus: { group: "Modiolus", name: "Modiolus (20 mm lat. od kuta usana)", origo: "Vezivno-mišićno čvorište", insertio: "7 mišića: zyg. major, platysma, orb. oris (marg.), lev. anguli oris, dep. labii inf., dep. anguli oris, risorius", func: "Stabilizacija kuta usana, govor, žvakanje, smijeh", nerve: "n. facialis" },
+      platysma: { group: "Platysma", name: "M. platysma (pars modiolaris)", origo: "Fascia pectoralis (iznad m. deltoideus i m. pectoralis major)", insertio: "Donji rub mandibule, donja usna i modiolus", func: "Povlači donju usnu i usni kut dolje; olakšava vensko otjecanje", nerve: "n. facialis" },
+      temporalis: { group: "Žvakači", name: "M. temporalis", origo: "Planum temporale, unutarnja površina fascia temporalis", insertio: "Proc. coronoideus mandibulae", func: "Elevacija (prednja vertikalna) + retropulzija (stražnja sagitalna vlakna)", nerve: "n. mandibularis" },
+      masseter_sup: { group: "Žvakači", name: "M. masseter – pars superficialis", origo: "Donji rub arcus zygomaticus", insertio: "Tuberositas masseterica", func: "Elevacija i propulzija mandibule (vlakna dolje-natrag)", nerve: "n. mandibularis" },
+      masseter_prof: { group: "Žvakači (duboki)", name: "M. masseter – pars profunda", origo: "Unutarnja ploha arcus zygomaticus", insertio: "Ramus mandibulae i proc. coronoideus", func: "Elevacija i retropulzija mandibule (vlakna dolje-naprijed)", nerve: "n. mandibularis" },
+      pteryg_lat: { group: "Žvakači (duboki)", name: "M. pterygoideus lateralis (caput sup. & inf.)", origo: "Crista infratemporalis ala major; lamina lateralis proc. pterygoideus", insertio: "Fovea pterygoidea, discus articularis, zglobna čahura", func: "Propulzija (obostrano), didukcija (jednostrano), depresija", nerve: "n. mandibularis" },
+      pteryg_med: { group: "Žvakači (duboki)", name: "M. pterygoideus medialis", origo: "Fossa pterygoidea proc. pterygoideus + tuber maxillae", insertio: "Tuberositas pterygoidea na unutarnjoj strani ramus mandibulae", func: "Elevacija i propulzija mandibule", nerve: "n. mandibularis" },
+      fovea: { group: "TM zglob", name: "Fovea pterygoidea", origo: "Udubenje na prednjoj strani vrata mandibule", insertio: "Hvatište za m. pterygoideus lateralis", func: "Povlačenje kondila mandibule prema naprijed", nerve: "—" },
+      tmj: { group: "TM zglob", name: "Art. temporomandibularis + discus articularis", origo: "Fossa mandibularis (os temporale)", insertio: "Caput mandibulae", func: "Jedini pomični zglob glave; discus dijeli zglobnu šupljinu", nerve: "—" },
+      scm: { group: "Vrat — površinski", name: "M. sternocleidomastoideus (pars sternalis & clavicularis)", origo: "Manubrium sterni i sternalni kraj ključne kosti", insertio: "Proc. mastoideus, linea nuchalis superior", func: "Laterofleksija na svoju i rotacija na suprotnu stranu; uspravno ekstenzija, ležeći fleksija; inspirator", nerve: "n. accessorius, plexus cervicalis" },
+      digastricus: { group: "Suprahioidni", name: "M. digastricus (venter ant. & post. + tetiva)", origo: "Post: incisura mastoidea; Ant: fossa digastrica", insertio: "Intermedijarna tetiva na corpus ossis hyoidei", func: "Diže jezičnu kost ili spušta mandibulu", nerve: "post: n. facialis; ant: n. mandibularis" },
+      stylohyoideus: { group: "Suprahioidni", name: "M. stylohyoideus", origo: "Proc. styloideus ossis temporalis", insertio: "Trup jezične kosti", func: "Vuče jezičnu kost gore i natrag", nerve: "n. facialis (r. digastricus)" },
+      mylohyoideus: { group: "Suprahioidni", name: "M. mylohyoideus (diaphragma oris)", origo: "Linea mylohyoidea mandibule", insertio: "Trup jezične kosti i središnji vezivni tračak", func: "Diže jezičnu kost ili spušta mandibulu", nerve: "n. mandibularis (n. mylohyoideus)" },
+      geniohyoideus: { group: "Suprahioidni", name: "M. geniohyoideus", origo: "Spina mentalis", insertio: "Trup jezične kosti", func: "Diže jezičnu kost ili depresija mandibule", nerve: "r. anterior C1" },
+      sternohyoideus: { group: "Infrahioidni", name: "M. sternohyoideus", origo: "Manubrium sterni", insertio: "Trup jezične kosti", func: "Vuče jezičnu kost dolje i fiksira ju", nerve: "ansa cervicalis (C1–C3)" },
+      sternothyreoideus: { group: "Infrahioidni", name: "M. sternothyreoideus", origo: "Manubrium sterni", insertio: "Linea obliqua štitne hrskavice", func: "Spušta i fiksira grkljan pri fonaciji", nerve: "ansa cervicalis (C1–C3)" },
+      omohyoideus: { group: "Infrahioidni", name: "M. omohyoideus (venter inf. & sup. + tetiva)", origo: "Margo superior lopatice", insertio: "Intermedijarna tetiva → trup jezične kosti", func: "Spušta jezičnu kost; napinje srednji list vratne fascije (povezan s v. jugularis interna)", nerve: "ansa cervicalis (C1–C3)" },
+      thyreohyoideus: { group: "Infrahioidni", name: "M. thyreohyoideus", origo: "Linea obliqua štitne hrskavice", insertio: "Trup jezične kosti", func: "Diže grkljan ili spušta jezičnu kost", nerve: "r. anterior C1 (putem n. hypoglossus)" },
+      scalenus_ant: { group: "Duboki vrat", name: "M. scalenus anterior", origo: "Tuberculum anterius proc. transversi C3–C6", insertio: "1. rebro", func: "Fleksija/laterofleksija vrata; podiže 1. rebro", nerve: "rr. anteriores C3–C7" },
+      scalenus_med: { group: "Duboki vrat", name: "M. scalenus medius", origo: "Tuberculum anterius proc. transversi C3–C7", insertio: "1. rebro iza sulcus a. subclaviae", func: "Fleksija, laterofleksija i inspirij", nerve: "rr. anteriores C3–C7" },
+      scalenus_post: { group: "Duboki vrat", name: "M. scalenus posterior", origo: "Tuberculum anterius proc. transversi C5–C7", insertio: "2. rebro", func: "Laterofleksija i podizanje 2. rebra", nerve: "rr. anteriores C3–C7" },
+      longus_colli: { group: "Prevertebralni", name: "M. longus colli", origo: "Trupovi C5–C7 i Th1–Th3", insertio: "Trupovi C2–C4, C5–C7 i atlas", func: "Fleksija, laterofleksija i rotacija vrata", nerve: "rr. anteriores C2–C6" },
+      longus_cap: { group: "Prevertebralni", name: "M. longus capitis", origo: "Tuberculum anterius proc. transversi C3–C6", insertio: "Pars basilaris zatiljne kosti", func: "Fleksija i laterofleksija glave", nerve: "plexus cervicalis (C1–C3)" },
+      rectus_ant: { group: "Prevertebralni", name: "M. rectus capitis anterior", origo: "Massa lateralis atlasa", insertio: "Pars basilaris zatiljne kosti", func: "Pregibanje glave prema naprijed", nerve: "r. anterior C1" },
+      rectus_lat: { group: "Prevertebralni", name: "M. rectus capitis lateralis", origo: "Processus transversus atlasa", insertio: "Os occipitale – lat. od condylus occipitalis", func: "Naginje glavu na svoju stranu", nerve: "r. anterior C1" },
+      phrenicus: { group: "Plexus cervicalis", name: "N. phrenicus (C3–C5)", origo: "Leži na prednjoj strani m. scalenus anterior", insertio: "Dijafragma (ošit)", func: "Motorno inervira dijafragmu; osjetno pleuru, perikard i peritoneum", nerve: "C3–C5" }
+    };
+
+    const MUSCLES = [
+      { name: "M. occipitofrontalis – venter frontalis", group: "epicranius", groupLabel: "Lubanjski krov", modiolus: false, nerveKey: "facialis", origo: "Koža u području obrva i čela", insertio: "Prednji rub galea aponeurotica", func: "Nabire kožu čela u poprečne nabore, podiže obrve, vuče galeu naprijed i dolje", nerve: "n. facialis" },
+      { name: "M. occipitofrontalis – venter occipitalis", group: "epicranius", groupLabel: "Lubanjski krov", modiolus: false, nerveKey: "facialis", origo: "Linea nuchalis superior, proc. mastoideus ossis temporalis", insertio: "Stražnji rub galea aponeurotica", func: "Vuče galeu natrag i dolje, ublažava bore na čelu", nerve: "n. facialis" },
+      { name: "M. temporoparietalis", group: "epicranius", groupLabel: "Lubanjski krov", modiolus: false, nerveKey: "facialis", origo: "Koža sljepoočne regije, sljepoočna fascija", insertio: "Galea aponeurotica", func: "Vuče kožu skalpa prema dolje", nerve: "n. facialis" },
+      { name: "M. orbicularis oculi (orbitalis, palpebralis, lacrimalis)", group: "vjede", groupLabel: "Vjeđe", modiolus: false, nerveKey: "facialis", origo: "Orbitalni septum, lig. palpebrale mediale, crista lacrimalis posterior", insertio: "Kružna vlakna oko orbite, lig. palpebrale laterale, saccus lacrimalis", func: "Zatvara oko pri treptanju/spavanju; pars lacrimalis odvodi suze", nerve: "n. facialis" },
+      { name: "M. depressor supercilii", group: "vjede", groupLabel: "Vjeđe", modiolus: false, nerveKey: "facialis", origo: "Pars nasalis ossis frontalis", insertio: "Medijalna trećina kože obrve", func: "Povlači medijalni dio obrve dolje", nerve: "n. facialis" },
+      { name: "M. corrugator supercilii", group: "vjede", groupLabel: "Vjeđe", modiolus: false, nerveKey: "facialis", origo: "Pars nasalis ossis frontalis", insertio: "Srednja trećina kože obrve", func: "Vuče obrvu medijalno i približava obrve", nerve: "n. facialis" },
+      { name: "M. procerus (m. depressor glabellae)", group: "vjede", groupLabel: "Vjeđe", modiolus: false, nerveKey: "facialis", origo: "Os nasale", insertio: "Koža glabele", func: "Spušta kožu glabele, stvara poprečni nabor na korijenu nosa", nerve: "n. facialis" },
+      { name: "M. nasalis (pars transversa & pars alaris)", group: "nos", groupLabel: "Nos", modiolus: false, nerveKey: "facialis", origo: "a) jugum alveolare maksile; b) maksila (2. sjekutić)", insertio: "a) aponeuroza na hrptu nosa; b) koža nosnice iznad alarne hrskavice", func: "a) compressor naris (sužava); b) dilatator naris (širi nosnice)", nerve: "n. facialis" },
+      { name: "M. depressor septi nasi", group: "nos", groupLabel: "Nos", modiolus: false, nerveKey: "facialis", origo: "M. orbicularis oris, fossa incisiva maksile", insertio: "Medijalni krak alarne hrskavice", func: "Spušta nosnu pregradu i vršak nosa", nerve: "n. facialis" },
+      { name: "M. levator nasolabialis", group: "nos", groupLabel: "Nos", modiolus: false, nerveKey: "facialis", origo: "Proc. frontalis maxillae", insertio: "Koža nosnog krila i nazolabijalne brazde", func: "Diže gornju usnu i širi nosnice", nerve: "n. facialis" },
+      { name: "M. orbicularis oris (marginalis & labialis)", group: "usta_orb", groupLabel: "Usta (orbicularis)", modiolus: true, nerveKey: "facialis", origo: "Modiolus i vezivno tkivo usana; maksila i mandibula", insertio: "Crveni rub usana i dermis gornje/donje usne", func: "Zatvara usni otvor; marginalis okreće van, labialis unutra", nerve: "n. facialis" },
+      { name: "M. levator labii superioris", group: "usta_pov", groupLabel: "Usta (površinski)", modiolus: false, nerveKey: "facialis", origo: "Prednja površina maksile ispod aditus orbitae", insertio: "Koža medijalne polovice gornje usne", func: "Podiže gornju usnu", nerve: "n. facialis" },
+      { name: "M. zygomaticus minor", group: "usta_pov", groupLabel: "Usta (površinski)", modiolus: false, nerveKey: "facialis", origo: "Lateralna ploha os zygomaticum", insertio: "Kut usana", func: "Vuče gornju usnu gore", nerve: "n. facialis" },
+      { name: "M. zygomaticus major", group: "usta_pov", groupLabel: "Usta (površinski)", modiolus: true, nerveKey: "facialis", origo: "Lateralna ploha os zygomaticum (lateralno od minor)", insertio: "Modiolus – kut usana", func: "Vuče usni kut gore, natrag i lateralno (smijeh)", nerve: "n. facialis" },
+      { name: "M. risorius", group: "usta_pov", groupLabel: "Usta (površinski)", modiolus: true, nerveKey: "facialis", origo: "Fascia masseterica", insertio: "Modiolus – kut usana", func: "Vuče kut usana lateralno, natrag i gore", nerve: "n. facialis" },
+      { name: "M. depressor anguli oris", group: "usta_pov", groupLabel: "Usta (površinski)", modiolus: true, nerveKey: "facialis", origo: "Lateralna površina mandibule (linea obliqua mandibulae)", insertio: "Modiolus – kut usana", func: "Vuče kut usana dolje (tuga/prezir)", nerve: "n. facialis" },
+      { name: "M. levator anguli oris", group: "usta_dub", groupLabel: "Usta (duboki)", modiolus: true, nerveKey: "facialis", origo: "Fossa canina na maksili", insertio: "Modiolus – kut usana", func: "Vuče gornju usnu gore i lateralno; stabilizira modiolus", nerve: "n. facialis" },
+      { name: "M. depressor labii inferioris", group: "usta_dub", groupLabel: "Usta (duboki)", modiolus: true, nerveKey: "facialis", origo: "Mandibula ispod foramen mentale", insertio: "Koža donje usne i modiolus", func: "Povlači donju usnu dolje i lateralno (ironija)", nerve: "n. facialis" },
+      { name: "M. mentalis", group: "usta_dub", groupLabel: "Usta (duboki)", modiolus: false, nerveKey: "facialis", origo: "Prednja površina mandibule (korijen 2. sjekutića)", insertio: "Koža brade", func: "Podiže i napinje kožu brade; izbočuje donju usnu", nerve: "n. facialis" },
+      { name: "M. buccinator", group: "usta_dub", groupLabel: "Usta (duboki)", modiolus: false, nerveKey: "facialis", origo: "Proc. alveolaris maksile i mandibule, raphe pterygomandibularis", insertio: "Koža i sluznica usana (križanje vlakana)", func: "Napinje obraz, potiskuje hranu/zrak; vakuum kod dojenčadi", nerve: "n. facialis" },
+      { name: "M. platysma (pars modiolaris)", group: "platysma", groupLabel: "Platysma", modiolus: true, nerveKey: "facialis", origo: "Fascia pectoralis (iznad m. deltoideus i m. pectoralis major)", insertio: "Donji rub mandibule, donja usna i modiolus", func: "Povlači donju usnu i usni kut dolje; olakšava otjecanje venske krvi", nerve: "n. facialis" },
+      { name: "M. auricularis anterior", group: "uska", groupLabel: "Uška", modiolus: false, nerveKey: "facialis", origo: "Fascia temporalis", insertio: "Prednja strana uške", func: "Povlači ušnu školjku naprijed i gore", nerve: "n. facialis" },
+      { name: "M. auricularis superior", group: "uska", groupLabel: "Uška", modiolus: false, nerveKey: "facialis", origo: "Galea aponeurotica", insertio: "Vrh uške", func: "Povlači ušnu školjku gore", nerve: "n. facialis" },
+      { name: "M. auricularis posterior", group: "uska", groupLabel: "Uška", modiolus: false, nerveKey: "facialis", origo: "Processus mastoideus ossis temporalis", insertio: "Stražnja strana uške", func: "Povlači ušnu školjku natrag", nerve: "n. facialis" },
+      { name: "M. masseter (pars superficialis & profunda)", group: "zvakaci", groupLabel: "Žvakači", modiolus: false, nerveKey: "mandibularis", origo: "a) donji rub; b) unutarnja ploha arcus zygomaticus", insertio: "a) tuberositas masseterica; b) ramus mandibulae i proc. coronoideus", func: "Elevacija i propulzija (+ retropulzija pars profunda)", nerve: "n. mandibularis" },
+      { name: "M. temporalis", group: "zvakaci", groupLabel: "Žvakači", modiolus: false, nerveKey: "mandibularis", origo: "Planum temporale, unutarnja površina fascia temporalis", insertio: "Proc. coronoideus mandibulae", func: "Elevacija + retropulzija (stražnja sagitalna vlakna)", nerve: "n. mandibularis" },
+      { name: "M. pterygoideus lateralis (caput sup. & inf.)", group: "zvakaci", groupLabel: "Žvakači", modiolus: false, nerveKey: "mandibularis", origo: "Crista infratemporalis ala major; lamina lateralis proc. pterygoideus", insertio: "Fovea pterygoidea, discus articularis, zglobna čahura", func: "Obostrano propulzija, jednostrano didukcija, depresija", nerve: "n. mandibularis" },
+      { name: "M. pterygoideus medialis", group: "zvakaci", groupLabel: "Žvakači", modiolus: false, nerveKey: "mandibularis", origo: "Fossa pterygoidea proc. pterygoideus + tuber maxillae", insertio: "Tuberositas pterygoidea na ramus mandibulae", func: "Elevacija i propulzija mandibule", nerve: "n. mandibularis" },
+      { name: "M. sternocleidomastoideus (SCM)", group: "vrat_pov", groupLabel: "Vrat — površinski", modiolus: false, nerveKey: "accessorius", origo: "Manubrium sterni i sternalni kraj ključne kosti", insertio: "Proc. mastoideus, linea nuchalis superior", func: "Laterofleksija na svoju i rotacija na suprotnu stranu; uspravno ekstenzija, ležeći fleksija; inspirator", nerve: "n. accessorius, plexus cervicalis" },
+      { name: "M. digastricus (venter ant. & post.)", group: "suprahioidni", groupLabel: "Suprahioidni", modiolus: false, nerveKey: "mandibularis", origo: "Post: incisura mastoidea; Ant: fossa digastrica", insertio: "Intermedijarna tetiva na corpus ossis hyoidei", func: "Diže jezičnu kost ili spušta mandibulu", nerve: "post: n. facialis; ant: n. mandibularis" },
+      { name: "M. stylohyoideus", group: "suprahioidni", groupLabel: "Suprahioidni", modiolus: false, nerveKey: "facialis", origo: "Proc. styloideus ossis temporalis", insertio: "Trup jezične kosti", func: "Vuče jezičnu kost gore i natrag", nerve: "n. facialis (r. digastricus)" },
+      { name: "M. mylohyoideus", group: "suprahioidni", groupLabel: "Suprahioidni", modiolus: false, nerveKey: "mandibularis", origo: "Linea mylohyoidea mandibule", insertio: "Trup jezične kosti i središnji vezivni tračak", func: "Diže jezičnu kost ili spušta mandibulu (diaphragma oris)", nerve: "n. mandibularis (n. mylohyoideus)" },
+      { name: "M. geniohyoideus", group: "suprahioidni", groupLabel: "Suprahioidni", modiolus: false, nerveKey: "c1", origo: "Spina mentalis", insertio: "Trup jezične kosti", func: "Diže jezičnu kost ili depresija mandibule", nerve: "r. anterior C1" },
+      { name: "M. sternohyoideus", group: "infrahioidni", groupLabel: "Infrahioidni", modiolus: false, nerveKey: "ansa", origo: "Manubrium sterni", insertio: "Trup jezične kosti", func: "Vuče jezičnu kost dolje i fiksira ju", nerve: "ansa cervicalis (C1–C3)" },
+      { name: "M. sternothyreoideus", group: "infrahioidni", groupLabel: "Infrahioidni", modiolus: false, nerveKey: "ansa", origo: "Manubrium sterni", insertio: "Linea obliqua štitne hrskavice", func: "Spušta i fiksira grkljan pri fonaciji", nerve: "ansa cervicalis (C1–C3)" },
+      { name: "M. omohyoideus (venter inf. & sup.)", group: "infrahioidni", groupLabel: "Infrahioidni", modiolus: false, nerveKey: "ansa", origo: "Margo superior lopatice", insertio: "Intermedijarna tetiva → trup jezične kosti", func: "Spušta jezičnu kost; napinje srednji list vratne fascije (povezan s v. jugularis interna)", nerve: "ansa cervicalis (C1–C3)" },
+      { name: "M. thyreohyoideus", group: "infrahioidni", groupLabel: "Infrahioidni", modiolus: false, nerveKey: "c1", origo: "Linea obliqua štitne hrskavice", insertio: "Trup jezične kosti", func: "Diže grkljan ili spušta jezičnu kost", nerve: "r. anterior C1 (putem n. hypoglossus)" },
+      { name: "M. scalenus anterior", group: "duboki_vrat", groupLabel: "Duboki vrat", modiolus: false, nerveKey: "rami", origo: "Tuberculum anterius proc. transversi C3–C6", insertio: "1. rebro", func: "Fleksija/laterofleksija vrata; podiže 1. rebro", nerve: "rr. anteriores C3–C7" },
+      { name: "M. scalenus medius", group: "duboki_vrat", groupLabel: "Duboki vrat", modiolus: false, nerveKey: "rami", origo: "Tuberculum anterius proc. transversi C3–C7", insertio: "1. rebro iza sulcus a. subclaviae", func: "Fleksija, laterofleksija i inspirij", nerve: "rr. anteriores C3–C7" },
+      { name: "M. scalenus posterior", group: "duboki_vrat", groupLabel: "Duboki vrat", modiolus: false, nerveKey: "rami", origo: "Tuberculum anterius proc. transversi C5–C7", insertio: "2. rebro", func: "Laterofleksija i podizanje 2. rebra", nerve: "rr. anteriores C3–C7" },
+      { name: "M. longus colli", group: "duboki_vrat", groupLabel: "Duboki vrat", modiolus: false, nerveKey: "rami", origo: "Trupovi C5–C7 i Th1–Th3", insertio: "Trupovi C2–C4, C5–C7 i atlas", func: "Fleksija, laterofleksija i rotacija vrata", nerve: "rr. anteriores C2–C6" },
+      { name: "M. longus capitis", group: "duboki_vrat", groupLabel: "Duboki vrat", modiolus: false, nerveKey: "rami", origo: "Tuberculum anterius proc. transversi C3–C6", insertio: "Pars basilaris zatiljne kosti", func: "Fleksija i laterofleksija glave", nerve: "plexus cervicalis (C1–C3)" },
+      { name: "M. rectus capitis anterior", group: "duboki_vrat", groupLabel: "Duboki vrat", modiolus: false, nerveKey: "c1", origo: "Massa lateralis atlasa", insertio: "Pars basilaris zatiljne kosti", func: "Pregibanje glave prema naprijed", nerve: "r. anterior C1" },
+      { name: "M. rectus capitis lateralis", group: "duboki_vrat", groupLabel: "Duboki vrat", modiolus: false, nerveKey: "c1", origo: "Processus transversus atlasa", insertio: "Os occipitale – lat. od condylus occipitalis", func: "Naginje glavu na svoju stranu", nerve: "r. anterior C1" }
+    ];
+
+    let deepVisible = true;
+    let nerveMode = false;
+    let tableOrder = MUSCLES.map((_, i) => i);
+    let sortKey = null;
+    let sortAsc = true;
+    const hiddenCols = new Set();
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        root.removeAttribute('data-theme');
+        document.getElementById('themeBtn').textContent = 'Tamni prikaz';
+      } else {
+        root.setAttribute('data-theme', 'dark');
+        document.getElementById('themeBtn').textContent = 'Svijetli prikaz';
+      }
+    }
+
+    function switchDiagram(key, btn) {
+      document.querySelectorAll('.svg-part.active-part').forEach(p => p.classList.remove('active-part'));
+      document.querySelectorAll('.diag-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('diag-' + key).classList.remove('hidden');
+      document.querySelectorAll('.diag-tab').forEach(b => {
+        b.className = 'diag-tab px-3.5 py-2 rounded-xl text-xs font-bold surface hover:border-[#0f7c8a] transition';
+      });
+      btn.className = 'diag-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-[#0f7c8a] text-white transition';
+    }
+
+    function isolateFace(group, btn) {
+      document.querySelectorAll('.iso-btn').forEach(b => {
+        b.className = 'iso-btn px-3 py-1.5 rounded-lg text-xs font-bold card hover:border-[#0f7c8a] transition';
+      });
+      btn.className = 'iso-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0f7c8a] text-white transition';
+      document.querySelectorAll('#faceSvg [data-fgroup]').forEach(g => {
+        g.classList.toggle('svg-dimmed', group !== 'all' && g.getAttribute('data-fgroup') !== group);
+      });
+    }
+
+    function toggleDeepLayer() {
+      deepVisible = !deepVisible;
+      document.getElementById('toggleDeepBtn').textContent = deepVisible ? 'Sakrij duboke mišiće' : 'Prikaži duboke mišiće';
+      document.querySelectorAll('.deep-muscle').forEach(el => {
+        el.classList.toggle('svg-deep-hidden', !deepVisible);
+      });
+    }
+
+    function toggleNerveMode() {
+      nerveMode = !nerveMode;
+      document.getElementById('toggleNerveBtn').textContent = nerveMode ? 'Ukloni boje inervacije' : 'Bojaj prema inervaciji';
+      const legend = document.getElementById('nerveLegend');
+      legend.classList.toggle('hidden', !nerveMode);
+      legend.classList.toggle('flex', nerveMode);
+      ['faceSvg', 'masticatorySvg', 'neckSvg'].forEach(id => {
+        document.getElementById(id).classList.toggle('nerve-mode', nerveMode);
+      });
+    }
+
+    function resetEverything() {
+      if (!deepVisible) toggleDeepLayer();
+      if (nerveMode) toggleNerveMode();
+      const firstIso = document.querySelector('.iso-btn');
+      if (firstIso) isolateFace('all', firstIso);
+      document.querySelectorAll('.svg-part.active-part').forEach(p => p.classList.remove('active-part'));
+      document.querySelectorAll('.exam-cb').forEach(cb => cb.checked = false);
+      hiddenCols.clear();
+      document.getElementById('searchInput').value = '';
+      document.getElementById('groupFilter').value = 'all';
+      document.getElementById('nerveFilter').value = 'all';
+      restoreTableOrder();
+    }
+
+    document.querySelectorAll('.svg-part').forEach(el => {
+      el.addEventListener('click', () => {
+        const panel = el.closest('.diag-panel');
+        panel.querySelectorAll('.svg-part').forEach(s => s.classList.remove('active-part'));
+        const id = el.getAttribute('data-id');
+        panel.querySelectorAll(`.svg-part[data-id="${id}"]`).forEach(s => s.classList.add('active-part'));
+        const d = SVG_DATA[id];
+        if (!d) return;
+        const p = panel.id === 'diag-face' ? 'f' : (panel.id === 'diag-mastic' ? 'm' : 'n');
+        document.getElementById(p + 'Group').textContent = d.group;
+        document.getElementById(p + 'Nerve').textContent = d.nerve;
+        document.getElementById(p + 'Title').textContent = d.name;
+        document.getElementById(p + 'Origo').textContent = d.origo;
+        document.getElementById(p + 'Insertio').textContent = d.insertio;
+        document.getElementById(p + 'Func').textContent = d.func;
+      });
+    });
+
+    function updateExamCols() {
+      hiddenCols.clear();
+      document.querySelectorAll('.exam-cb:checked').forEach(cb => hiddenCols.add(cb.value));
+      renderTable();
+    }
+
+    function revealAllCells() {
+      document.querySelectorAll('.recall-cell').forEach(c => {
+        c.classList.remove('is-hidden');
+        c.classList.add('is-revealed');
+      });
+    }
+
+    function blurAllActiveCols() {
+      renderTable();
+    }
+
+    function shuffleTableOrder() {
+      for (let i = tableOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [tableOrder[i], tableOrder[j]] = [tableOrder[j], tableOrder[i]];
+      }
+      sortKey = null;
+      renderTable();
+    }
+
+    function restoreTableOrder() {
+      tableOrder = MUSCLES.map((_, i) => i);
+      sortKey = null;
+      renderTable();
+    }
+
+    function sortTable(key) {
+      if (sortKey === key) sortAsc = !sortAsc;
+      else { sortKey = key; sortAsc = true; }
+      renderTable();
+    }
+
+    function renderTable() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase();
+      const grp = document.getElementById('groupFilter').value;
+      const nrv = document.getElementById('nerveFilter').value;
+      const tbody = document.getElementById('muscleTbody');
+      tbody.innerHTML = '';
+
+      let list = tableOrder.map(i => MUSCLES[i]).filter(m => {
+        const matchGrp = grp === 'all' || grp === m.group || (grp === 'modiolus' && m.modiolus);
+        const matchNrv = nrv === 'all' || m.nerveKey === nrv;
+        const txt = `${m.name} ${m.groupLabel} ${m.origo} ${m.insertio} ${m.func} ${m.nerve}`.toLowerCase();
+        return matchGrp && matchNrv && txt.includes(q);
+      });
+
+      if (sortKey) {
+        list = list.slice().sort((a, b) => {
+          const vA = (a[sortKey] || '').toLowerCase();
+          const vB = (b[sortKey] || '').toLowerCase();
+          return sortAsc ? vA.localeCompare(vB, 'hr') : vB.localeCompare(vA, 'hr');
+        });
+      }
+
+      document.getElementById('tableCount').textContent = `Prikazano: ${list.length} / ${MUSCLES.length} mišića`;
+
+      const cell = (col, html, cls = '') => {
+        const isH = hiddenCols.has(col);
+        return `<td class="p-3 align-top recall-cell ${isH ? 'is-hidden' : ''} ${cls}" onclick="if(this.classList.contains('is-hidden')||this.classList.contains('is-revealed')){this.classList.toggle('is-hidden');this.classList.toggle('is-revealed');}"><div class="recall-inner">${html}</div></td>`;
+      };
+
+      list.forEach(m => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-[#0f7c8a]/5';
+        const mod = m.modiolus ? `<span class="inline-block ml-1 text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Modiolus</span>` : '';
+        tr.innerHTML =
+          cell('name', `<span class="font-bold italic">${m.name}</span>${mod}`, 'min-w-[190px]') +
+          `<td class="p-3 align-top text-xs muted font-semibold whitespace-nowrap">${m.groupLabel}</td>` +
+          cell('origo', m.origo) +
+          cell('insertio', m.insertio) +
+          cell('func', m.func) +
+          cell('nerve', `<span class="font-semibold text-[#0f7c8a]">${m.nerve}</span>`);
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Flashcards
+    let fcDeck = MUSCLES.map((_, i) => i);
+    let fcPos = 0;
+    let fcMastered = new Set();
+    let fcReview = new Set();
+    let fcFlipped = false;
+    let fcMode = 'all';
+
+    function setFcMode(mode, btn) {
+      fcMode = mode;
+      document.querySelectorAll('.fcmode-btn').forEach(b => {
+        b.className = 'fcmode-btn px-2.5 py-1.5 rounded-lg font-bold surface';
+      });
+      btn.className = 'fcmode-btn px-2.5 py-1.5 rounded-lg font-bold bg-[#0f7c8a] text-white';
+      renderFlashcard();
+    }
+
+    function applyFcFilter() {
+      const f = document.getElementById('fcGroupFilter').value;
+      fcDeck = [];
+      MUSCLES.forEach((m, i) => {
+        if (f === 'all') fcDeck.push(i);
+        else if (f === 'review' && fcReview.has(i)) fcDeck.push(i);
+        else if (f === 'modiolus' && m.modiolus) fcDeck.push(i);
+        else if (m.group === f) fcDeck.push(i);
+      });
+      fcPos = 0;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      document.getElementById('fcMastered').textContent = fcMastered.size;
+      document.getElementById('fcProgressBar').style.width = `${Math.round((fcMastered.size / MUSCLES.length) * 100)}%`;
+
+      if (fcDeck.length === 0) {
+        document.getElementById('fcGroupTag').textContent = 'Prazno';
+        document.getElementById('fcCounter').textContent = '0 / 0';
+        document.getElementById('fcFrontName').textContent = 'Nema kartica u ovom filtru';
+        document.getElementById('fcBackBody').innerHTML = '';
+        return;
+      }
+      if (fcPos >= fcDeck.length) fcPos = 0;
+      const m = MUSCLES[fcDeck[fcPos]];
+      document.getElementById('fcGroupTag').textContent = m.groupLabel;
+      document.getElementById('fcCounter').textContent = `${fcPos + 1} / ${fcDeck.length}`;
+      document.getElementById('fcFrontName').textContent = m.name;
+      document.getElementById('fcBackName').textContent = m.name;
+      document.getElementById('fcBackNerve').textContent = m.nerve;
+
+      const body = document.getElementById('fcBackBody');
+      if (fcMode === 'nerve') {
+        body.innerHTML = `<div class="text-center py-6 text-lg font-extrabold text-[#0f7c8a]">${m.nerve}</div>`;
+      } else if (fcMode === 'func') {
+        body.innerHTML = `<div class="py-2"><strong class="text-[#b86e00]">Funkcija:</strong> ${m.func}</div>`;
+      } else {
+        body.innerHTML = `<div><strong class="text-[#0f7c8a]">Polazište:</strong> ${m.origo}</div><div><strong class="text-[#16a34a]">Hvatište:</strong> ${m.insertio}</div><div><strong class="text-[#b86e00]">Funkcija:</strong> ${m.func}</div>`;
+      }
+
+      fcFlipped = false;
+      document.getElementById('fcInner').classList.remove('rotate-y-180');
+    }
+
+    function flipFlashcard() {
+      if (!fcDeck.length) return;
+      fcFlipped = !fcFlipped;
+      document.getElementById('fcInner').classList.toggle('rotate-y-180', fcFlipped);
+    }
+    function nextCard() { if (fcDeck.length) { fcPos = (fcPos + 1) % fcDeck.length; renderFlashcard(); } }
+    function prevCard() { if (fcDeck.length) { fcPos = (fcPos - 1 + fcDeck.length) % fcDeck.length; renderFlashcard(); } }
+    function markCard(known) {
+      if (!fcDeck.length) return;
+      const idx = fcDeck[fcPos];
+      if (known) { fcMastered.add(idx); fcReview.delete(idx); }
+      else { fcReview.add(idx); fcMastered.delete(idx); }
+      nextCard();
+    }
+    function shuffleCards() {
+      for (let i = fcDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+      }
+      fcPos = 0;
+      renderFlashcard();
+    }
+    function resetMastered() {
+      fcMastered.clear();
+      fcReview.clear();
+      renderFlashcard();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTable();
+      renderFlashcard();
+    });
+  </script>
+</body>
+</html>

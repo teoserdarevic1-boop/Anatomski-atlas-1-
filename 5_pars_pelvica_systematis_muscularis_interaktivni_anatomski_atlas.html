@@ -1,0 +1,2751 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5. Pars pelvica systematis muscularis – Interaktivni anatomski atlas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      --primary: #8b1e3f;
+      --primary-light: #fbe9ee;
+      --accent: #0f4c81;
+      --accent-light: #e6f0fa;
+      --nerve: #eab308;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .latin {
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    /* Interactive SVG styles */
+    .interactive-part {
+      cursor: pointer;
+      transition: filter 0.18s ease, opacity 0.25s ease, stroke-width 0.18s ease;
+    }
+
+    .interactive-part:hover {
+      filter: brightness(1.09) drop-shadow(0 0 5px rgba(15, 23, 42, 0.3));
+    }
+
+    .interactive-part.selected-part {
+      filter: brightness(1.12) drop-shadow(0 0 6px rgba(139, 30, 63, 0.65));
+      stroke: #0f172a !important;
+      stroke-width: 3px !important;
+    }
+
+    /* Blind / Exam mode labels */
+    .blind-labels text.label-text {
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+
+    .blind-table .blur-cell {
+      filter: blur(5px);
+      user-select: none;
+      cursor: pointer;
+      transition: filter 0.2s ease, background-color 0.2s ease;
+      background-color: #f1f5f9;
+      border-radius: 6px;
+    }
+
+    .blind-table .blur-cell.revealed {
+      filter: none;
+      background-color: transparent;
+    }
+
+    /* Flashcard 3D flip */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      height: 7px;
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-rose-200 selection:text-rose-950">
+
+  <!-- HERO HEADER -->
+  <header class="bg-gradient-to-br from-slate-900 via-slate-800 to-[#5c162e] text-white border-b-4 border-amber-400 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+        <span class="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-amber-300 text-xs font-bold tracking-wider uppercase px-3.5 py-1.5 rounded-full">
+          <span>Sustavna i topografska anatomija</span>
+          <span>•</span>
+          <span>Interaktivni Canvas Atlas</span>
+        </span>
+        <div class="flex items-center gap-2 text-xs text-slate-300 bg-black/25 px-3 py-1.5 rounded-full border border-white/10">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Terminologia Anatomica (TA2)</span>
+        </div>
+      </div>
+
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3">
+        5. Pars pelvica systematis muscularis
+      </h1>
+      <p class="text-slate-200 max-w-3xl text-sm sm:text-base leading-relaxed">
+        Cjeloviti interaktivni vodič za građu male zdjelice (<span class="latin text-amber-200">pelvis minor</span>), mišićno dno (<span class="latin text-amber-200">diaphragma pelvis</span> i <span class="latin text-amber-200">musculi perinei</span>), koronalnu topografiju (<span class="latin text-amber-200">fossa ischioanalis</span>), inervaciju (<span class="latin text-amber-200">plexus sacralis et coccygeus</span>) te aktivnu provjeru znanja za kolokvij i ispit.
+      </p>
+    </div>
+  </header>
+
+  <!-- STICKY NAVIGATION & EXAM TOOLBAR -->
+  <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-2 gap-2">
+        <ul class="flex items-center gap-1 overflow-x-auto py-1 text-xs sm:text-sm font-semibold">
+          <li><a href="#pelvis" class="whitespace-nowrap px-3 py-1.5 rounded-lg text-slate-700 hover:bg-rose-50 hover:text-[#8b1e3f] transition">5.1. Pelvis</a></li>
+          <li><a href="#model3d" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-rose-50 text-[#8b1e3f] font-bold hover:bg-rose-100 transition">🧊 3D Zdjelica (360°)</a></li>
+          <li><a href="#diaphragma" class="whitespace-nowrap px-3 py-1.5 rounded-lg text-slate-700 hover:bg-rose-50 hover:text-[#8b1e3f] transition">5.1.1. Diaphragma pelvis</a></li>
+          <li><a href="#koronalni" class="whitespace-nowrap px-3 py-1.5 rounded-lg text-slate-700 hover:bg-rose-50 hover:text-[#8b1e3f] transition">Koronalni presjek</a></li>
+          <li><a href="#kontinencija" class="whitespace-nowrap px-3 py-1.5 rounded-lg text-slate-700 hover:bg-rose-50 hover:text-[#8b1e3f] transition">Kontinencija</a></li>
+          <li><a href="#perinei" class="whitespace-nowrap px-3 py-1.5 rounded-lg text-slate-700 hover:bg-rose-50 hover:text-[#8b1e3f] transition">5.1.2. Musculi perinei</a></li>
+          <li><a href="#inervacija" class="whitespace-nowrap px-3 py-1.5 rounded-lg text-slate-700 hover:bg-rose-50 hover:text-[#8b1e3f] transition">5.2. Inervacija</a></li>
+          <li><a href="#klinika" class="whitespace-nowrap px-3 py-1.5 rounded-lg text-slate-700 hover:bg-rose-50 hover:text-[#8b1e3f] transition">Klinika</a></li>
+          <li><a href="#tablica" class="whitespace-nowrap px-3 py-1.5 rounded-lg text-slate-700 hover:bg-rose-50 hover:text-[#8b1e3f] transition">Tablica</a></li>
+          <li><a href="#flashcards" class="whitespace-nowrap px-3 py-1.5 rounded-lg text-slate-700 hover:bg-rose-50 hover:text-[#8b1e3f] transition">Kartice</a></li>
+          <li><a href="#kviz" class="whitespace-nowrap px-3 py-1.5 rounded-lg text-slate-700 hover:bg-rose-50 hover:text-[#8b1e3f] transition">Kviz</a></li>
+        </ul>
+
+        <!-- Global Exam / Blind Mode Toggle -->
+        <div class="flex items-center gap-2 self-end md:self-auto">
+          <button id="globalBlindBtn" onclick="toggleGlobalBlindMode()" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-bold border border-slate-300 bg-slate-100 text-slate-700 hover:bg-amber-100 hover:border-amber-400 hover:text-amber-900 transition shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+            </svg>
+            <span id="globalBlindText">Ispitni mod: Sakrij nazive</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- 5.1. PELVIS (UVOD) -->
+    <section id="pelvis" class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 sm:p-8">
+      <h2 class="text-xl sm:text-2xl font-bold text-[#8b1e3f] border-b-2 border-rose-100 pb-3 mb-4">
+        5.1. Pelvis – Građa i opća organizacija zdjeličnog dna
+      </h2>
+      <p class="text-slate-700 leading-relaxed mb-5">
+        Zdjelica (<span class="latin text-slate-900">pelvis</span>) predstavlja dio trupa koji se u užem anatomskom smislu odnosi na područje <strong>male zdjelice</strong> (<span class="latin text-slate-900">pelvis minor</span>), koja tvori posebnu anatomsku cjelinu. Prema gore se zdjelična šupljina bez oštre granice nastavlja u trbušnu šupljinu (<span class="latin text-slate-900">cavitas abdominalis</span>) preko gornjeg otvora zdjelice (<span class="latin text-slate-900">apertura pelvis superior</span>).
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <h3 class="font-bold text-[#8b1e3f] text-base mb-1.5">Koštane stijenke</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            <strong>Straga:</strong> križna kost (<span class="latin">os sacrum</span>) i trtična kost (<span class="latin">os coccygis</span>).<br>
+            <strong>Bočno i sprijeda:</strong> lijeva i desna zdjelična kost (<span class="latin">os coxae</span>), spojene sprijeda preponskom simfizom (<span class="latin">symphysis pubica</span>).
+          </p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <h3 class="font-bold text-[#8b1e3f] text-base mb-1.5">Donja stijenka (Dno zdjelice)</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Izgrađena od više slojeva <strong>mišića i fascija</strong> poredanih jedan iznad drugoga. Niti jedan pojedinačni sloj ne zatvara donji otvor zdjelice (<span class="latin">apertura pelvis inferior</span>) u potpunosti!
+          </p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <h3 class="font-bold text-[#8b1e3f] text-base mb-1.5">Glavne funkcije dna</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            1. Pridržavanje zdjeličnih organa protiv intraabdominalnog tlaka.<br>
+            2. Prolaz za rektum, uretru i (kod žena) vaginu.<br>
+            3. Varijabilno i voljno zatvaranje tjelesnih otvora (sfinkterska uloga).
+          </p>
+        </div>
+      </div>
+
+      <h3 class="text-lg font-bold text-[#0f4c81] mb-2">Slojevitost mišićnog dna (odozgo prema dolje)</h3>
+      <ol class="list-decimal list-inside space-y-2 text-slate-700 mb-5">
+        <li>
+          <strong><span class="latin text-slate-900">Diaphragma pelvis</span> (gornji, dublji sloj):</strong> Mišićna ploča oblika lijevka koja se svojim širim krajem hvata za stijenke zdjelice. Tvore je dva parna mišića: <span class="latin">m. levator ani</span> i <span class="latin">m. coccygeus</span>.
+        </li>
+        <li>
+          <strong><span class="latin text-slate-900">Musculi perinei</span> (donji, površniji sloj):</strong> Nalaze se u prednjem donjem dijelu izlaza zdjelice, ispod procjepa <span class="latin">hiatus levatorius</span> te ga premošćuju s donje strane. Dije se na <span class="latin">musculi regionis urogenitalis</span> i <span class="latin">musculi regionis analis</span>.
+        </li>
+      </ol>
+
+      <div class="bg-sky-50 border-l-4 border-[#0f4c81] rounded-r-xl p-4 text-sm text-slate-700">
+        <strong class="block text-[#0f4c81] text-base mb-1">Prolaz organa kroz <span class="latin">hiatus levatorius</span> i spolna razlika:</strong>
+        Između desnog i lijevog <span class="latin">m. levator ani</span> nalazi se sagitalni procjep – <span class="latin">hiatus levatorius</span>. Središnje vezivno tkivo međice (<span class="latin">corpus perineale</span>) dijeli taj procjep na dva dijela:
+        <ul class="list-disc list-inside mt-1.5 space-y-1">
+          <li><strong><span class="latin">Hiatus urogenitalis</span> (sprijeda):</strong> služi za prolaz uretre, a kod žena i vagine.</li>
+          <li><strong><span class="latin">Hiatus anorectalis</span> (straga):</strong> služi kao prolaz za rektum (<span class="latin">junctio anorectalis</span>).</li>
+        </ul>
+        <p class="mt-2">
+          <strong>Spolna razlika:</strong> Budući da kod žena kroz urogenitalni dio prolaze i uretra i vagina, otvor je širi, dok kod muškaraca prolazi samo uretra – zato je urogenitalna mišićna ploča kod muškaraca čvršća i solidnija.
+        </p>
+      </div>
+    </section>
+
+    <!-- NOVA SEKCIJA: INTERAKTIVNI 3D MODEL ZDJELICE (360°) -->
+    <section id="model3d" class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-rose-100 pb-3 mb-4">
+        <div>
+          <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-rose-100 text-[#8b1e3f] mb-1">Interaktivni 360° prikaz</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-[#8b1e3f]">
+            3D Model male zdjelice i zdjeličnog dna (<span class="latin">Pelvis minor &amp; Diaphragma pelvis</span>)
+          </h2>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="set3DCameraPreset('iso')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-white hover:bg-slate-700 transition">3D Kosi pogled</button>
+          <button onclick="set3DCameraPreset('top')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:border-[#8b1e3f] transition">Odozgo (Superior)</button>
+          <button onclick="set3DCameraPreset('bottom')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:border-[#8b1e3f] transition">Odozdo (Perineum)</button>
+          <button onclick="set3DCameraPreset('side')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:border-[#8b1e3f] transition">Bočno (Sagitalno)</button>
+        </div>
+      </div>
+
+      <p class="text-sm text-slate-600 mb-4">
+        <strong>Upravljanje:</strong> Povuci mišem (ili prstom na mobitelu) za slobodnu rotaciju u <strong>360°</strong>, kotačićem miša (ili s dva prsta) približi/udalji, a <strong>klikom na bilo koju 3D strukturu</strong> prikaži njezin anatomski opis.
+      </p>
+
+      <!-- Layer Toggles -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3 bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="toggle3DLayer('bones', this)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#b5a47d] text-slate-950 shadow-sm transition">
+            🦴 Koštani obruč
+          </button>
+          <button onclick="toggle3DBoneXray(this)" id="btn3DXray" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 shadow-sm transition">
+            👻 Prozirne kosti: UKLJUČENO
+          </button>
+          <button onclick="toggle3DLayer('diaphragm', this)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#8b1e3f] text-white shadow-sm transition">
+            🥩 Diaphragma pelvis
+          </button>
+          <button onclick="toggle3DLayer('perineum', this)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0f4c81] text-white shadow-sm transition">
+            🔻 Musculi perinei
+          </button>
+          <button onclick="toggle3DLayer('organs', this)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-600 text-white shadow-sm transition">
+            🩺 Organi (Mjehur, Rektum, Vagina/Prostata)
+          </button>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="toggle3DSex(this)" id="btn3DSex" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-700 text-white shadow-sm transition">
+            ♀️ Model: Ženska zdjelica
+          </button>
+          <button onclick="toggle3DAutoRotate(this)" id="btn3DRotate" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition">
+            🔄 Auto-rotacija: ISKLJUČENA
+          </button>
+        </div>
+      </div>
+
+      <!-- 3D Canvas Container -->
+      <div class="relative w-full h-[500px] sm:h-[600px] rounded-2xl overflow-hidden border-2 border-slate-300 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 shadow-inner">
+        <div id="pelvis3DContainer" class="w-full h-full cursor-grab active:cursor-grabbing"></div>
+        <!-- 3D Floating HTML Pins Container -->
+        <div id="pelvis3DPins" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+        <!-- Floating Legend Overlay -->
+        <div class="absolute top-3 left-3 pointer-events-none bg-slate-950/80 backdrop-blur-md text-white text-[11px] px-3 py-2 rounded-xl border border-white/15 space-y-1">
+          <div class="font-bold text-amber-300 uppercase tracking-wider">Anatomska orijentacija (1:1)</div>
+          <div><span class="text-rose-400 font-bold">Ventralno (+Z):</span> Symphysis pubica &amp; Vesica urinaria</div>
+          <div><span class="text-sky-400 font-bold">Dorzalno (-Z):</span> Os sacrum, Os coccygis &amp; Rectum</div>
+        </div>
+
+        <!-- Selected 3D Structure Floating Card -->
+        <div id="info3DPanel" class="absolute bottom-3 left-3 right-3 sm:right-auto sm:max-w-xl bg-white/95 backdrop-blur-md border-l-4 border-[#8b1e3f] rounded-xl p-3.5 shadow-xl text-xs sm:text-sm text-slate-800">
+          <strong class="text-[#8b1e3f] block mb-0.5">Anatomski 3D model male zdjelice (1:1):</strong>
+          Povuci za rotaciju u 360°, zumiraj kotačićem ili klikni izravno na bilo koju kost, mišićni snop ili organ za detaljni opis.
+        </div>
+      </div>
+    </section>
+
+    <!-- 5.1.1. DIAPHRAGMA PELVIS + PIN-POINT GAME -->
+    <section id="diaphragma" class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-rose-100 pb-3 mb-4">
+        <h2 class="text-xl sm:text-2xl font-bold text-[#8b1e3f]">
+          5.1.1. Diaphragma pelvis – Anatomija i interaktivni lokator
+        </h2>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="togglePinGame()" id="pinGameBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0f4c81] text-white hover:bg-sky-800 transition shadow-sm">
+            🎯 Pokreni test: Pronađi strukturu na slici
+          </button>
+        </div>
+      </div>
+
+      <p class="text-slate-700 mb-4">
+        <span class="latin text-slate-900">Diaphragma pelvis</span> s gornje strane (koja gleda u zdjeličnu šupljinu) prekrivena je fascijom <span class="latin">fascia superior diaphragmatis pelvis</span>, a s donje strane nalazi se <span class="latin">fascia inferior diaphragmatis pelvis</span>. Primarni i najveći mišić je <span class="latin">m. levator ani</span>, a straga ga nadopunjuje <span class="latin">m. coccygeus</span>.
+      </p>
+
+      <!-- Pin-point Game Banner (Hidden by default) -->
+      <div id="pinGameBar" class="hidden mb-4 bg-amber-50 border-2 border-amber-400 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800 block">Zadatak • Klikni na traženu strukturu na Slici 1:</span>
+          <div id="pinTargetText" class="text-lg font-extrabold text-slate-900 mt-0.5">M. iliococcygeus</div>
+          <div id="pinFeedbackText" class="text-xs font-semibold text-slate-600 mt-1">Klikni izravno na dio sheme ispod.</div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="bg-white border border-amber-300 px-3 py-1.5 rounded-lg text-center">
+            <span class="text-[11px] text-slate-500 block font-semibold">Rezultat</span>
+            <span id="pinScore" class="text-base font-extrabold text-[#8b1e3f]">0 / 0</span>
+          </div>
+          <button onclick="nextPinTarget()" class="px-3 py-2 rounded-lg bg-slate-800 text-white text-xs font-bold hover:bg-slate-700 transition">
+            Preskoči →
+          </button>
+        </div>
+      </div>
+
+      <!-- Slika 1 -->
+      <div class="bg-slate-50/70 border border-slate-200 rounded-xl p-4 mb-5">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+          <span class="font-bold text-[#0f4c81] text-sm sm:text-base">Slika 1: Diaphragma pelvis – pogled odozgo (superiorni prikaz male zdjelice)</span>
+          <span class="text-xs text-slate-500">Kliknite na strukturu za detalje (ili u ispitnom modu kliknite na crtu za otkrivanje naziva)</span>
+        </div>
+
+        <div class="w-full overflow-x-auto flex justify-center">
+          <svg id="svg-fig1" viewBox="0 0 760 540" class="max-w-full h-auto rounded-xl border border-slate-200 bg-white" aria-label="Prikaz diaphragma pelvis odozgo">
+            <defs>
+              <radialGradient id="pelvisBg" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#fff8f8"/>
+                <stop offset="100%" stop-color="#f3ece6"/>
+              </radialGradient>
+            </defs>
+
+            <rect x="0" y="0" width="760" height="540" rx="12" fill="url(#pelvisBg)"/>
+
+            <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">ANTERIOR (Sprijeda – Symphysis pubica)</text>
+            <text x="380" y="525" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">POSTERIOR (Straga – Os sacrum i Os coccygis)</text>
+
+            <!-- Os coxae -->
+            <path class="interactive-part" data-part="os_coxae" data-name="Os coxae"
+                  data-info="<strong>Os coxae &amp; Symphysis pubica:</strong> Prednji i bočni koštani okvir male zdjelice. Sprijeda se desna i lijeva preponska kost spajaju u simfizu (<span class='latin'>symphysis pubica</span>), s čije stražnje/unutarnje strane polaze prednji snopovi <span class='latin'>m. levator ani</span>."
+                  d="M 355 44 C 260 46, 155 110, 125 225 C 105 305, 145 390, 215 425 L 245 395 C 185 360, 155 295, 170 225 C 190 140, 275 88, 355 82 Z"
+                  fill="#f2ead3" stroke="#b5a47d" stroke-width="2.5"/>
+            <path class="interactive-part" data-part="os_coxae" data-name="Os coxae"
+                  data-info="<strong>Os coxae &amp; Symphysis pubica:</strong> Prednji i bočni koštani okvir male zdjelice. Sprijeda se desna i lijeva preponska kost spajaju u simfizu (<span class='latin'>symphysis pubica</span>), s čije stražnje/unutarnje strane polaze prednji snopovi <span class='latin'>m. levator ani</span>."
+                  d="M 405 44 C 500 46, 605 110, 635 225 C 655 305, 615 390, 545 425 L 515 395 C 575 360, 605 295, 590 225 C 570 140, 485 88, 405 82 Z"
+                  fill="#f2ead3" stroke="#b5a47d" stroke-width="2.5"/>
+
+            <!-- Symphysis pubica -->
+            <rect class="interactive-part" data-part="symphysis" data-name="Symphysis pubica"
+                  data-info="<strong>Symphysis pubica:</strong> Hrskavični spoj između lijeve i desne preponske kosti sprijeda."
+                  x="355" y="44" width="50" height="38" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+
+            <!-- Spina ischiadica -->
+            <polygon class="interactive-part" data-part="spina_ischiadica" data-name="Spina ischiadica"
+                     data-info="<strong>Spina ischiadica:</strong> Koštani trn na stražnjem rubu sjedne kosti. Na nju se straga hvata <span class='latin'>arcus tendineus m. levatoris ani</span> te s nje polazi <span class='latin'>m. coccygeus</span>."
+                     points="175,342 208,352 192,368" fill="#e5d9b6" stroke="#9d8b61" stroke-width="2"/>
+            <polygon class="interactive-part" data-part="spina_ischiadica" data-name="Spina ischiadica"
+                     data-info="<strong>Spina ischiadica:</strong> Koštani trn na stražnjem rubu sjedne kosti. Na nju se straga hvata <span class='latin'>arcus tendineus m. levatoris ani</span> te s nje polazi <span class='latin'>m. coccygeus</span>."
+                     points="585,342 552,352 568,368" fill="#e5d9b6" stroke="#9d8b61" stroke-width="2"/>
+
+            <!-- Os sacrum & Os coccygis -->
+            <path class="interactive-part" data-part="sacrum_coccyx" data-name="Os sacrum i Os coccygis"
+                  data-info="<strong>Os sacrum i Os coccygis:</strong> Stražnja koštana stijenka male zdjelice. Na vrh i bočne rubove trtične kosti hvataju se <span class='latin'>m. coccygeus</span>, <span class='latin'>m. iliococcygeus</span> i <span class='latin'>lig. anococcygeum</span>."
+                  d="M 245 420 Q 380 455 515 420 L 495 485 Q 380 510 265 485 Z"
+                  fill="#f2ead3" stroke="#b5a47d" stroke-width="2.5"/>
+            <path class="interactive-part" data-part="sacrum_coccyx" data-name="Os sacrum i Os coccygis"
+                  data-info="<strong>Os coccygis (trtična kost):</strong> Donji nastavak križne kosti. Kontrakcijom <span class='latin'>m. coccygeus</span> povlači trtičnu kost prema naprijed i tako podiže zdjelično dno."
+                  d="M 355 438 L 405 438 L 392 492 L 368 492 Z"
+                  fill="#e7dcc0" stroke="#9d8b61" stroke-width="2"/>
+
+            <!-- M. obturatorius internus -->
+            <path class="interactive-part" data-part="obturatorius" data-name="M. obturatorius internus"
+                  data-info="<strong>M. obturatorius internus i Fascia obturatoria:</strong> Mišić bočne stijenke male zdjelice. Njegova fascija tvori tetivni luk (<span class='latin'>arcus tendineus m. levatoris ani</span>) s kojeg polazi <span class='latin'>m. iliococcygeus</span>."
+                  d="M 172 225 C 190 140, 260 95, 330 88 L 330 112 C 275 120, 212 162, 198 228 C 190 278, 200 320, 215 348 L 185 344 C 165 305, 160 265, 172 225 Z"
+                  fill="#d4848d" opacity="0.65" stroke="#a64b56" stroke-width="1.5"/>
+            <path class="interactive-part" data-part="obturatorius" data-name="M. obturatorius internus"
+                  data-info="<strong>M. obturatorius internus i Fascia obturatoria:</strong> Mišić bočne stijenke male zdjelice. Njegova fascija tvori tetivni luk (<span class='latin'>arcus tendineus m. levatoris ani</span>) s kojeg polazi <span class='latin'>m. iliococcygeus</span>."
+                  d="M 588 225 C 570 140, 500 95, 430 88 L 430 112 C 485 120, 548 162, 562 228 C 570 278, 560 320, 545 348 L 575 344 C 595 305, 600 265, 588 225 Z"
+                  fill="#d4848d" opacity="0.65" stroke="#a64b56" stroke-width="1.5"/>
+
+            <!-- M. coccygeus -->
+            <path class="interactive-part" data-part="m_coccygeus" data-name="M. coccygeus"
+                  data-info="<strong>M. coccygeus:</strong> Stražnji parni mišić <span class='latin'>diaphragmae pelvis</span>. Polazi sa <span class='latin'>spina ischiadica</span> i hvata se na <span class='latin'>os coccygis</span>. Statički učvršćuje dno i povlači trticu naprijed. Inervacija: izravni ogranci <span class='latin'>plexus sacralis</span> (S3–S4)."
+                  d="M 206 352 L 358 438 L 355 470 L 210 385 Z"
+                  fill="#b84a58" stroke="#7d222e" stroke-width="2"/>
+            <path class="interactive-part" data-part="m_coccygeus" data-name="M. coccygeus"
+                  data-info="<strong>M. coccygeus:</strong> Stražnji parni mišić <span class='latin'>diaphragmae pelvis</span>. Polazi sa <span class='latin'>spina ischiadica</span> i hvata se na <span class='latin'>os coccygis</span>. Statički učvršćuje dno i povlači trticu naprijed. Inervacija: izravni ogranci <span class='latin'>plexus sacralis</span> (S3–S4)."
+                  d="M 554 352 L 402 438 L 405 470 L 550 385 Z"
+                  fill="#b84a58" stroke="#7d222e" stroke-width="2"/>
+
+            <!-- M. iliococcygeus -->
+            <path class="interactive-part" data-part="m_iliococcygeus" data-name="M. iliococcygeus"
+                  data-info="<strong>M. iliococcygeus (dio m. levator ani):</strong> Polazi s <span class='latin'>arcus tendineus m. levatoris ani</span>, a hvata se na <span class='latin'>os coccygis</span> i <span class='latin'>lig. anococcygeum</span>. Tvori stražnje-bočni dio zdjelične dijafragme."
+                  d="M 205 235 C 215 280, 225 320, 206 352 L 358 438 L 368 410 L 368 360 C 310 340, 245 290, 205 235 Z"
+                  fill="#d9626f" stroke="#9e2a38" stroke-width="1.8"/>
+            <path class="interactive-part" data-part="m_iliococcygeus" data-name="M. iliococcygeus"
+                  data-info="<strong>M. iliococcygeus (dio m. levator ani):</strong> Polazi s <span class='latin'>arcus tendineus m. levatoris ani</span>, a hvata se na <span class='latin'>os coccygis</span> i <span class='latin'>lig. anococcygeum</span>. Tvori stražnje-bočni dio zdjelične dijafragme."
+                  d="M 555 235 C 545 280, 535 320, 554 352 L 402 438 L 392 410 L 392 360 C 450 340, 515 290, 555 235 Z"
+                  fill="#d9626f" stroke="#9e2a38" stroke-width="1.8"/>
+
+            <!-- Arcus tendineus -->
+            <path class="interactive-part" data-part="arcus_tendineus" data-name="Arcus tendineus m. levatoris ani"
+                  data-info="<strong>Arcus tendineus m. levatoris ani:</strong> Zadebljanje <span class='latin'>fasciae obturatoriae</span> oblika pruge koja počinje od <span class='latin'>canalis obturatorius</span> sprijeda i pruža se prema natrag do <span class='latin'>spina ischiadica</span>."
+                  d="M 295 112 C 235 148, 200 205, 200 250 C 200 295, 205 328, 206 352"
+                  fill="none" stroke="#93c5fd" stroke-width="6.5" stroke-linecap="round"/>
+            <path class="interactive-part" data-part="arcus_tendineus" data-name="Arcus tendineus m. levatoris ani"
+                  data-info="<strong>Arcus tendineus m. levatoris ani:</strong> Zadebljanje <span class='latin'>fasciae obturatoriae</span> oblika pruge koja počinje od <span class='latin'>canalis obturatorius</span> sprijeda i pruža se prema natrag do <span class='latin'>spina ischiadica</span>."
+                  d="M 465 112 C 525 148, 560 205, 560 250 C 560 295, 555 328, 554 352"
+                  fill="none" stroke="#93c5fd" stroke-width="6.5" stroke-linecap="round"/>
+
+            <!-- M. pubococcygeus -->
+            <path class="interactive-part" data-part="m_pubococcygeus" data-name="M. pubococcygeus"
+                  data-info="<strong>M. pubococcygeus (dio m. levator ani):</strong> Polazi s unutarnje površine preponske kosti lateralno od <span class='latin'>m. puboanalis / puborectalis</span>, a hvata se na <span class='latin'>lig. anococcygeum</span>."
+                  d="M 310 92 L 290 112 C 255 155, 250 220, 265 278 C 285 330, 330 355, 368 375 L 368 338 C 330 315, 305 265, 302 215 C 300 165, 315 120, 332 92 Z"
+                  fill="#cf4d5b" stroke="#8b1e3f" stroke-width="1.8"/>
+            <path class="interactive-part" data-part="m_pubococcygeus" data-name="M. pubococcygeus"
+                  data-info="<strong>M. pubococcygeus (dio m. levator ani):</strong> Polazi s unutarnje površine preponske kosti lateralno od <span class='latin'>m. puboanalis / puborectalis</span>, a hvata se na <span class='latin'>lig. anococcygeum</span>."
+                  d="M 450 92 L 470 112 C 505 155, 510 220, 495 278 C 475 330, 430 355, 392 375 L 392 338 C 430 315, 455 265, 458 215 C 460 165, 445 120, 428 92 Z"
+                  fill="#cf4d5b" stroke="#8b1e3f" stroke-width="1.8"/>
+
+            <!-- M. puboanalis / puborectalis -->
+            <path class="interactive-part" data-part="m_puboanalis" data-name="M. puboanalis (m. puborectalis)"
+                  data-info="<strong>M. puboanalis / m. puborectalis (dio m. levator ani):</strong> Polazi s unutarnje površine preponske kosti lateralno od simfize, obavija rektum poput petlje i hvata se na <span class='latin'>lig. anococcygeum</span>. Omeđuje <span class='latin'>hiatus levatorius</span> i svojim tonusom stvara <span class='latin'>flexura anorectalis</span>."
+                  d="M 332 86 L 352 86 C 345 150, 340 235, 348 282 C 355 318, 368 332, 380 332 C 392 332, 405 318, 412 282 C 420 235, 415 150, 408 86 L 428 86 C 438 155, 442 245, 430 296 C 420 338, 402 356, 380 356 C 358 356, 340 338, 330 296 C 318 245, 322 155, 332 86 Z"
+                  fill="#a82839" stroke="#69121e" stroke-width="2"/>
+
+            <!-- M. puboperinealis & M. pubovaginalis/puboprostaticus -->
+            <path class="interactive-part" data-part="m_puboperinealis" data-name="M. puboperinealis / pubovaginalis / puboprostaticus"
+                  data-info="<strong>M. puboperinealis i M. puboprostaticus / M. pubovaginalis:</strong> Unutarnja vlakna sa stražnje strane pubične kosti. <span class='latin'>M. puboperinealis</span> hvata se na središte međice (<span class='latin'>corpus perineale</span>); <span class='latin'>m. puboprostaticus</span> kod muškarca podiže prostatu, a <span class='latin'>m. pubovaginalis</span> kod žene sužava rodnicu u sagitalnom smjeru."
+                  d="M 352 88 L 363 88 L 360 218 L 348 218 Z"
+                  fill="#f08080" stroke="#9e2a38" stroke-width="1.3"/>
+            <path class="interactive-part" data-part="m_puboperinealis" data-name="M. puboperinealis / pubovaginalis / puboprostaticus"
+                  data-info="<strong>M. puboperinealis i M. puboprostaticus / M. pubovaginalis:</strong> Unutarnja vlakna sa stražnje strane pubične kosti. <span class='latin'>M. puboperinealis</span> hvata se na središte međice (<span class='latin'>corpus perineale</span>); <span class='latin'>m. puboprostaticus</span> kod muškarca podiže prostatu, a <span class='latin'>m. pubovaginalis</span> kod žene sužava rodnicu u sagitalnom smjeru."
+                  d="M 397 88 L 408 88 L 412 218 L 400 218 Z"
+                  fill="#f08080" stroke="#9e2a38" stroke-width="1.3"/>
+
+            <!-- Lig. anococcygeum -->
+            <rect class="interactive-part" data-part="lig_anococcygeum" data-name="Lig. anococcygeum"
+                  data-info="<strong>Lig. anococcygeum:</strong> Vezivni tračak u medijanoj ravnini razapet između rektuma i vrha trtične kosti. Hvatište je za <span class='latin'>m. puboanalis</span>, <span class='latin'>m. pubococcygeus</span>, <span class='latin'>m. iliococcygeus</span> i <span class='latin'>m. sphincter ani externus</span>."
+                  x="373" y="352" width="14" height="86" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.8"/>
+
+            <!-- Urethra & Vagina -->
+            <ellipse class="interactive-part" data-part="urethra" data-name="Urethra (Hiatus urogenitalis)"
+                     data-info="<strong>Urethra (u hiatus urogenitalis):</strong> Mokraćna cijev prolazi kroz prednji dio <span class='latin'>hiatus levatorius</span> (<span class='latin'>hiatus urogenitalis</span>)."
+                     cx="380" cy="128" rx="14" ry="11" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+            <ellipse class="interactive-part" data-part="vagina" data-name="Vagina (Hiatus urogenitalis)"
+                     data-info="<strong>Vagina (kod žena u hiatus urogenitalis):</strong> Kod žena kroz <span class='latin'>hiatus urogenitalis</span> iza uretre prolazi rodnica (kod muškaraca prolazi samo uretra)."
+                     cx="380" cy="176" rx="22" ry="18" fill="#fbcfe8" stroke="#be185d" stroke-width="2"/>
+
+            <!-- Corpus perineale -->
+            <path class="interactive-part" data-part="corpus_perineale" data-name="Corpus perineale"
+                  data-info="<strong>Corpus perineale (središte međice):</strong> Središnje fibromuskularno vezivno tijelo koje dijeli <span class='latin'>hiatus levatorius</span> na prednji <span class='latin'>hiatus urogenitalis</span> i stražnji <span class='latin'>hiatus anorectalis</span>."
+                  d="M 358 212 Q 380 202 402 212 Q 406 228 380 232 Q 354 228 358 212 Z"
+                  fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+
+            <!-- Rectum -->
+            <ellipse class="interactive-part" data-part="rectum" data-name="Rectum (Hiatus anorectalis)"
+                     data-info="<strong>Rectum (u hiatus anorectalis):</strong> Prolazi kroz stražnji dio <span class='latin'>hiatus levatorius</span> (<span class='latin'>hiatus anorectalis</span>), obuhvaćen petljom <span class='latin'>m. puboanalis</span>."
+                     cx="380" cy="285" rx="25" ry="26" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>
+
+            <!-- Canalis obturatorius -->
+            <circle class="interactive-part" data-part="canalis_obturatorius" data-name="Canalis obturatorius"
+                    data-info="<strong>Canalis obturatorius:</strong> Početna točka od koje prema natrag kreće <span class='latin'>arcus tendineus m. levatoris ani</span>."
+                    cx="295" cy="112" r="7" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+            <circle class="interactive-part" data-part="canalis_obturatorius" data-name="Canalis obturatorius"
+                    data-info="<strong>Canalis obturatorius:</strong> Početna točka od koje prema natrag kreće <span class='latin'>arcus tendineus m. levatoris ani</span>."
+                    cx="465" cy="112" r="7" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+
+            <!-- Labels & Leader Lines -->
+            <g class="svg-labels-group" font-size="11.5" font-weight="600" fill="#1e293b">
+              <line x1="295" y1="112" x2="110" y2="85" stroke="#475569" stroke-width="1"/>
+              <text class="label-text" x="14" y="88">Canalis obturatorius</text>
+
+              <line x1="220" y1="190" x2="112" y2="165" stroke="#475569" stroke-width="1"/>
+              <text class="label-text" x="12" y="156">Arcus tendineus</text>
+              <text class="label-text" x="12" y="170" font-style="italic">m. levatoris ani</text>
+
+              <line x1="280" y1="210" x2="115" y2="235" stroke="#475569" stroke-width="1"/>
+              <text class="label-text" x="12" y="238" font-style="italic">M. pubococcygeus</text>
+
+              <line x1="265" y1="320" x2="115" y2="310" stroke="#475569" stroke-width="1"/>
+              <text class="label-text" x="12" y="313" font-style="italic">M. iliococcygeus</text>
+
+              <line x1="185" y1="358" x2="105" y2="375" stroke="#475569" stroke-width="1"/>
+              <text class="label-text" x="12" y="378" font-style="italic">Spina ischiadica</text>
+
+              <line x1="280" y1="418" x2="115" y2="435" stroke="#475569" stroke-width="1"/>
+              <text class="label-text" x="12" y="438" font-style="italic">M. coccygeus</text>
+
+              <!-- Right side -->
+              <line x1="415" y1="130" x2="625" y2="95" stroke="#475569" stroke-width="1"/>
+              <text class="label-text" x="630" y="92">Urethra</text>
+              <text class="label-text" x="630" y="106" font-size="10.5" fill="#64748b">(Hiatus urogenitalis)</text>
+
+              <line x1="402" y1="176" x2="625" y2="155" stroke="#475569" stroke-width="1"/>
+              <text class="label-text" x="630" y="158">Vagina (žene)</text>
+
+              <line x1="402" y1="220" x2="625" y2="210" stroke="#475569" stroke-width="1"/>
+              <text class="label-text" x="630" y="213" font-style="italic">Corpus perineale</text>
+
+              <line x1="405" y1="285" x2="625" y2="275" stroke="#475569" stroke-width="1"/>
+              <text class="label-text" x="630" y="272">Rectum</text>
+              <text class="label-text" x="630" y="286" font-size="10.5" fill="#64748b">(Hiatus anorectalis)</text>
+
+              <line x1="425" y1="322" x2="625" y2="335" stroke="#475569" stroke-width="1"/>
+              <text class="label-text" x="630" y="332" font-style="italic">M. puboanalis</text>
+              <text class="label-text" x="630" y="346" font-size="10.5" fill="#64748b">(m. puborectalis)</text>
+
+              <line x1="387" y1="395" x2="625" y2="405" stroke="#475569" stroke-width="1"/>
+              <text class="label-text" x="630" y="408" font-style="italic">Lig. anococcygeum</text>
+
+              <line x1="440" y1="455" x2="625" y2="465" stroke="#475569" stroke-width="1"/>
+              <text class="label-text" x="630" y="468" font-style="italic">Os sacrum &amp; coccygis</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="info-panel mt-3 bg-white border border-slate-200 border-l-4 border-l-[#8b1e3f] rounded-lg p-3.5 text-sm text-slate-700" id="info-fig1">
+          Kliknite na bilo koji mišić, kost ili vezivnu strukturu na slici iznad kako biste vidjeli njezin točan opis, polazište, hvatište i ulogu.
+        </div>
+
+        <div class="flex flex-wrap gap-4 mt-3 text-xs text-slate-600">
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#f2ead3] border border-slate-400"></span> Kosti zdjelice</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#a82839]"></span> <span class="latin">M. puboanalis</span></span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#cf4d5b]"></span> <span class="latin">M. pubococcygeus</span></span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#d9626f]"></span> <span class="latin">M. iliococcygeus</span></span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#b84a58]"></span> <span class="latin">M. coccygeus</span></span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#cbd5e1] border border-slate-400"></span> Ligamenti / vezivo</span>
+        </div>
+      </div>
+
+      <div class="bg-amber-50 border-l-4 border-amber-500 rounded-r-xl p-4 text-sm text-slate-700">
+        <strong class="block text-amber-900 mb-1">Važna anatomska napomena (<span class="latin">m. puboanalis</span> vs. <span class="latin">m. puborectalis</span>):</strong>
+        Prema <span class="latin">Terminologia Anatomica</span>, <span class="latin">m. levator ani</span> dijeli se na 5 dijelova: <span class="latin">m. puboanalis, m. pubococcygeus, m. iliococcygeus, m. puboperinealis</span> te <span class="latin">m. puboprostaticus</span> (muškarac) / <span class="latin">m. pubovaginalis</span> (žena). U starijoj i kliničkoj literaturi petlja oko anorektalnog spoja naziva se <span class="latin">m. puborectalis</span>. Oba naziva opisuju mišićnu petlju koja stvara <span class="latin">flexura anorectalis</span>.
+      </div>
+    </section>
+
+    <!-- NOVA SEKCIJA: KORONALNI PRESJEK (LIJEVAK + FOSSA ISCHIOANALIS + ALCOCKOV KANAL) -->
+    <section id="koronalni" class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 sm:p-8">
+      <h2 class="text-xl sm:text-2xl font-bold text-[#8b1e3f] border-b-2 border-rose-100 pb-3 mb-4">
+        Koronalni (frontalni) presjek male zdjelice – Lijevak dijafragme i Fossa ischioanalis
+      </h2>
+      <p class="text-slate-700 mb-4">
+        Kako biste prostorno razumjeli zašto se <span class="latin text-slate-900">diaphragma pelvis</span> opisuje kao <strong>mišićni lijevak</strong>, pogledajte frontalni presjek u visini rektuma/analnog kanala. Ovdje se jasno vidi odnos između <span class="latin">m. obturatorius internus</span> (bočna stijenka), <span class="latin">m. levator ani</span> (kosi krov), <span class="latin">fossa ischioanalis</span> te <span class="latin">canalis pudendalis (Alcocki)</span> u kojem prolaze <span class="latin">n. pudendus</span> i <span class="latin">a. et v. pudenda interna</span>.
+      </p>
+
+      <div class="bg-slate-50/70 border border-slate-200 rounded-xl p-4">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+          <span class="font-bold text-[#0f4c81] text-sm sm:text-base">Slika 2 (Nova): Koronalni presjek male zdjelice i ischioanalne jame</span>
+          <span class="text-xs text-slate-500">Kliknite na slojeve, fascije, jamu ili kanal</span>
+        </div>
+
+        <div class="w-full overflow-x-auto flex justify-center">
+          <svg viewBox="0 0 760 460" class="max-w-full h-auto rounded-xl border border-slate-200 bg-white" aria-label="Koronalni presjek male zdjelice">
+            <rect x="0" y="0" width="760" height="460" rx="12" fill="#fafcff"/>
+
+            <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">KRANIJALNO (Cavitas pelvis – zdjelična šupljina)</text>
+            <text x="380" y="446" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">KAUDALNO (Perineum – koža međice)</text>
+
+            <!-- Os coxae (iliac/ischial bone cross section left & right) -->
+            <path class="interactive-part" data-info="<strong>Os coxae (Os ilium / Os ischii):</strong> Koštana bočna stijenka male zdjelice. S unutarnje strane polazi <span class='latin'>m. obturatorius internus</span>, a donji prošireni dio čini <span class='latin'>tuber ischiadicum</span>."
+                  d="M 110 55 L 155 65 L 145 205 L 175 335 L 125 345 L 95 205 Z"
+                  fill="#f2ead3" stroke="#b5a47d" stroke-width="2.5"/>
+            <path class="interactive-part" data-info="<strong>Os coxae (Os ilium / Os ischii):</strong> Koštana bočna stijenka male zdjelice. S unutarnje strane polazi <span class='latin'>m. obturatorius internus</span>, a donji prošireni dio čini <span class='latin'>tuber ischiadicum</span>."
+                  d="M 650 55 L 605 65 L 615 205 L 585 335 L 635 345 L 665 205 Z"
+                  fill="#f2ead3" stroke="#b5a47d" stroke-width="2.5"/>
+
+            <!-- M. obturatorius internus (left & right) -->
+            <path class="interactive-part" data-info="<strong>M. obturatorius internus:</strong> Oblaže unutarnju stranu koštane stijenke zdjelice. Čini lateralnu stijenku <span class='latin'>fossae ischioanalis</span>."
+                  d="M 155 85 L 182 95 L 188 320 L 168 325 L 148 205 Z"
+                  fill="#d9626f" stroke="#9e2a38" stroke-width="2"/>
+            <path class="interactive-part" data-info="<strong>M. obturatorius internus:</strong> Oblaže unutarnju stranu koštane stijenke zdjelice. Čini lateralnu stijenku <span class='latin'>fossae ischioanalis</span>."
+                  d="M 605 85 L 578 95 L 572 320 L 592 325 L 612 205 Z"
+                  fill="#d9626f" stroke="#9e2a38" stroke-width="2"/>
+
+            <!-- Fascia obturatoria (blue line on medial face of obturator internus) -->
+            <line class="interactive-part" data-info="<strong>Fascia obturatoria:</strong> Pokriva medijalnu plohu <span class='latin'>m. obturatorius internus</span>. U njezinu gornjem dijelu nastaje <span class='latin'>arcus tendineus m. levatoris ani</span>, a u donjem dijelu se cijepa tvoreći <span class='latin'>canalis pudendalis (Alcocki)</span>."
+                  x1="183" y1="95" x2="189" y2="320" stroke="#2563eb" stroke-width="3.5"/>
+            <line class="interactive-part" data-info="<strong>Fascia obturatoria:</strong> Pokriva medijalnu plohu <span class='latin'>m. obturatorius internus</span>. U njezinu gornjem dijelu nastaje <span class='latin'>arcus tendineus m. levatoris ani</span>, a u donjem dijelu se cijepa tvoreći <span class='latin'>canalis pudendalis (Alcocki)</span>."
+                  x1="577" y1="95" x2="571" y2="320" stroke="#2563eb" stroke-width="3.5"/>
+
+            <!-- Fossa ischioanalis (fat filled space) -->
+            <path class="interactive-part" data-info="<strong>Fossa ischioanalis (ishioanalna jama):</strong> Klinasti prostor ispunjen masnim tkivom (<span class='latin'>corpus adiposum fossae ischioanalis</span>) lijevo i desno od analnog kanala. Omogućuje širenje analnog kanala pri defekaciji. Medijalno i gore omeđuje je <span class='latin'>m. levator ani</span>, a lateralno <span class='latin'>m. obturatorius internus</span>."
+                  d="M 188 180 L 335 285 L 335 395 L 175 395 L 188 320 Z"
+                  fill="#fef9c3" stroke="#eab308" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <path class="interactive-part" data-info="<strong>Fossa ischioanalis (ishioanalna jama):</strong> Klinasti prostor ispunjen masnim tkivom (<span class='latin'>corpus adiposum fossae ischioanalis</span>) lijevo i desno od analnog kanala. Omogućuje širenje analnog kanala pri defekaciji. Medijalno i gore omeđuje je <span class='latin'>m. levator ani</span>, a lateralno <span class='latin'>m. obturatorius internus</span>."
+                  d="M 572 180 L 425 285 L 425 395 L 585 395 L 572 320 Z"
+                  fill="#fef9c3" stroke="#eab308" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+            <!-- Canalis pudendalis (Alcocki) -->
+            <g class="interactive-part" data-info="<strong>Canalis pudendalis (Alcockov kanal):</strong> Duplikatura <span class='latin'>fasciae obturatoriae</span> na lateralnoj stijenci <span class='latin'>fossae ischioanalis</span>. Kroz njega prolaze <strong><span class='latin'>n. pudendus</span></strong> te <strong><span class='latin'>a. i v. pudenda interna</span></strong>. Mjesto primjene pudendalnog bloka u porodništvu!"
+               transform="translate(192, 275)">
+              <ellipse cx="0" cy="0" rx="13" ry="18" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+              <circle cx="-2" cy="-7" r="4" fill="#dc2626"/>
+              <circle cx="4" cy="0" r="4" fill="#2563eb"/>
+              <circle cx="-2" cy="8" r="4" fill="#eab308"/>
+            </g>
+            <g class="interactive-part" data-info="<strong>Canalis pudendalis (Alcockov kanal):</strong> Duplikatura <span class='latin'>fasciae obturatoriae</span> na lateralnoj stijenci <span class='latin'>fossae ischioanalis</span>. Kroz njega prolaze <strong><span class='latin'>n. pudendus</span></strong> te <strong><span class='latin'>a. i v. pudenda interna</span></strong>. Mjesto primjene pudendalnog bloka u porodništvu!"
+               transform="translate(568, 275)">
+              <ellipse cx="0" cy="0" rx="13" ry="18" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+              <circle cx="2" cy="-7" r="4" fill="#dc2626"/>
+              <circle cx="-4" cy="0" r="4" fill="#2563eb"/>
+              <circle cx="2" cy="8" r="4" fill="#eab308"/>
+            </g>
+
+            <!-- Arcus tendineus m. levatoris ani (point of origin) -->
+            <circle class="interactive-part" data-info="<strong>Arcus tendineus m. levatoris ani:</strong> Tetivno zadebljanje <span class='latin'>fasciae obturatoriae</span> s kojeg polazi <span class='latin'>m. levator ani</span> (<span class='latin'>m. iliococcygeus</span>) i spušta se koso medijalno poput lijevka."
+                    cx="185" cy="175" r="7" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2.5"/>
+            <circle class="interactive-part" data-info="<strong>Arcus tendineus m. levatoris ani:</strong> Tetivno zadebljanje <span class='latin'>fasciae obturatoriae</span> s kojeg polazi <span class='latin'>m. levator ani</span> (<span class='latin'>m. iliococcygeus</span>) i spušta se koso medijalno poput lijevka."
+                    cx="575" cy="175" r="7" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2.5"/>
+
+            <!-- M. levator ani (funnel shape) -->
+            <path class="interactive-part" data-info="<strong>M. levator ani (lijevak diaphragmae pelvis):</strong> Pruža se koso od bočne stijenke zdjelice prema dolje i medijalno do rektuma/analnog kanala. Prekriven je s gornje strane s <span class='latin'>fascia superior</span>, a s donje s <span class='latin'>fascia inferior diaphragmatis pelvis</span>."
+                  d="M 188 172 L 340 272 L 335 292 L 185 188 Z"
+                  fill="#b83b4a" stroke="#69121e" stroke-width="2"/>
+            <path class="interactive-part" data-info="<strong>M. levator ani (lijevak diaphragmae pelvis):</strong> Pruža se koso od bočne stijenke zdjelice prema dolje i medijalno do rektuma/analnog kanala. Prekriven je s gornje strane s <span class='latin'>fascia superior</span>, a s donje s <span class='latin'>fascia inferior diaphragmatis pelvis</span>."
+                  d="M 572 172 L 420 272 L 425 292 L 575 188 Z"
+                  fill="#b83b4a" stroke="#69121e" stroke-width="2"/>
+
+            <!-- Fascia superior & inferior diaphragmatis pelvis -->
+            <line class="interactive-part" data-info="<strong>Fascia superior diaphragmatis pelvis:</strong> Fascija koja pokriva gornju (zdjeličnu) površinu <span class='latin'>diaphragmae pelvis</span>."
+                  x1="188" y1="168" x2="340" y2="268" stroke="#0284c7" stroke-width="2.5"/>
+            <line class="interactive-part" data-info="<strong>Fascia inferior diaphragmatis pelvis:</strong> Fascija koja pokriva donju površinu <span class='latin'>diaphragmae pelvis</span> i tvori medijalni/gornji svod <span class='latin'>fossae ischioanalis</span>."
+                  x1="186" y1="191" x2="335" y2="295" stroke="#0d9488" stroke-width="2.5"/>
+
+            <!-- Rectum & Canalis analis in center -->
+            <path class="interactive-part" data-info="<strong>Rectum i Canalis analis:</strong> Prolaze kroz središnji procjep lijevka (<span class='latin'>hiatus anorectalis</span>). U donje dvije trećine okruženi su voljnim <span class='latin'>m. sphincter ani externus</span>."
+                  d="M 335 75 C 330 140, 342 230, 345 280 L 348 395 L 412 395 L 415 280 C 418 230, 430 140, 425 75 Z"
+                  fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>
+            <line x1="380" y1="80" x2="380" y2="395" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+            <!-- M. sphincter ani externus (3 parts) -->
+            <rect class="interactive-part" data-info="<strong>M. sphincter ani externus (pars profunda, superficialis i subcutanea):</strong> Okružuje donje dvije trećine analnog kanala. Gornji dio (<span class='latin'>pars profunda</span>) stapa se s vlaknima <span class='latin'>m. puboanalis / levator ani</span>."
+                  x="325" y="295" width="20" height="95" rx="6" fill="#cf4d5b" stroke="#8b1e3f" stroke-width="2"/>
+            <rect class="interactive-part" data-info="<strong>M. sphincter ani externus (pars profunda, superficialis i subcutanea):</strong> Okružuje donje dvije trećine analnog kanala. Gornji dio (<span class='latin'>pars profunda</span>) stapa se s vlaknima <span class='latin'>m. puboanalis / levator ani</span>."
+                  x="415" y="295" width="20" height="95" rx="6" fill="#cf4d5b" stroke="#8b1e3f" stroke-width="2"/>
+
+            <!-- Skin line at bottom -->
+            <path d="M 120 398 Q 380 412 640 398" fill="none" stroke="#94a3b8" stroke-width="3"/>
+
+            <!-- Labels -->
+            <g class="svg-labels-group" font-size="11.5" font-weight="600" fill="#1e293b">
+              <text class="label-text" x="380" y="160" text-anchor="middle" font-weight="700" fill="#9a3412">Rectum</text>
+              <text class="label-text" x="380" y="345" text-anchor="middle" font-weight="700" fill="#9a3412">Canalis analis</text>
+
+              <text class="label-text" x="15" y="125" font-style="italic">M. obturatorius internus</text>
+              <line x1="145" y1="122" x2="165" y2="122" stroke="#475569" stroke-width="1"/>
+
+              <text class="label-text" x="15" y="175" font-style="italic" fill="#1d4ed8">Arcus tendineus</text>
+              <line x1="115" y1="175" x2="178" y2="175" stroke="#475569" stroke-width="1"/>
+
+              <text class="label-text" x="15" y="275" font-weight="700" fill="#1d4ed8">Canalis pudendalis</text>
+              <text class="label-text" x="15" y="289" font-size="10.5" fill="#475569">(Alcocki: N. + A. + V.)</text>
+              <line x1="135" y1="275" x2="178" y2="275" stroke="#475569" stroke-width="1"/>
+
+              <text class="label-text" x="255" y="355" text-anchor="middle" font-weight="700" fill="#854d0e" font-style="italic">Fossa ischioanalis</text>
+
+              <text class="label-text" x="615" y="210" font-style="italic" fill="#8b1e3f">M. levator ani</text>
+              <text class="label-text" x="615" y="224" font-size="10.5" fill="#64748b">(oblik lijevka)</text>
+              <line x1="510" y1="230" x2="610" y2="215" stroke="#475569" stroke-width="1"/>
+
+              <text class="label-text" x="615" y="340" font-style="italic">M. sphincter ani</text>
+              <text class="label-text" x="615" y="354" font-style="italic">externus</text>
+              <line x1="435" y1="345" x2="610" y2="345" stroke="#475569" stroke-width="1"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="info-panel mt-3 bg-white border border-slate-200 border-l-4 border-l-[#0f4c81] rounded-lg p-3.5 text-sm text-slate-700" id="info-fig2-coronal">
+          Kliknite na <span class="latin">m. levator ani</span>, <span class="latin">fossa ischioanalis</span> ili <span class="latin">canalis pudendalis</span> za objašnjenje odnosa u koronalnoj ravnini.
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTINENCIJA I DEFEKACIJA (SAGITALNI PRESJEK) -->
+    <section id="kontinencija" class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 sm:p-8">
+      <h2 class="text-xl sm:text-2xl font-bold text-[#8b1e3f] border-b-2 border-rose-100 pb-3 mb-4">
+        Mehanizam kontinencije stolice (<span class="latin">Flexura anorectalis</span>)
+      </h2>
+      <p class="text-slate-700 mb-4">
+        <span class="latin text-slate-900">M. puboanalis</span> (<span class="latin text-slate-900">m. puborectalis</span>) ima ključnu ulogu u <strong>kontinenciji stolice</strong>. Njegov trajni tonus povlači rektum prema gore (kranijalno) i naprijed (ventralno), čime se na prijelazu rektuma u analni kanal stvara oštar pregib – <strong><span class="latin text-slate-900">flexura anorectalis</span></strong> (~90°). Pri defekaciji se <span class="latin">m. puboanalis</span> opušta, pregib nestaje (kut se izravnava) te dolazi do pražnjenja crijeva.
+      </p>
+
+      <div class="bg-slate-50/70 border border-slate-200 rounded-xl p-4">
+        <div class="flex flex-wrap justify-between items-center gap-3 mb-3">
+          <span class="font-bold text-[#0f4c81] text-sm sm:text-base">Slika 3: Sagitalni presjek – Uloga <span class="latin">m. puboanalis</span> u kontinenciji i defekaciji</span>
+          <div class="flex flex-wrap gap-2">
+            <button class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#8b1e3f] text-white border border-[#8b1e3f] transition" id="btn-cont" onclick="setContinenceState('continence')">1. Kontinencija (tonus mišića)</button>
+            <button class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:border-[#8b1e3f] transition" id="btn-defec" onclick="setContinenceState('defecation')">2. Defekacija (opuštanje)</button>
+          </div>
+        </div>
+
+        <div class="w-full overflow-x-auto flex justify-center">
+          <svg viewBox="0 0 720 380" class="max-w-full h-auto rounded-xl border border-slate-200 bg-white" aria-label="Sagitalni presjek anorektalnog kuta">
+            <rect x="0" y="0" width="720" height="380" rx="12" fill="#fafcff"/>
+
+            <!-- Symphysis pubica -->
+            <path d="M 110 155 C 135 145, 160 165, 155 205 C 150 235, 120 245, 105 225 C 95 205, 95 170, 110 155 Z"
+                  fill="#f2ead3" stroke="#b5a47d" stroke-width="2.5"/>
+            <text x="128" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">Symphysis pubica</text>
+            <text x="72" y="45" font-size="12" font-weight="700" fill="#475569">VENTRALNO (Sprijeda)</text>
+            <text x="530" y="45" font-size="12" font-weight="700" fill="#475569">DORZALNO (Straga)</text>
+
+            <!-- Os sacrum & Os coccygis -->
+            <path d="M 555 75 C 585 110, 590 165, 560 215 L 540 248 L 520 242 L 535 205 C 555 160, 550 115, 530 85 Z"
+                  fill="#f2ead3" stroke="#b5a47d" stroke-width="2.5"/>
+            <text x="618" y="145" font-size="12" font-weight="700" fill="#475569">Os sacrum</text>
+            <text x="585" y="238" font-size="12" font-weight="700" fill="#475569">Os coccygis</text>
+
+            <!-- State 1: Continence -->
+            <g id="state-continence">
+              <path d="M 390 70 C 420 120, 405 185, 365 222 L 425 320 L 365 325 L 312 225 C 338 175, 345 120, 325 70 Z"
+                    fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>
+              <path d="M 365 225 L 220 205" stroke="#8b1e3f" stroke-width="3" stroke-dasharray="6,4"/>
+              <polygon points="210,203 226,198 224,212" fill="#8b1e3f"/>
+              <path d="M 340 165 A 45 45 0 0 0 365 255" fill="none" stroke="#0f4c81" stroke-width="2.5"/>
+              <text x="275" y="170" font-size="12" font-weight="700" fill="#0f4c81">Flexura anorectalis (~90°)</text>
+
+              <path d="M 152 190 L 365 215 C 385 218, 385 245, 362 245 L 148 212 Z"
+                    fill="#a82839" stroke="#69121e" stroke-width="2"/>
+              <text x="235" y="258" font-size="12" font-weight="700" fill="#8b1e3f">M. puboanalis (stisnut – povlači naprijed i gore)</text>
+            </g>
+
+            <!-- State 2: Defecation -->
+            <g id="state-defecation" style="display:none;">
+              <path d="M 395 70 C 415 135, 420 220, 425 325 L 360 325 C 355 220, 345 135, 325 70 Z"
+                    fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>
+              <line x1="382" y1="140" x2="390" y2="295" stroke="#15803d" stroke-width="4" stroke-dasharray="8,4"/>
+              <polygon points="390,310 381,290 399,290" fill="#15803d"/>
+              <text x="445" y="195" font-size="12" font-weight="700" fill="#15803d">Pregib nestaje (~130–140°)</text>
+              <text x="445" y="212" font-size="11.5" fill="#15803d">Prolazak stolice omogućen</text>
+
+              <path d="M 152 195 Q 290 250 422 242 Q 438 242 435 262 Q 290 272 146 214 Z"
+                    fill="#e57c87" stroke="#9e2a38" stroke-width="2" stroke-dasharray="4,3"/>
+              <text x="200" y="275" font-size="12" font-weight="700" fill="#9e2a38">M. puboanalis (opušten)</text>
+            </g>
+
+            <!-- M. sphincter ani externus -->
+            <rect x="342" y="275" width="22" height="45" rx="6" fill="#cf4d5b" stroke="#8b1e3f" stroke-width="1.8"/>
+            <rect x="406" y="275" width="22" height="45" rx="6" fill="#cf4d5b" stroke="#8b1e3f" stroke-width="1.8"/>
+            <text x="442" y="302" font-size="11.5" font-weight="700" fill="#8b1e3f">M. sphincter ani externus</text>
+
+            <text x="380" y="358" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">Anus</text>
+          </svg>
+        </div>
+        <div class="info-panel mt-3 bg-white border border-slate-200 border-l-4 border-l-[#8b1e3f] rounded-lg p-3.5 text-sm text-slate-700" id="info-fig2">
+          <strong>Stanje mirovanja (kontinencija):</strong> <span class="latin">M. puboanalis</span> je u tonusu, vuče anorektalni spoj prema simfizi i održava oštar anorektalni kut (<span class="latin">flexura anorectalis</span>), čime zatvara prolaz stolici. Dodatno, <span class="latin">m. sphincter ani externus</span> zatvara donje dvije trećine analnog kanala.
+        </div>
+      </div>
+    </section>
+
+    <!-- 5.1.2. MUSCULI PERINEI (SLOJEVI + SPOL) -->
+    <section id="perinei" class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 sm:p-8">
+      <h2 class="text-xl sm:text-2xl font-bold text-[#8b1e3f] border-b-2 border-rose-100 pb-3 mb-4">
+        5.1.2. Musculi perinei – Mišići međice (slojeviti prikaz)
+      </h2>
+      <p class="text-slate-700 mb-5">
+        <span class="latin text-slate-900">Musculi perinei</span> dijele se u dvije velike skupine: <strong><span class="latin text-slate-900">musculi regionis urogenitalis</span></strong> (sprijeda) i <strong><span class="latin text-slate-900">musculi regionis analis</span></strong> (straga). Granicu između dvaju trokuta čini poprečna linija koja spaja lijevi i desni <span class="latin">tuber ischiadicum</span>.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <h3 class="font-bold text-[#8b1e3f] text-base mb-2">1. Urogenitalna regija (<span class="latin">Regio urogenitalis</span>)</h3>
+          <p class="text-sm font-semibold text-slate-800 mb-1">Duboki prostor (<span class="latin">spatium profundum perinei</span>):</p>
+          <ul class="list-disc list-inside text-sm text-slate-600 mb-3 space-y-0.5">
+            <li><span class="latin">m. transversus profundus perinei</span> (razvijen samo kod muškaraca)</li>
+            <li><span class="latin">m. sphincter externus urethrae</span> (<span class="latin">masculinae et femininae</span>)</li>
+            <li><span class="latin">m. compressor urethrae</span> (kod žena)</li>
+            <li><span class="latin">m. sphincter urethrovaginalis</span> (kod žena)</li>
+          </ul>
+          <p class="text-sm font-semibold text-slate-800 mb-1">Površinski prostor (<span class="latin">spatium superficiale perinei</span>):</p>
+          <ul class="list-disc list-inside text-sm text-slate-600 space-y-0.5">
+            <li><span class="latin">m. transversus superficialis perinei</span></li>
+            <li><span class="latin">m. ischiocavernosus</span></li>
+            <li><span class="latin">m. bulbospongiosus</span></li>
+          </ul>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <h3 class="font-bold text-[#8b1e3f] text-base mb-2">2. Analna regija (<span class="latin">Regio analis</span>)</h3>
+          <p class="text-sm text-slate-600 mb-2">
+            Čini je <strong><span class="latin text-slate-800">m. sphincter externus ani</span></strong> – veliki voljni mišić koji okružuje donje dvije trećine analnog kanala. Sastoji se od tri dijela:
+          </p>
+          <ul class="list-disc list-inside text-sm text-slate-600 space-y-1">
+            <li><strong>a) <span class="latin">pars subcutanea</span></strong> (najniži, potkožni dio)</li>
+            <li><strong>b) <span class="latin">pars superficialis</span></strong> (površni dio, veže se na <span class="latin">corpus perineale</span> i <span class="latin">lig. anococcygeum</span>)</li>
+            <li><strong>c) <span class="latin">pars profunda</span></strong> (duboki dio, usko povezan s <span class="latin">m. levator ani</span>)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Slika 4 (Perineum with Sex & Layer controls) -->
+      <div class="bg-slate-50/70 border border-slate-200 rounded-xl p-4">
+        <div class="flex flex-wrap justify-between items-center gap-3 mb-3">
+          <span class="font-bold text-[#0f4c81] text-sm sm:text-base">Slika 4: Musculi perinei – donji pogled (spol i slojevi)</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Sex Toggle -->
+            <div class="inline-flex rounded-lg border border-slate-300 bg-white p-0.5">
+              <button class="px-3 py-1 rounded-md text-xs font-bold bg-[#8b1e3f] text-white transition" id="btn-male" onclick="setSexView('male')">Muškarac</button>
+              <button class="px-3 py-1 rounded-md text-xs font-bold text-slate-700 hover:text-[#8b1e3f] transition" id="btn-female" onclick="setSexView('female')">Žena</button>
+            </div>
+            <!-- Layer Toggle -->
+            <button onclick="toggleSuperficialLayer()" id="btn-layer-sup" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-700 text-white hover:bg-emerald-800 transition shadow-sm">
+              👁️ Površinski sloj: UKLJUČEN (klikni za duboki sloj)
+            </button>
+          </div>
+        </div>
+
+        <div class="w-full overflow-x-auto flex justify-center">
+          <svg viewBox="0 0 740 520" class="max-w-full h-auto rounded-xl border border-slate-200 bg-white" aria-label="Musculi perinei donji pogled">
+            <rect x="0" y="0" width="740" height="520" rx="12" fill="#fafcff"/>
+
+            <text x="370" y="24" text-anchor="middle" font-size="12.5" font-weight="700" fill="#475569">ANTERIOR (Symphysis pubica)</text>
+            <text x="370" y="505" text-anchor="middle" font-size="12.5" font-weight="700" fill="#475569">POSTERIOR (Os coccygis)</text>
+
+            <!-- Diamond bony landmarks -->
+            <polygon points="370,48 165,285 370,475 575,285" fill="#fff7f7" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6,4"/>
+            <line x1="165" y1="285" x2="575" y2="285" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4"/>
+            <text x="585" y="280" font-size="11" font-weight="700" fill="#475569">Tuber ischiadicum</text>
+            <text x="585" y="294" font-size="10.5" fill="#64748b">(granica urogenitalne</text>
+            <text x="585" y="307" font-size="10.5" fill="#64748b">i analne regije)</text>
+
+            <!-- Ischiopubic rami & Symphysis -->
+            <path d="M 340 48 L 400 48 L 575 285 L 555 298 L 380 78 L 360 78 L 185 298 L 165 285 Z"
+                  fill="#f2ead3" stroke="#b5a47d" stroke-width="2"/>
+            <!-- Coccyx -->
+            <path d="M 352 455 L 388 455 L 380 486 L 360 486 Z" fill="#e7dcc0" stroke="#9d8b61" stroke-width="2"/>
+
+            <!-- M. levator ani in background -->
+            <path class="interactive-part" data-info="<strong>M. levator ani (dublje u pozadini):</strong> Čini krov <span class='latin'>fossae ischioanalis</span> iznad analne regije."
+                  d="M 190 290 L 350 355 L 365 448 L 195 308 Z" fill="#eeb7be" stroke="#c97d87" stroke-width="1.2"/>
+            <path class="interactive-part" data-info="<strong>M. levator ani (dublje u pozadini):</strong> Čini krov <span class='latin'>fossae ischioanalis</span> iznad analne regije."
+                  d="M 550 290 L 390 355 L 375 448 L 545 308 Z" fill="#eeb7be" stroke="#c97d87" stroke-width="1.2"/>
+
+            <!-- DEEP SPACE: MALE -->
+            <g id="perineum-male-deep">
+              <path class="interactive-part" data-info="<strong>M. transversus profundus perinei (<span class='latin'>spatium profundum perinei</span>):</strong> Razvijen samo kod muškaraca! Polazi s <span class='latin'>ramus ossis ischii</span> i medijalne strane <span class='latin'>tuber ischiadicum</span>, hvata se na <span class='latin'>corpus perineale</span>. Tonusom napinje prednji dio dna male zdjelice. Inervacija: <span class='latin'>n. pudendus</span>."
+                    d="M 215 275 L 348 125 L 392 125 L 525 275 Z" fill="#93c5fd" opacity="0.7" stroke="#1d4ed8" stroke-width="2"/>
+
+              <circle class="interactive-part" data-info="<strong>M. sphincter externus urethrae (<span class='latin'>spatium profundum perinei</span>):</strong> Mišićne niti desnog i lijevog mišića s <span class='latin'>ramus inferior ossis pubis</span> udružuju se kružno oko mokraćne cijevi. Sužava uretru, voljno prekida mokrenje i kod muškarca zatvara mokraćni mjehur pri ejakulaciji. Inervacija: <span class='latin'>n. pudendus</span>."
+                      cx="370" cy="175" r="26" fill="#fca5a5" stroke="#b91c1c" stroke-width="2.5"/>
+              <circle cx="370" cy="175" r="9" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+
+              <text x="15" y="135" font-size="11.5" font-weight="700" fill="#1d4ed8">Duboki prostor (muškarac):</text>
+              <text x="15" y="151" font-size="11" fill="#1e293b">• M. transversus profundus perinei</text>
+              <text x="15" y="166" font-size="11" fill="#1e293b">• M. sphincter externus urethrae</text>
+            </g>
+
+            <!-- DEEP SPACE: FEMALE -->
+            <g id="perineum-female-deep" style="display:none;">
+              <path class="interactive-part" data-info="<strong>M. compressor urethrae i M. sphincter urethrovaginalis (<span class='latin'>spatium profundum perinei</span>):</strong> Kod žena u dubokom prostoru umjesto razvijenog <span class='latin'>m. transversus profundus perinei</span> nalazimo ove mišiće koji obavijaju uretru i prednju/bočnu stijenku vagine, podupirući urinarnu kontinenciju. Inervacija: <span class='latin'>n. pudendus</span>."
+                    d="M 235 272 L 336 125 L 404 125 L 505 272 Z" fill="#bfdbfe" opacity="0.65" stroke="#2563eb" stroke-width="1.8"/>
+
+              <circle class="interactive-part" data-info="<strong>M. sphincter externus urethrae (<span class='latin'>spatium profundum perinei</span>):</strong> Kružno steže mokraćnu cijev i omogućuje voljno prekidanje mokrenja. Inervacija: <span class='latin'>n. pudendus</span>."
+                      cx="370" cy="155" r="18" fill="#fca5a5" stroke="#b91c1c" stroke-width="2"/>
+              <circle cx="370" cy="155" r="7" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+
+              <ellipse class="interactive-part" data-info="<strong>Ostium vaginae (prolaz vagine):</strong> Prolazi kroz prednji urogenitalni dio čineći žensko perinealno dno anatomski širim i manje kompaktnim od muškog."
+                       cx="370" cy="218" rx="18" ry="30" fill="#fbcfe8" stroke="#be185d" stroke-width="2.5"/>
+
+              <text x="15" y="135" font-size="11.5" font-weight="700" fill="#1d4ed8">Duboki prostor (žena):</text>
+              <text x="15" y="151" font-size="11" fill="#1e293b">• M. sphincter externus urethrae</text>
+              <text x="15" y="166" font-size="11" fill="#1e293b">• M. compressor urethrae</text>
+              <text x="15" y="181" font-size="11" fill="#1e293b">• M. sphincter urethrovaginalis</text>
+            </g>
+
+            <!-- SUPERFICIAL LAYER (Toggleable!) -->
+            <g id="superficial-perineal-layer" style="transition: opacity 0.25s ease;">
+              <!-- M. ischiocavernosus -->
+              <path class="interactive-part" data-info="<strong>M. ischiocavernosus (<span class='latin'>spatium superficiale perinei</span>):</strong> Polazi s <span class='latin'>tuber ischiadicum</span> i <span class='latin'>ramus ossis ischii</span>, obavija korijen spolnog uda (<span class='latin'>crus penis / clitoridis</span>) i održava erekciju. Inervacija: <span class='latin'>n. pudendus</span>."
+                    d="M 185 280 L 348 80 L 360 92 L 210 282 Z" fill="#c84b59" stroke="#8b1e3f" stroke-width="1.8"/>
+              <path class="interactive-part" data-info="<strong>M. ischiocavernosus (<span class='latin'>spatium superficiale perinei</span>):</strong> Polazi s <span class='latin'>tuber ischiadicum</span> i <span class='latin'>ramus ossis ischii</span>, obavija korijen spolnog uda (<span class='latin'>crus penis / clitoridis</span>) i održava erekciju. Inervacija: <span class='latin'>n. pudendus</span>."
+                    d="M 555 280 L 392 80 L 380 92 L 530 282 Z" fill="#c84b59" stroke="#8b1e3f" stroke-width="1.8"/>
+
+              <!-- M. transversus superficialis perinei -->
+              <path class="interactive-part" data-info="<strong>M. transversus superficialis perinei (<span class='latin'>spatium superficiale perinei</span>):</strong> Polazi s <span class='latin'>ramus ossis ischii</span> i <span class='latin'>tuber ischiadicum</span>, a hvata se na <span class='latin'>corpus perineale</span>. Kontrakcijom napinje tetivno središte međice i podupire duboki poprečni mišić. Inervacija: <span class='latin'>n. pudendus</span>."
+                    d="M 185 278 L 352 276 L 352 292 L 185 292 Z" fill="#d9626f" stroke="#8b1e3f" stroke-width="1.8"/>
+              <path class="interactive-part" data-info="<strong>M. transversus superficialis perinei (<span class='latin'>spatium superficiale perinei</span>):</strong> Polazi s <span class='latin'>ramus ossis ischii</span> i <span class='latin'>tuber ischiadicum</span>, a hvata se na <span class='latin'>corpus perineale</span>. Kontrakcijom napinje tetivno središte međice i podupire duboki poprečni mišić. Inervacija: <span class='latin'>n. pudendus</span>."
+                    d="M 555 278 L 388 276 L 388 292 L 555 292 Z" fill="#d9626f" stroke="#8b1e3f" stroke-width="1.8"/>
+
+              <!-- Male bulbospongiosus -->
+              <g id="perineum-male-sup">
+                <path class="interactive-part" data-info="<strong>M. bulbospongiosus kod muškarca (<span class='latin'>spatium superficiale perinei</span>):</strong> Obavija <span class='latin'>bulbus penis</span> u medijanoj ravnini. Pomaže pri istiskivanju zadnjih kapi mokraće i pri ejakulaciji. Inervacija: <span class='latin'>n. pudendus</span>."
+                      d="M 370 100 C 335 125, 330 225, 355 274 L 385 274 C 410 225, 405 125, 370 100 Z"
+                      fill="#b83b4a" stroke="#69121e" stroke-width="2"/>
+                <line x1="370" y1="104" x2="370" y2="274" stroke="#f8fafc" stroke-width="2"/>
+              </g>
+
+              <!-- Female bulbospongiosus -->
+              <g id="perineum-female-sup" style="display:none;">
+                <path class="interactive-part" data-info="<strong>M. bulbospongiosus kod žene (<span class='latin'>spatium superficiale perinei</span>):</strong> Odvojen na lijevu i desnu polovicu koje okružuju <span class='latin'>ostium vaginae</span> i <span class='latin'>bulbus vestibuli</span>. Sužava ulaz u rodnicu. Inervacija: <span class='latin'>n. pudendus</span>."
+                      d="M 370 100 C 330 135, 318 220, 348 274 L 360 274 C 338 225, 342 155, 370 120 C 398 155, 402 225, 380 274 L 392 274 C 422 220, 410 135, 370 100 Z"
+                      fill="#b83b4a" stroke="#69121e" stroke-width="2"/>
+              </g>
+            </g>
+
+            <!-- Corpus perineale -->
+            <circle class="interactive-part" data-info="<strong>Corpus perineale (središte međice):</strong> Središnje tetivno-vezivno čvorište na koje se hvataju <span class='latin'>m. transversus superficialis</span> i <span class='latin'>profundus perinei</span>, <span class='latin'>m. bulbospongiosus</span>, <span class='latin'>m. sphincter ani externus (pars superficialis)</span> te <span class='latin'>m. puboperinealis</span>."
+                    cx="370" cy="285" r="17" fill="#cbd5e1" stroke="#334155" stroke-width="2.2"/>
+
+            <!-- M. sphincter ani externus -->
+            <path class="interactive-part" data-info="<strong>M. sphincter ani externus (<span class='latin'>musculi regionis analis</span>):</strong> Veliki voljni mišić koji okružuje donje dvije trećine analnog kanala. Dijeli se na <span class='latin'>pars subcutanea, pars superficialis</span> i <span class='latin'>pars profunda</span>. Zatvara anus i vuče kanal naprijed. Inervacija: <span class='latin'>n. pudendus</span> i ogranci iz S4 / <span class='latin'>plexus coccygeus</span>."
+                  d="M 370 318 C 330 318, 318 355, 325 385 C 332 415, 355 432, 370 432 C 385 432, 408 415, 415 385 C 422 355, 410 318, 370 318 Z"
+                  fill="#c23b4a" stroke="#69121e" stroke-width="2.5"/>
+            <circle cx="370" cy="375" r="15" fill="#9a3412" stroke="#431407" stroke-width="2"/>
+
+            <!-- Lig. anococcygeum -->
+            <rect class="interactive-part" data-info="<strong>Lig. anococcygeum:</strong> Vezivni tračak u medijanoj ravnini između anusa/rektuma i vrha trtične kosti."
+                  x="364" y="428" width="12" height="32" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="1.8"/>
+
+            <!-- Labels -->
+            <g class="svg-labels-group" font-size="11.5" font-weight="600" fill="#1e293b">
+              <line x1="255" y1="205" x2="140" y2="215" stroke="#475569" stroke-width="1"/>
+              <text class="label-text" x="15" y="218" font-style="italic">M. ischiocavernosus</text>
+
+              <line x1="245" y1="285" x2="140" y2="330" stroke="#475569" stroke-width="1"/>
+              <text class="label-text" x="15" y="328" font-style="italic">M. transversus</text>
+              <text class="label-text" x="15" y="342" font-style="italic">superficialis perinei</text>
+
+              <line x1="387" y1="285" x2="580" y2="245" stroke="#475569" stroke-width="1"/>
+              <text class="label-text" x="585" y="248" font-style="italic">Corpus perineale</text>
+
+              <line x1="408" y1="200" x2="580" y2="175" stroke="#475569" stroke-width="1"/>
+              <text class="label-text" x="585" y="178" font-style="italic">M. bulbospongiosus</text>
+
+              <line x1="412" y1="375" x2="575" y2="380" stroke="#475569" stroke-width="1"/>
+              <text class="label-text" x="580" y="378" font-style="italic">M. sphincter ani</text>
+              <text class="label-text" x="580" y="392" font-style="italic">externus</text>
+
+              <line x1="376" y1="445" x2="575" y2="445" stroke="#475569" stroke-width="1"/>
+              <text class="label-text" x="580" y="448" font-style="italic">Lig. anococcygeum</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="info-panel mt-3 bg-white border border-slate-200 border-l-4 border-l-[#8b1e3f] rounded-lg p-3.5 text-sm text-slate-700" id="info-fig3">
+          Prebacujte između prikaza <strong>Muškarac</strong> i <strong>Žena</strong> ili isključite <strong>Površinski sloj</strong> kako biste jasno vidjeli <span class="latin">spatium profundum perinei</span> i <span class="latin">m. sphincter externus urethrae</span>!
+        </div>
+      </div>
+    </section>
+
+    <!-- 5.2. INERVACIJA -->
+    <section id="inervacija" class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 sm:p-8">
+      <h2 class="text-xl sm:text-2xl font-bold text-[#8b1e3f] border-b-2 border-rose-100 pb-3 mb-4">
+        5.2. Inervacija zdjeličnih stijenki
+      </h2>
+      <p class="text-slate-700 mb-5">
+        <strong>Motorička inervacija</strong> muskulature zdjeličnog dna osigurana je od strane <strong><span class="latin text-slate-900">plexus sacralis</span></strong> i <strong><span class="latin text-slate-900">plexus coccygeus</span></strong>. <strong>Osjetna inervacija</strong> kože u području perineuma (međice) dolazi putem živaca iz sakralnog i trtičnog spleta te dijelom iz lumbalnog pleksusa (prednji dio – <span class="latin">n. ilioinguinalis</span> i <span class="latin">r. genitalis n. genitofemoralis</span>).
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <h3 class="font-bold text-[#8b1e3f] text-base mb-2">5.2.1. <span class="latin">Plexus sacralis</span> (Sakralni splet)</h3>
+          <ul class="list-disc list-inside text-sm text-slate-600 space-y-1.5">
+            <li><strong>Značaj:</strong> Najjači živčani splet u ljudskome tijelu.</li>
+            <li><strong>Građa:</strong> <span class="latin">Rr. anteriores</span> spinalnih živaca <strong>L4–S4</strong>. Korijeni L4–L5 medijalno se spajaju i tvore <strong><span class="latin">truncus lumbosacralis</span></strong>.</li>
+            <li><strong>Položaj i odnosi:</strong> Nalazi se na prednjoj strani križne kosti (<span class="latin">os sacrum</span>) i naslanja na <span class="latin">m. piriformis</span>. Ispred pleksusa nalaze se <strong><span class="latin">a. iliaca interna</span></strong> i <strong><span class="latin">v. iliaca interna</span></strong>.</li>
+            <li><strong>Ogranci za perineum i dno zdjelice:</strong> <span class="latin">n. pudendus</span> (koža perinealne regije i mišići zdjeličnog dna) te izravni ogranci (S3–S4) za <span class="latin">m. levator ani</span> i <span class="latin">m. coccygeus</span>.</li>
+            <li><strong>Ogranci za glutealnu regiju i natkoljenicu:</strong> <span class="latin">n. gluteus superior et inferior</span>, <span class="latin">n. ischiadicus</span>, <span class="latin">n. cutaneus femoris posterior</span>.</li>
+          </ul>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <h3 class="font-bold text-[#8b1e3f] text-base mb-2">5.2.2. <span class="latin">Plexus coccygeus</span> (Trtični splet)</h3>
+          <ul class="list-disc list-inside text-sm text-slate-600 space-y-1.5">
+            <li><strong>Građa:</strong> <span class="latin">Rr. anteriores</span> spinalnih živaca <strong>S4–Co1</strong> (S4, S5, Co1).</li>
+            <li><strong>Položaj:</strong> Nalazi se na prednjoj strani trtične kosti (<span class="latin">os coccygis</span>) i povezan je s donjim dijelom sakralnog pleksusa.</li>
+            <li><strong>Područje inervacije:</strong>
+              <ul class="list-circle list-inside ml-4 mt-1 space-y-0.5">
+                <li>koža između vrha trtične kosti i anusa,</li>
+                <li><span class="latin">m. coccygeus</span>,</li>
+                <li>dijelovi <span class="latin">m. levator ani</span> i <span class="latin">m. sphincter externus ani</span>.</li>
+              </ul>
+            </li>
+            <li><strong>Istaknuta grana:</strong> <span class="latin">nn. anococcygei</span>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Slika 5 -->
+      <div class="bg-slate-50/70 border border-slate-200 rounded-xl p-4">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+          <span class="font-bold text-[#0f4c81] text-sm sm:text-base">Slika 5: Plexus sacralis i Plexus coccygeus – shematski anatomski prikaz</span>
+          <span class="text-xs text-slate-500">Kliknite na živce i strukture za detalje</span>
+        </div>
+        <div class="w-full overflow-x-auto flex justify-center">
+          <svg viewBox="0 0 740 440" class="max-w-full h-auto rounded-xl border border-slate-200 bg-white" aria-label="Plexus sacralis i coccygeus">
+            <rect x="0" y="0" width="740" height="440" rx="12" fill="#fafcff"/>
+
+            <path d="M 185 85 L 335 85 L 305 320 L 215 320 Z" fill="#f2ead3" stroke="#b5a47d" stroke-width="2.5"/>
+            <path d="M 230 320 L 290 320 L 272 395 L 248 395 Z" fill="#e7dcc0" stroke="#9d8b61" stroke-width="2"/>
+            <text x="260" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">Os sacrum</text>
+            <text x="260" y="415" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">Os coccygis</text>
+
+            <path class="interactive-part" data-info="<strong>M. piriformis:</strong> Mišić na koji se naslanja <span class='latin'>plexus sacralis</span> na stražnjoj stijenci male zdjelice."
+                  d="M 295 155 L 495 215 L 495 245 L 285 255 Z" fill="#d4848d" opacity="0.65" stroke="#9e2a38" stroke-width="1.5"/>
+            <text class="label-text" x="435" y="255" font-size="11" font-weight="600" fill="#8b1e3f" font-style="italic">M. piriformis</text>
+
+            <path class="interactive-part" data-info="<strong>A. iliaca interna i V. iliaca interna:</strong> Velike zdjelične krvne žile koje se nalaze <strong>ispred</strong> sakralnog pleksusa."
+                  d="M 325 35 L 352 135 L 368 205" fill="none" stroke="#dc2626" stroke-width="7" opacity="0.45"/>
+            <path class="interactive-part" data-info="<strong>A. iliaca interna i V. iliaca interna:</strong> Velike zdjelične krvne žile koje se nalaze <strong>ispred</strong> sakralnog pleksusa."
+                  d="M 340 35 L 367 135 L 383 205" fill="none" stroke="#2563eb" stroke-width="7" opacity="0.45"/>
+            <text class="label-text" x="372" y="48" font-size="11" font-weight="700" fill="#dc2626">A. et V. iliaca interna</text>
+            <text class="label-text" x="372" y="62" font-size="10.5" fill="#475569">(nalaze se ispred pleksusa)</text>
+
+            <g stroke="#ca8a04" stroke-width="5" stroke-linecap="round" fill="none">
+              <path class="interactive-part" data-info="<strong>Truncus lumbosacralis (L4–L5):</strong> Korijeni spinalnih živaca L4 i L5 medijalno se spajaju te ulaze u sastav <span class='latin'>plexus sacralis</span>."
+                    d="M 275 30 L 315 95 L 355 155"/>
+              <path class="interactive-part" data-info="<strong>Truncus lumbosacralis (L4–L5):</strong> Korijeni spinalnih živaca L4 i L5 medijalno se spajaju te ulaze u sastav <span class='latin'>plexus sacralis</span>."
+                    d="M 275 70 L 315 95"/>
+              <path class="interactive-part" data-info="<strong>R. anterior S1:</strong> Jedan od glavnih korijena sakralnog pleksusa."
+                    d="M 285 135 L 355 155 L 430 190"/>
+              <path class="interactive-part" data-info="<strong>R. anterior S2:</strong> Sudjeluje u oblikovanju <span class='latin'>n. ischiadicus</span>, <span class='latin'>n. pudendus</span> i drugih ogranaka."
+                    d="M 280 185 L 375 190 L 445 210"/>
+              <path class="interactive-part" data-info="<strong>R. anterior S3:</strong> Daje ogranke za <span class='latin'>m. levator ani</span>, <span class='latin'>m. coccygeus</span> i <span class='latin'>n. pudendus</span>."
+                    d="M 275 235 L 365 235 L 430 235"/>
+              <path class="interactive-part" data-info="<strong>R. anterior S4:</strong> Posljednji korijen <span class='latin'>plexus sacralis</span> i gornji korijen <span class='latin'>plexus coccygeus</span>. Inervira <span class='latin'>m. levator ani, m. coccygeus, m. sphincter ani externus</span>."
+                    d="M 270 280 L 355 275 L 395 275"/>
+            </g>
+
+            <g stroke="#eab308" stroke-linecap="round" fill="none">
+              <path class="interactive-part" data-info="<strong>N. gluteus superior et inferior:</strong> Ogranci sakralnog pleksusa za inervaciju vanjskih mišića glutealne regije."
+                    d="M 380 165 L 545 125" stroke-width="4.5"/>
+              <path class="interactive-part" data-info="<strong>N. gluteus superior et inferior:</strong> Ogranci sakralnog pleksusa za inervaciju vanjskih mišića glutealne regije."
+                    d="M 405 185 L 545 155" stroke-width="4.5"/>
+              <path class="interactive-part" data-info="<strong>N. ischiadicus:</strong> Najveći živac u ljudskom tijelu, glavni ogranak <span class='latin'>plexus sacralis</span> za natkoljenicu i potkoljenicu."
+                    d="M 430 190 L 560 220" stroke-width="11"/>
+              <path class="interactive-part" data-info="<strong>N. cutaneus femoris posterior:</strong> Osjetni ogranak sakralnog pleksusa za stražnju stranu natkoljenice (i dijelom perineuma)."
+                    d="M 425 225 L 545 275" stroke-width="4"/>
+              <path class="interactive-part" data-info="<strong>N. pudendus (S2–S4):</strong> Glavni živac za kožu perinealne regije i mišiće zdjeličnog dna (<span class='latin'>musculi perinei</span>: <span class='latin'>m. transversus profundus et superficialis, m. sphincter externus urethrae, m. ischiocavernosus, m. bulbospongiosus, m. sphincter ani externus</span>)."
+                    d="M 395 275 C 435 285, 455 315, 515 335" stroke-width="5.5"/>
+            </g>
+
+            <g stroke="#d97706" stroke-width="4" stroke-linecap="round" fill="none">
+              <path class="interactive-part" data-info="<strong>Plexus coccygeus (S4–Co1):</strong> Nalazi se na prednjoj strani trtične kosti, povezan s donjim dijelom sakralnog pleksusa. Inervira kožu između vrha trtične kosti i anusa, <span class='latin'>m. coccygeus</span>, dijelove <span class='latin'>m. levator ani</span> i <span class='latin'>m. sphincter ani externus</span>."
+                    d="M 270 280 Q 320 325 320 365"/>
+              <path class="interactive-part" data-info="<strong>R. anterior S5:</strong> Dio trtičnog spleta (<span class='latin'>plexus coccygeus</span>)."
+                    d="M 265 328 L 320 350"/>
+              <path class="interactive-part" data-info="<strong>R. anterior Co1:</strong> Najniži korijen <span class='latin'>plexus coccygeus</span>."
+                    d="M 262 365 L 320 365"/>
+              <path class="interactive-part" data-info="<strong>Nn. anococcygei:</strong> Istaknuta grana <span class='latin'>plexus coccygeus</span> koja inervira kožu između vrha trtične kosti i anusa."
+                    d="M 320 365 L 445 390" stroke-width="4.5"/>
+            </g>
+
+            <g font-size="11.5" font-weight="700" fill="#78350f">
+              <text x="248" y="34">L4</text>
+              <text x="248" y="74">L5</text>
+              <text x="255" y="139">S1</text>
+              <text x="252" y="189">S2</text>
+              <text x="248" y="239">S3</text>
+              <text x="244" y="284">S4</text>
+              <text x="240" y="332">S5</text>
+              <text x="234" y="369">Co1</text>
+            </g>
+
+            <g class="svg-labels-group" font-size="11.5" font-weight="600" fill="#1e293b">
+              <text class="label-text" x="28" y="110" font-style="italic">Truncus lumbosacralis (L4–L5)</text>
+              <line x1="205" y1="106" x2="315" y2="95" stroke="#475569" stroke-width="1"/>
+
+              <text class="label-text" x="552" y="128" font-style="italic">N. gluteus superior</text>
+              <text class="label-text" x="552" y="158" font-style="italic">N. gluteus inferior</text>
+              <text class="label-text" x="568" y="224" font-weight="700" font-style="italic">N. ischiadicus</text>
+              <text class="label-text" x="552" y="278" font-style="italic">N. cutaneus femoris posterior</text>
+              <text class="label-text" x="522" y="338" font-weight="700" fill="#8b1e3f" font-style="italic">N. pudendus (S2–S4)</text>
+
+              <text class="label-text" x="452" y="394" font-weight="700" fill="#b45309" font-style="italic">Nn. anococcygei (Plexus coccygeus)</text>
+            </g>
+          </svg>
+        </div>
+        <div class="info-panel mt-3 bg-white border border-slate-200 border-l-4 border-l-[#8b1e3f] rounded-lg p-3.5 text-sm text-slate-700" id="info-fig4">
+          Kliknite na bilo koji korijen ili živac na slici iznad kako biste vidjeli njegovo podrijetlo i područje inervacije.
+        </div>
+      </div>
+    </section>
+
+    <!-- NOVA SEKCIJA: KLINIČKA ANATOMIJA -->
+    <section id="klinika" class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 sm:p-8">
+      <h2 class="text-xl sm:text-2xl font-bold text-[#8b1e3f] border-b-2 border-rose-100 pb-3 mb-4">
+        Kliničke poveznice (Česta ispitna pitanja)
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-4">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#8b1e3f]">Porodništvo</span>
+          <h3 class="font-bold text-slate-900 text-base mt-1 mb-1.5">Ozljeda <span class="latin">corpus perineale</span> i epiziotomija</h3>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Tijekom vaginalnog poroda može doći do razdora <span class="latin">corpus perineale</span> i prednjih snopova <span class="latin">m. levator ani</span> (<span class="latin">m. pubovaginalis / puboperinealis</span>). Posljedica je slabljenje potpore zdjeličnim organima i rizik od prolapsa vagine/maternice.
+          </p>
+        </div>
+
+        <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-4">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#0f4c81]">Anestezija</span>
+          <h3 class="font-bold text-slate-900 text-base mt-1 mb-1.5">Pudendalni blok</h3>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Lokalni anestetik aplicira se u blizini <strong><span class="latin">spina ischiadica</span></strong> (gdje <span class="latin">n. pudendus</span> prolazi iza <span class="latin">lig. sacrospinale</span> prije ulaska u <span class="latin">canalis pudendalis</span>), čime se postiže analgezija većeg dijela perineuma.
+          </p>
+        </div>
+
+        <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800">Urologija / Ginekologija</span>
+          <h3 class="font-bold text-slate-900 text-base mt-1 mb-1.5">Stresna urinarna inkontinencija</h3>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Nastaje zbog slabosti mišića zdjeličnog dna (<span class="latin">m. levator ani</span>) i sfinkternog aparata uretre (<span class="latin">m. sphincter externus urethrae</span>, <span class="latin">m. compressor urethrae</span>) pri naglom porastu intraabdominalnog tlaka (kašalj, kihanje). Kegelove vježbe ciljano jačaju <span class="latin">m. levator ani</span>.
+          </p>
+        </div>
+
+        <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Kirurgija</span>
+          <h3 class="font-bold text-slate-900 text-base mt-1 mb-1.5">Ishioanalni apsces</h3>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Masno tkivo u <span class="latin">fossa ischioanalis</span> slabo je prokrvljeno pa je sklono infekcijama i širenju gnoja iz analnog kanala. Infekcija se može proširiti i na suprotnu stranu iza analnog kanala (potkovasti apsces).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TABLICA SVIH MIŠIĆA (S ISPITNIM MODOM) -->
+    <section id="tablica" class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-rose-100 pb-3 mb-4">
+        <h2 class="text-xl sm:text-2xl font-bold text-[#8b1e3f]">
+          Cjeloviti pregled mišića zdjeličnog dna i međice
+        </h2>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="toggleTableBlind()" id="tableBlindBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold border border-amber-400 bg-amber-50 text-amber-900 hover:bg-amber-100 transition">
+            🙈 Sakrij polazišta/hvatišta/inervaciju (klikni ćeliju za otkrivanje)
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="flex flex-wrap gap-1.5">
+          <button class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#8b1e3f] text-white border border-[#8b1e3f] transition table-filter-btn" onclick="filterTable('all', this)">Svi mišići (13)</button>
+          <button class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:border-[#8b1e3f] transition table-filter-btn" onclick="filterTable('diaph', this)">Diaphragma pelvis</button>
+          <button class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:border-[#8b1e3f] transition table-filter-btn" onclick="filterTable('deep', this)">Spatium profundum</button>
+          <button class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:border-[#8b1e3f] transition table-filter-btn" onclick="filterTable('sup', this)">Spatium superficiale</button>
+          <button class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:border-[#8b1e3f] transition table-filter-btn" onclick="filterTable('anal', this)">Regio analis</button>
+        </div>
+        <input type="text" id="tableSearch" placeholder="Pretraži mišić, polazište, živac..." onkeyup="searchTable()" class="px-3.5 py-2 border border-slate-300 rounded-lg text-sm w-full sm:w-72 focus:outline-none focus:ring-2 focus:ring-[#8b1e3f]">
+      </div>
+
+      <div class="overflow-x-auto border border-slate-200 rounded-xl">
+        <table id="muscleTable" class="w-full border-collapse text-sm bg-white">
+          <thead>
+            <tr class="bg-slate-800 text-white text-left text-xs uppercase tracking-wider">
+              <th class="p-3.5">Mišić</th>
+              <th class="p-3.5">Polazište</th>
+              <th class="p-3.5">Hvatište</th>
+              <th class="p-3.5">Kretnja / Funkcija</th>
+              <th class="p-3.5">Inervacija</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr data-cat="diaph" class="hover:bg-rose-50/50">
+              <td class="p-3.5 align-top">
+                <strong class="text-slate-900"><span class="latin">M. levator ani</span></strong><br>
+                a) <span class="latin">m. puboanalis</span> (<span class="latin">puborectalis</span>)<br>
+                <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-[#8b1e3f]">Diaphragma pelvis</span>
+              </td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)">Unutarnja površina preponske kosti lateralno od simfize</td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)"><span class="latin">Lig. anococcygeum</span>; tvori omeđenje <span class="latin">hiatus levatorius</span></td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)">Tonusom održava organe i zdjelično dno; sudjeluje u trbušnoj preši. <strong>Posebno:</strong> kontrolira prolazak stolice povlačeći rektum ventralno i kranijalno (<span class="latin">flexura anorectalis</span>)</td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)">Izravni ogranci <span class="latin">plexus sacralis</span> (<span class="latin">rr. anteriores</span> S3–S4), dijelom <span class="latin">plexus coccygeus</span> / <span class="latin">n. pudendus</span></td>
+            </tr>
+            <tr data-cat="diaph" class="bg-slate-50/60 hover:bg-rose-50/50">
+              <td class="p-3.5 align-top">
+                <strong class="text-slate-900"><span class="latin">M. levator ani</span></strong><br>
+                b) <span class="latin">m. pubococcygeus</span><br>
+                <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-[#8b1e3f]">Diaphragma pelvis</span>
+              </td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)">Unutarnja površina preponske kosti lateralno od <span class="latin">m. puborectalis</span></td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)"><span class="latin">Lig. anococcygeum</span> (i <span class="latin">os coccygis</span>)</td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)">Održava tonus zdjeličnog dna, podiže zdjelično dno, sprječava spuštanje organa pri porastu intraabdominalnog tlaka</td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)">Izravni ogranci <span class="latin">plexus sacralis</span> (<span class="latin">rr. anteriores</span> S3–S4)</td>
+            </tr>
+            <tr data-cat="diaph" class="hover:bg-rose-50/50">
+              <td class="p-3.5 align-top">
+                <strong class="text-slate-900"><span class="latin">M. levator ani</span></strong><br>
+                c) <span class="latin">m. iliococcygeus</span><br>
+                <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-[#8b1e3f]">Diaphragma pelvis</span>
+              </td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)"><span class="latin">Arcus tendineus m. levatoris ani</span> (od <span class="latin">canalis obturatorius</span> do <span class="latin">spina ischiadica</span>)</td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)"><span class="latin">Os coccygis</span>, <span class="latin">lig. anococcygeum</span></td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)">Podiže i podupire zdjelično dno, sudjeluje u trbušnoj preši</td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)">Izravni ogranci <span class="latin">plexus sacralis</span> (<span class="latin">rr. anteriores</span> S3–S4)</td>
+            </tr>
+            <tr data-cat="diaph" class="bg-slate-50/60 hover:bg-rose-50/50">
+              <td class="p-3.5 align-top">
+                <strong class="text-slate-900"><span class="latin">M. levator ani</span></strong><br>
+                d) <span class="latin">m. puboperinealis</span><br>
+                <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-[#8b1e3f]">Diaphragma pelvis</span>
+              </td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)">Stražnja strana pubične kosti</td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)">Središte međice (<span class="latin">corpus perineale</span>)</td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)">Podupire i povlači perinealno tijelo prema naprijed i gore</td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)">Izravni ogranci <span class="latin">plexus sacralis</span> (<span class="latin">rr. anteriores</span> S3–S4)</td>
+            </tr>
+            <tr data-cat="diaph" class="hover:bg-rose-50/50">
+              <td class="p-3.5 align-top">
+                <strong class="text-slate-900"><span class="latin">M. levator ani</span></strong><br>
+                e) <span class="latin">m. puboprostaticus</span> / <span class="latin">m. pubovaginalis</span><br>
+                <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-[#8b1e3f]">Diaphragma pelvis</span>
+              </td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)">Stražnja strana pubične kosti</td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)">Prostata (muškarac) / prednja stijenka vagine (žena)</td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)"><span class="latin">M. puboprostaticus</span> podiže prostatu; <span class="latin">m. pubovaginalis</span> istodobnom kontrakcijom sužava rodnicu u sagitalnom smjeru</td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)">Izravni ogranci <span class="latin">plexus sacralis</span> (<span class="latin">rr. anteriores</span> S3–S4)</td>
+            </tr>
+            <tr data-cat="diaph" class="bg-slate-50/60 hover:bg-rose-50/50">
+              <td class="p-3.5 align-top">
+                <strong class="text-slate-900"><span class="latin">M. coccygeus</span></strong><br>
+                <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-[#8b1e3f]">Diaphragma pelvis</span>
+              </td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)"><span class="latin">Spina ischiadica</span></td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)"><span class="latin">Os coccygis</span></td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)">Statički učvršćuje dno male zdjelice; kontrakcijom povlači trtičnu kost prema naprijed i tako podiže dno male zdjelice</td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)">Izravni ogranci <span class="latin">plexus sacralis</span> (<span class="latin">rami anteriores</span> S3–S4) i <span class="latin">plexus coccygeus</span></td>
+            </tr>
+            <tr data-cat="deep" class="hover:bg-rose-50/50">
+              <td class="p-3.5 align-top">
+                <strong class="text-slate-900"><span class="latin">M. transversus profundus perinei</span></strong><br>
+                <em class="text-xs text-slate-500">(razvijen samo kod muškaraca)</em><br>
+                <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-800">Spatium profundum perinei</span>
+              </td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)"><span class="latin">Ramus ossis ischii</span>, medijalna strana <span class="latin">tuber ischiadicum</span></td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)"><span class="latin">Corpus perineale</span></td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)">Tonusom napinje prednji dio dna male zdjelice; učvršćuje perinealno tijelo</td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)"><span class="latin">N. pudendus</span></td>
+            </tr>
+            <tr data-cat="deep" class="bg-slate-50/60 hover:bg-rose-50/50">
+              <td class="p-3.5 align-top">
+                <strong class="text-slate-900"><span class="latin">M. sphincter externus urethrae</span></strong><br>
+                <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-800">Spatium profundum perinei</span>
+              </td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)"><span class="latin">Ramus inferior ossis pubis</span> – mišićne niti se udružuju kružno oko mokraćne cijevi</td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)">Kružni voljni sfinkter oko uretre (<span class="latin">raphe</span> / vezivo oko uretre)</td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)">Sužava uretru i voljno prekida mokrenje; kod muškarca zatvara izlaz mokraćnog mjehura kod ejakulacije</td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)"><span class="latin">N. pudendus</span></td>
+            </tr>
+            <tr data-cat="deep" class="hover:bg-rose-50/50">
+              <td class="p-3.5 align-top">
+                <strong class="text-slate-900"><span class="latin">M. compressor urethrae</span> i <span class="latin">M. sphincter urethrovaginalis</span></strong><br>
+                <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-800">Spatium profundum perinei</span>
+              </td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)"><span class="latin">Ramus ossis ischii</span> i <span class="latin">ramus inferior ossis pubis</span></td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)">Obavija uretru i prednju/lateralnu stijenku vagine (kod žena)</td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)">Pritišću i zatvaraju uretru (dodatni voljni mehanizam urinarne kontinencije kod žena)</td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)"><span class="latin">N. pudendus</span></td>
+            </tr>
+            <tr data-cat="sup" class="bg-slate-50/60 hover:bg-rose-50/50">
+              <td class="p-3.5 align-top">
+                <strong class="text-slate-900"><span class="latin">M. transversus superficialis perinei</span></strong><br>
+                <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Spatium superficiale perinei</span>
+              </td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)"><span class="latin">Ramus ossis ischii</span>, <span class="latin">tuber ischiadicum</span></td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)"><span class="latin">Corpus perineale</span></td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)">Kontrakcijom napinje tetivno središte međice; potpora <span class="latin">m. transversus profundus perinei</span></td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)"><span class="latin">N. pudendus</span></td>
+            </tr>
+            <tr data-cat="sup" class="hover:bg-rose-50/50">
+              <td class="p-3.5 align-top">
+                <strong class="text-slate-900"><span class="latin">M. ischiocavernosus</span></strong><br>
+                <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Spatium superficiale perinei</span>
+              </td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)">Medijalna strana <span class="latin">tuber ischiadicum</span> i <span class="latin">ramus ossis ischii</span></td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)"><span class="latin">Crus penis</span> (muškarac) / <span class="latin">crus clitoridis</span> (žena)</td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)">Potiskuje krv iz korijena u kavernozna tijela i održava erekciju</td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)"><span class="latin">N. pudendus</span></td>
+            </tr>
+            <tr data-cat="sup" class="bg-slate-50/60 hover:bg-rose-50/50">
+              <td class="p-3.5 align-top">
+                <strong class="text-slate-900"><span class="latin">M. bulbospongiosus</span></strong><br>
+                <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Spatium superficiale perinei</span>
+              </td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)"><span class="latin">Corpus perineale</span> (i <span class="latin">raphe</span> kod muškarca)</td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)">Obavija <span class="latin">bulbus penis</span> / kod žene okružuje <span class="latin">ostium vaginae</span> i hvata se na <span class="latin">clitoris</span></td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)">Muškarac: prazni uretru i pomaže ejakulaciju; Žena: sužava ulaz vagine i pritišće <span class="latin">bulbus vestibuli</span></td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)"><span class="latin">N. pudendus</span></td>
+            </tr>
+            <tr data-cat="anal" class="hover:bg-rose-50/50">
+              <td class="p-3.5 align-top">
+                <strong class="text-slate-900"><span class="latin">M. sphincter ani externus</span></strong><br>
+                a) <span class="latin">pars subcutanea</span><br>
+                b) <span class="latin">pars superficialis</span><br>
+                c) <span class="latin">pars profunda</span><br>
+                <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">Musculi regionis analis</span>
+              </td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)">
+                a) analno potkožno tkivo<br>
+                b) središte međice (<span class="latin">corpus perineale</span>)<br>
+                c) dio <span class="latin">m. levator ani</span>
+              </td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)">Potkožno tkivo i koža oko anusa te <span class="latin">lig. anococcygeum</span></td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)">Okružuje donje 2/3 analnog kanala; zatvara anus i analni kanal neposredno iznad anusa; vuče analni kanal naprijed te održava kontinenciju</td>
+              <td class="p-3.5 align-top blur-cell" onclick="revealCell(this)"><span class="latin">N. pudendus</span> (<span class="latin">nn. rectales inferiores</span>) te ogranci S4 / <span class="latin">plexus coccygeus</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- NOVA SEKCIJA: FLASHCARDS (KARTICE ZA UČENJE) -->
+    <section id="flashcards" class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-rose-100 pb-3 mb-4">
+        <h2 class="text-xl sm:text-2xl font-bold text-[#8b1e3f]">
+          Kartice za aktivno ponavljanje (Flashcards)
+        </h2>
+        <span id="fcCounter" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+          Kartica 1 / 12
+        </span>
+      </div>
+
+      <p class="text-sm text-slate-600 mb-5">
+        Kliknite na karticu da biste je okrenuli. Označite znate li pojam – sustav će vam ponavljati samo one kartice koje još niste svladali.
+      </p>
+
+      <div class="max-w-2xl mx-auto">
+        <div onclick="flipCard()" class="perspective-1000 cursor-pointer select-none h-60 sm:h-64 mb-4">
+          <div id="flashcardInner" class="relative w-full h-full transform-style-3d">
+            <!-- Front -->
+            <div class="absolute inset-0 backface-hidden bg-gradient-to-br from-slate-800 to-[#5c162e] text-white rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-md border border-slate-700">
+              <span class="text-xs uppercase tracking-widest text-amber-300 font-bold" id="fcCategory">Diaphragma pelvis</span>
+              <div class="text-center my-auto">
+                <p id="fcQuestion" class="text-lg sm:text-2xl font-extrabold leading-snug">
+                  Koji dijelovi čine m. levator ani prema Terminologia Anatomica?
+                </p>
+              </div>
+              <span class="text-xs text-slate-300 text-center">Klikni na karticu za odgovor ↻</span>
+            </div>
+
+            <!-- Back -->
+            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-white text-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-md border-2 border-[#8b1e3f]">
+              <span class="text-xs uppercase tracking-widest text-[#8b1e3f] font-bold">Odgovor</span>
+              <div class="text-center my-auto">
+                <p id="fcAnswer" class="text-sm sm:text-base font-medium leading-relaxed text-slate-800">
+                  1. m. puboanalis (puborectalis)<br>2. m. pubococcygeus<br>3. m. iliococcygeus<br>4. m. puboperinealis<br>5. m. puboprostaticus (M) / m. pubovaginalis (Ž)
+                </p>
+              </div>
+              <span class="text-xs text-slate-400 text-center">Klikni za povratak na pitanje ↺</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flashcard Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <button onclick="prevCard()" class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs sm:text-sm font-bold hover:bg-slate-100 transition">
+            ← Prethodna
+          </button>
+
+          <div class="flex gap-2">
+            <button onclick="markCard(false)" class="px-4 py-2 rounded-xl bg-rose-100 text-[#8b1e3f] border border-rose-300 text-xs sm:text-sm font-bold hover:bg-rose-200 transition">
+              ✗ Ponovi kasnije
+            </button>
+            <button onclick="markCard(true)" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-bold hover:bg-emerald-700 transition shadow-sm">
+              ✓ Znam ovo!
+            </button>
+          </div>
+
+          <button onclick="nextCard()" class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs sm:text-sm font-bold hover:bg-slate-100 transition">
+            Sljedeća →
+          </button>
+        </div>
+
+        <div class="mt-3 text-center text-xs text-slate-500" id="fcStatusText">
+          Svladano: 0 / 12 kartica
+        </div>
+      </div>
+    </section>
+
+    <!-- PROŠIRENI KVIZ ZA PROVJERU ZNANJA -->
+    <section id="kviz" class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-rose-100 pb-3 mb-4">
+        <h2 class="text-xl sm:text-2xl font-bold text-[#8b1e3f]">
+          Ispitni kviz za provjeru znanja (10 pitanja)
+        </h2>
+        <div class="flex items-center gap-3">
+          <span id="quizScoreBadge" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-slate-100 text-slate-800 border border-slate-300">
+            Bodovi: 0 / 10
+          </span>
+          <button onclick="resetQuiz()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-white hover:bg-slate-700 transition">
+            Ponovi kviz
+          </button>
+        </div>
+      </div>
+
+      <div id="quizContainer" class="space-y-4">
+        <!-- Questions injected by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 text-center py-6 px-4 text-xs sm:text-sm text-slate-500">
+    Interaktivni anatomski atlas: <strong class="text-slate-700">5. Pars pelvica systematis muscularis</strong> • Izrađeno prema anatomskim skriptama i standardima <span class="latin">Terminologia Anatomica</span>.
+  </footer>
+
+  <script>
+    // ==========================================
+    // 1. INTERACTIVE SVG CLICK INFO & PIN GAME
+    // ==========================================
+    let pinGameActive = false;
+    let pinTargets = [
+      { id: 'm_iliococcygeus', label: 'M. iliococcygeus (dio m. levator ani)' },
+      { id: 'm_puboanalis', label: 'M. puboanalis / m. puborectalis (petlja oko rektuma)' },
+      { id: 'm_coccygeus', label: 'M. coccygeus (stražnji dio dijafragme)' },
+      { id: 'arcus_tendineus', label: 'Arcus tendineus m. levatoris ani' },
+      { id: 'corpus_perineale', label: 'Corpus perineale (središte međice)' },
+      { id: 'spina_ischiadica', label: 'Spina ischiadica' },
+      { id: 'canalis_obturatorius', label: 'Canalis obturatorius' },
+      { id: 'lig_anococcygeum', label: 'Lig. anococcygeum' },
+      { id: 'm_pubococcygeus', label: 'M. pubococcygeus' }
+    ];
+    let currentPinTarget = null;
+    let pinCorrect = 0;
+    let pinAttempts = 0;
+
+    function togglePinGame() {
+      pinGameActive = !pinGameActive;
+      const bar = document.getElementById('pinGameBar');
+      const btn = document.getElementById('pinGameBtn');
+      if (pinGameActive) {
+        bar.classList.remove('hidden');
+        btn.textContent = '✕ Zatvori test lokatora';
+        btn.classList.replace('bg-[#0f4c81]', 'bg-rose-700');
+        pinCorrect = 0;
+        pinAttempts = 0;
+        updatePinScore();
+        nextPinTarget();
+      } else {
+        bar.classList.add('hidden');
+        btn.textContent = '🎯 Pokreni test: Pronađi strukturu na slici';
+        btn.classList.replace('bg-rose-700', 'bg-[#0f4c81]');
+        document.querySelectorAll('.selected-part').forEach(el => el.classList.remove('selected-part'));
+      }
+    }
+
+    function nextPinTarget() {
+      const randomIdx = Math.floor(Math.random() * pinTargets.length);
+      currentPinTarget = pinTargets[randomIdx];
+      document.getElementById('pinTargetText').textContent = currentPinTarget.label;
+      const fb = document.getElementById('pinFeedbackText');
+      fb.textContent = 'Klikni izravno na tu strukturu na Slici 1.';
+      fb.className = 'text-xs font-semibold text-slate-600 mt-1';
+    }
+
+    function updatePinScore() {
+      document.getElementById('pinScore').textContent = `${pinCorrect} / ${pinAttempts}`;
+    }
+
+    // Attach click listeners to all interactive SVG parts
+    document.querySelectorAll('svg').forEach(svg => {
+      const box = svg.closest('div.bg-slate-50\\/70');
+      const infoPanel = box ? box.querySelector('.info-panel') : null;
+
+      svg.querySelectorAll('.interactive-part').forEach(el => {
+        el.addEventListener('click', () => {
+          // Highlight clicked part
+          svg.querySelectorAll('.selected-part').forEach(s => s.classList.remove('selected-part'));
+          el.classList.add('selected-part');
+
+          // Show description
+          const info = el.getAttribute('data-info');
+          if (info && infoPanel) {
+            infoPanel.innerHTML = info;
+          }
+
+          // Check Pin-point game if active and clicked on Fig 1
+          if (pinGameActive && svg.id === 'svg-fig1' && currentPinTarget) {
+            const clickedPart = el.getAttribute('data-part');
+            pinAttempts++;
+            const fb = document.getElementById('pinFeedbackText');
+            if (clickedPart === currentPinTarget.id) {
+              pinCorrect++;
+              fb.textContent = `✓ Točno! Pronašao si: ${currentPinTarget.label}. Novi zadatak za 1.2s...`;
+              fb.className = 'text-xs font-bold text-emerald-700 mt-1';
+              updatePinScore();
+              setTimeout(() => {
+                if (pinGameActive) nextPinTarget();
+              }, 1200);
+            } else {
+              const clickedName = el.getAttribute('data-name') || 'nepoznatu strukturu';
+              fb.textContent = `✗ Netočno! Kliknuo si na "${clickedName}". Pokušaj ponovno pronaći traženi dio.`;
+              fb.className = 'text-xs font-bold text-rose-700 mt-1';
+              updatePinScore();
+            }
+          }
+        });
+      });
+    });
+
+    // ==========================================
+    // 2. GLOBAL & TABLE BLIND / EXAM MODE
+    // ==========================================
+    let globalBlind = false;
+    function toggleGlobalBlindMode() {
+      globalBlind = !globalBlind;
+      const btn = document.getElementById('globalBlindBtn');
+      const txt = document.getElementById('globalBlindText');
+
+      document.querySelectorAll('.svg-labels-group').forEach(group => {
+        if (globalBlind) {
+          group.classList.add('blind-labels');
+        } else {
+          group.classList.remove('blind-labels');
+          group.querySelectorAll('.label-text').forEach(t => t.style.opacity = '');
+        }
+      });
+
+      if (globalBlind) {
+        btn.classList.replace('bg-slate-100', 'bg-amber-400');
+        btn.classList.replace('text-slate-700', 'text-slate-950');
+        txt.textContent = 'Ispitni mod: UKLJUČEN (Prikaži sve)';
+      } else {
+        btn.classList.replace('bg-amber-400', 'bg-slate-100');
+        btn.classList.replace('text-slate-950', 'text-slate-700');
+        txt.textContent = 'Ispitni mod: Sakrij nazive';
+      }
+    }
+
+    let tableBlind = false;
+    function toggleTableBlind() {
+      tableBlind = !tableBlind;
+      const table = document.getElementById('muscleTable');
+      const btn = document.getElementById('tableBlindBtn');
+      if (tableBlind) {
+        table.classList.add('blind-table');
+        document.querySelectorAll('.blur-cell').forEach(c => c.classList.remove('revealed'));
+        btn.textContent = '👁️ Prikaži sve podatke u tablici';
+        btn.classList.replace('bg-amber-50', 'bg-amber-300');
+      } else {
+        table.classList.remove('blind-table');
+        btn.textContent = '🙈 Sakrij polazišta/hvatišta/inervaciju (klikni ćeliju za otkrivanje)';
+        btn.classList.replace('bg-amber-300', 'bg-amber-50');
+      }
+    }
+
+    function revealCell(cell) {
+      if (tableBlind) {
+        cell.classList.toggle('revealed');
+      }
+    }
+
+    // ==========================================
+    // 3. CONTINENCE VS DEFECATION TOGGLE
+    // ==========================================
+    function setContinenceState(state) {
+      const contGroup = document.getElementById('state-continence');
+      const defGroup = document.getElementById('state-defecation');
+      const btnCont = document.getElementById('btn-cont');
+      const btnDef = document.getElementById('btn-defec');
+      const info = document.getElementById('info-fig2');
+
+      if (state === 'continence') {
+        contGroup.style.display = 'inline';
+        defGroup.style.display = 'none';
+        btnCont.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#8b1e3f] text-white border border-[#8b1e3f] transition';
+        btnDef.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:border-[#8b1e3f] transition';
+        info.innerHTML = "<strong>Stanje mirovanja (kontinencija):</strong> <span class='latin'>M. puboanalis</span> je u tonusu, vuče anorektalni spoj prema simfizi i održava oštar anorektalni kut (<span class='latin'>flexura anorectalis</span>), čime zatvara prolaz stolici. Dodatno, <span class='latin'>m. sphincter ani externus</span> zatvara donje dvije trećine analnog kanala.";
+      } else {
+        contGroup.style.display = 'none';
+        defGroup.style.display = 'inline';
+        btnDef.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#8b1e3f] text-white border border-[#8b1e3f] transition';
+        btnCont.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:border-[#8b1e3f] transition';
+        info.innerHTML = "<strong>Defekacija (pražnjenje crijeva):</strong> <span class='latin'>M. puboanalis</span> se voljno opušta, pregib (<span class='latin'>flexura anorectalis</span>) nestaje, analni kanal se izravnava i uz opuštanje sfinktera dolazi do pražnjenja crijeva.";
+      }
+    }
+
+    // ==========================================
+    // 4. PERINEUM SEX & LAYER CONTROLS
+    // ==========================================
+    let currentSex = 'male';
+    let superficialVisible = true;
+
+    function setSexView(sex) {
+      currentSex = sex;
+      const maleDeep = document.getElementById('perineum-male-deep');
+      const femaleDeep = document.getElementById('perineum-female-deep');
+      const maleSup = document.getElementById('perineum-male-sup');
+      const femaleSup = document.getElementById('perineum-female-sup');
+      const btnMale = document.getElementById('btn-male');
+      const btnFemale = document.getElementById('btn-female');
+      const info = document.getElementById('info-fig3');
+
+      if (sex === 'male') {
+        maleDeep.style.display = 'inline';
+        femaleDeep.style.display = 'none';
+        maleSup.style.display = 'inline';
+        femaleSup.style.display = 'none';
+        btnMale.className = 'px-3 py-1 rounded-md text-xs font-bold bg-[#8b1e3f] text-white transition';
+        btnFemale.className = 'px-3 py-1 rounded-md text-xs font-bold text-slate-700 hover:text-[#8b1e3f] transition';
+        info.innerHTML = "<strong>Muškarac:</strong> Kroz urogenitalni dio prolazi samo uretra pa je mišićna ploča čvršća i solidnija; u dubokom prostoru razvijen je <span class='latin'>m. transversus profundus perinei</span>.";
+      } else {
+        maleDeep.style.display = 'none';
+        femaleDeep.style.display = 'inline';
+        maleSup.style.display = 'none';
+        femaleSup.style.display = 'inline';
+        btnFemale.className = 'px-3 py-1 rounded-md text-xs font-bold bg-[#8b1e3f] text-white transition';
+        btnMale.className = 'px-3 py-1 rounded-md text-xs font-bold text-slate-700 hover:text-[#8b1e3f] transition';
+        info.innerHTML = "<strong>Žena:</strong> Kroz urogenitalnu regiju prolaze i uretra i vagina, pa su <span class='latin'>m. bulbospongiosus</span> i duboki prostor razdvojeni oko rodnice. U dubokom prostoru nalaze se <span class='latin'>m. sphincter externus urethrae</span>, <span class='latin'>m. compressor urethrae</span> i <span class='latin'>m. sphincter urethrovaginalis</span>.";
+      }
+    }
+
+    function toggleSuperficialLayer() {
+      superficialVisible = !superficialVisible;
+      const supLayer = document.getElementById('superficial-perineal-layer');
+      const btn = document.getElementById('btn-layer-sup');
+      const info = document.getElementById('info-fig3');
+
+      if (superficialVisible) {
+        supLayer.style.opacity = '1';
+        supLayer.style.pointerEvents = 'auto';
+        btn.textContent = '👁️ Površinski sloj: UKLJUČEN (klikni za duboki sloj)';
+        btn.classList.replace('bg-slate-700', 'bg-emerald-700');
+      } else {
+        supLayer.style.opacity = '0.08';
+        supLayer.style.pointerEvents = 'none';
+        btn.textContent = '🙈 Površinski sloj: SAKRIVEN (prikazan duboki sloj)';
+        btn.classList.replace('bg-emerald-700', 'bg-slate-700');
+        info.innerHTML = "<strong>Duboki perinealni prostor (<span class='latin'>spatium profundum perinei</span>):</strong> Površinski mišići (<span class='latin'>m. bulbospongiosus</span> i <span class='latin'>m. ischiocavernosus</span>) su uklonjeni kako bi se jasno vidio duboki poprečni mišić i vanjski sfinkter uretre.";
+      }
+    }
+
+    // ==========================================
+    // 5. TABLE FILTERING & SEARCH
+    // ==========================================
+    let currentCat = 'all';
+    function filterTable(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll('.table-filter-btn').forEach(b => {
+        b.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:border-[#8b1e3f] transition table-filter-btn';
+      });
+      btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#8b1e3f] text-white border border-[#8b1e3f] transition table-filter-btn';
+      applyTableFilters();
+    }
+
+    function searchTable() {
+      applyTableFilters();
+    }
+
+    function applyTableFilters() {
+      const query = document.getElementById('tableSearch').value.toLowerCase();
+      const rows = document.querySelectorAll('#muscleTable tbody tr');
+      rows.forEach(row => {
+        const cat = row.getAttribute('data-cat');
+        const text = row.innerText.toLowerCase();
+        const matchesCat = (currentCat === 'all' || cat === currentCat);
+        const matchesText = text.includes(query);
+        row.style.display = (matchesCat && matchesText) ? '' : 'none';
+      });
+    }
+
+    // ==========================================
+    // 6. FLASHCARDS SYSTEM
+    // ==========================================
+    const flashcardsData = [
+      { cat: 'Diaphragma pelvis', q: 'Koji dijelovi čine m. levator ani prema Terminologia Anatomica?', a: '1. m. puboanalis (puborectalis)\n2. m. pubococcygeus\n3. m. iliococcygeus\n4. m. puboperinealis\n5. m. puboprostaticus (M) / m. pubovaginalis (Ž)', mastered: false },
+      { cat: 'Polazišta', q: 'Odakle polazi m. iliococcygeus i dokle se pruža njegovo polazište?', a: 'Polazi s arcus tendineus m. levatoris ani (zadebljanje fasciae obturatoriae koje ide od canalis obturatorius do spina ischiadica).', mastered: false },
+      { cat: 'Polazišta i hvatišta', q: 'Koje je polazište, hvatište i uloga m. coccygeus?', a: 'Polazište: spina ischiadica.\nHvatište: os coccygis.\nUloga: statički učvršćuje dno zdjelice i povlači trticu prema naprijed.', mastered: false },
+      { cat: 'Topografija dna', q: 'Koja struktura dijeli hiatus levatorius i na koja dva dijela?', a: 'Corpus perineale (središte međice) dijeli ga na prednji hiatus urogenitalis i stražnji hiatus anorectalis.', mastered: false },
+      { cat: 'Fiziologija / Kontinencija', q: 'Kako nastaje i koja je uloga flexura anorectalis?', a: 'Stvara je trajni tonus m. puboanalis (puborectalis) koji povlači rektum ventralno i kranijalno (~90°), čime zatvara prolaz stolici.', mastered: false },
+      { cat: 'Spatium profundum perinei', q: 'Koji je mišić dubokog perinealnog prostora razvijen samo kod muškaraca?', a: 'M. transversus profundus perinei (kod žena su umjesto njega razvijeni m. compressor urethrae i m. sphincter urethrovaginalis).', mastered: false },
+      { cat: 'Spatium superficiale perinei', q: 'Nabroji 3 mišića u površinskom prostoru urogenitalne regije!', a: '1. m. transversus superficialis perinei\n2. m. ischiocavernosus\n3. m. bulbospongiosus', mastered: false },
+      { cat: 'Regio analis', q: 'Koja su tri dijela m. sphincter ani externus?', a: 'a) pars subcutanea\nb) pars superficialis\nc) pars profunda (usko povezana s m. levator ani)', mastered: false },
+      { cat: 'Topografija / Koronalni presjek', q: 'Što prolazi kroz canalis pudendalis (Alcocki) i u kojoj se fasciji nalazi?', a: 'Nalazi se u duplikaturi fasciae obturatoriae na lateralnoj stijenci fossae ischioanalis. Prolaze: n. pudendus, a. pudenda interna i v. pudenda interna.', mastered: false },
+      { cat: 'Inervacija', q: 'Od kojih spinalnih živaca nastaje plexus sacralis i što je truncus lumbosacralis?', a: 'Nastaje od rr. anteriores L4–S4. Truncus lumbosacralis nastaje spajanjem korijena L4 i L5.', mastered: false },
+      { cat: 'Odnosi u zdjelici', q: 'Što se nalazi neposredno ISPRED, a što IZA plexus sacralis?', a: 'Ispred: a. iliaca interna i v. iliaca interna.\nIza (na što se naslanja): m. piriformis i os sacrum.', mastered: false },
+      { cat: 'Plexus coccygeus', q: 'Koji živci tvore plexus coccygeus i koja je njegova istaknuta kožna grana?', a: 'Tvore ga rr. anteriores S4–Co1. Istaknuta grana: nn. anococcygei (inerviraju kožu između vrha trtične kosti i anusa).', mastered: false }
+    ];
+
+    let fcIndex = 0;
+    let isFlipped = false;
+
+    function renderCard() {
+      const card = flashcardsData[fcIndex];
+      document.getElementById('fcCategory').textContent = card.cat + (card.mastered ? ' • ✓ Svladano' : '');
+      document.getElementById('fcQuestion').textContent = card.q;
+      document.getElementById('fcAnswer').innerHTML = card.a.replace(/\n/g, '<br>');
+      document.getElementById('fcCounter').textContent = `Kartica ${fcIndex + 1} / ${flashcardsData.length}`;
+      const masteredCount = flashcardsData.filter(c => c.mastered).length;
+      document.getElementById('fcStatusText').textContent = `Svladano: ${masteredCount} / ${flashcardsData.length} kartica`;
+
+      const inner = document.getElementById('flashcardInner');
+      isFlipped = false;
+      inner.classList.remove('rotate-y-180');
+    }
+
+    function flipCard() {
+      const inner = document.getElementById('flashcardInner');
+      isFlipped = !isFlipped;
+      if (isFlipped) {
+        inner.classList.add('rotate-y-180');
+      } else {
+        inner.classList.remove('rotate-y-180');
+      }
+    }
+
+    function nextCard() {
+      fcIndex = (fcIndex + 1) % flashcardsData.length;
+      renderCard();
+    }
+
+    function prevCard() {
+      fcIndex = (fcIndex - 1 + flashcardsData.length) % flashcardsData.length;
+      renderCard();
+    }
+
+    function markCard(known) {
+      flashcardsData[fcIndex].mastered = known;
+      // Find next unmastered if available
+      const unmastered = flashcardsData.map((c, i) => ({ c, i })).filter(item => !item.c.mastered);
+      if (unmastered.length > 0 && known) {
+        const nextUnm = unmastered.find(item => item.i > fcIndex) || unmastered[0];
+        fcIndex = nextUnm.i;
+      } else {
+        fcIndex = (fcIndex + 1) % flashcardsData.length;
+      }
+      renderCard();
+    }
+
+    // ==========================================
+    // 7. EXTENDED 10-QUESTION QUIZ
+    // ==========================================
+    const quizData = [
+      {
+        q: '1. Koja struktura dijeli <span class="latin">hiatus levatorius</span> na prednji <span class="latin">hiatus urogenitalis</span> i stražnji <span class="latin">hiatus anorectalis</span>?',
+        opts: ['a) Lig. anococcygeum', 'b) Corpus perineale', 'c) Arcus tendineus m. levatoris ani'],
+        correct: 1,
+        exp: 'Točno! Corpus perineale (središte međice) dijeli hiatus levatorius na urogenitalni i anorektalni dio.'
+      },
+      {
+        q: '2. Odakle polazi <span class="latin">m. iliococcygeus</span>?',
+        opts: ['a) Sa spina ischiadica', 'b) S arcus tendineus m. levatoris ani', 'c) S tuber ischiadicum'],
+        correct: 1,
+        exp: 'Točno! M. iliococcygeus polazi s tetivnog luka (arcus tendineus m. levatoris ani), dok sa spina ischiadica polazi m. coccygeus.'
+      },
+      {
+        q: '3. Koji mišić svojim tonusom stvara <span class="latin">flexura anorectalis</span> i ključan je za kontinenciju stolice?',
+        opts: ['a) M. puboanalis (m. puborectalis)', 'b) M. coccygeus', 'c) M. transversus superficialis perinei'],
+        correct: 0,
+        exp: 'Točno! M. puboanalis tvori petlju oko rektuma i povlači ga ventralno i kranijalno.'
+      },
+      {
+        q: '4. Koji živci oblikuju <span class="latin">truncus lumbosacralis</span> i u koji splet ulaze?',
+        opts: ['a) S4–Co1 u plexus coccygeus', 'b) L4–L5 u plexus sacralis', 'c) S2–S4 u n. pudendus'],
+        correct: 1,
+        exp: 'Točno! Rr. anteriores L4 i L5 spajaju se u truncus lumbosacralis i pridružuju sakralnom spletu.'
+      },
+      {
+        q: '5. Što se nalazi neposredno ISPRED sakralnog pleksusa?',
+        opts: ['a) M. piriformis', 'b) A. iliaca interna i v. iliaca interna', 'c) Os coccygis'],
+        correct: 1,
+        exp: 'Točno! A. i v. iliaca interna leže ispred pleksusa, dok pleksus straga naslanja na m. piriformis.'
+      },
+      {
+        q: '6. Koji je živac istaknuta grana <span class="latin">plexus coccygeus</span> (S4–Co1) i što inervira?',
+        opts: ['a) Nn. anococcygei – koža između vrha trtične kosti i anusa', 'b) N. ischiadicus – stražnja strana natkoljenice', 'c) N. cutaneus femoris posterior – glutealna regija'],
+        correct: 0,
+        exp: 'Točno! Nn. anococcygei su osjetne grane trtičnog spleta za kožu između trtice i anusa.'
+      },
+      {
+        q: '7. U duplikaturi koje fascije nastaje <span class="latin">canalis pudendalis (Alcocki)</span>?',
+        opts: ['a) Fascia superior diaphragmatis pelvis', 'b) Fascia obturatoria', 'c) Fascia perinei superficialis'],
+        correct: 1,
+        exp: 'Točno! Canalis pudendalis nalazi se u duplikaturi fasciae obturatoriae na lateralnoj stijenci fossae ischioanalis.'
+      },
+      {
+        q: '8. Koji mišić dubokog perinealnog prostora (<span class="latin">spatium profundum perinei</span>) je dobro razvijen samo kod muškaraca?',
+        opts: ['a) M. ischiocavernosus', 'b) M. transversus profundus perinei', 'c) M. sphincter ani externus'],
+        correct: 1,
+        exp: 'Točno! M. transversus profundus perinei razvijen je samo kod muškaraca, dok žene imaju m. compressor urethrae i m. sphincter urethrovaginalis.'
+      },
+      {
+        q: '9. Koji dio <span class="latin">m. sphincter ani externus</span> je najuže povezan s vlaknima <span class="latin">m. levator ani</span>?',
+        opts: ['a) Pars subcutanea', 'b) Pars superficialis', 'c) Pars profunda'],
+        correct: 2,
+        exp: 'Točno! Pars profunda okružuje gornji dio analnog kanala i stapa se s m. puboanalis / levator ani.'
+      },
+      {
+        q: '10. Što čini medijalnu i gornju granicu <span class="latin">fossae ischioanalis</span> u koronalnom presjeku?',
+        opts: ['a) M. obturatorius internus', 'b) M. levator ani i m. sphincter ani externus', 'c) Tuber ischiadicum'],
+        correct: 1,
+        exp: 'Točno! M. levator ani čini kosi krov/medijalnu stijenku, dok m. obturatorius internus čini lateralnu stijenku fossae ischioanalis.'
+      }
+    ];
+
+    let quizScore = 0;
+
+    function renderQuiz() {
+      quizScore = 0;
+      updateQuizScore();
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = '';
+
+      quizData.forEach((item, qIdx) => {
+        const div = document.createElement('div');
+        div.className = 'bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5';
+
+        const qTitle = document.createElement('div');
+        qTitle.className = 'font-bold text-slate-900 text-sm sm:text-base mb-3';
+        qTitle.innerHTML = item.q;
+        div.appendChild(qTitle);
+
+        const optsDiv = document.createElement('div');
+        optsDiv.className = 'grid gap-2';
+
+        const fbDiv = document.createElement('div');
+        fbDiv.className = 'mt-2.5 text-xs sm:text-sm font-semibold hidden';
+
+        item.opts.forEach((optText, oIdx) => {
+          const btn = document.createElement('button');
+          btn.className = 'text-left bg-white border border-slate-300 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-800 hover:border-[#0f4c81] hover:bg-sky-50 transition';
+          btn.textContent = optText;
+          btn.onclick = () => {
+            optsDiv.querySelectorAll('button').forEach(b => b.disabled = true);
+            if (oIdx === item.correct) {
+              btn.className = 'text-left bg-emerald-100 border-2 border-emerald-600 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm font-bold text-emerald-900';
+              fbDiv.className = 'mt-2.5 text-xs sm:text-sm font-bold text-emerald-700 block';
+              fbDiv.textContent = item.exp;
+              quizScore++;
+              updateQuizScore();
+            } else {
+              btn.className = 'text-left bg-rose-100 border-2 border-rose-600 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm font-bold text-rose-900';
+              const correctBtn = optsDiv.querySelectorAll('button')[item.correct];
+              correctBtn.className = 'text-left bg-emerald-50 border border-emerald-500 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-emerald-800';
+              fbDiv.className = 'mt-2.5 text-xs sm:text-sm font-bold text-rose-700 block';
+              fbDiv.textContent = 'Netočno. ' + item.exp;
+            }
+          };
+          optsDiv.appendChild(btn);
+        });
+
+        div.appendChild(optsDiv);
+        div.appendChild(fbDiv);
+        container.appendChild(div);
+      });
+    }
+
+    function updateQuizScore() {
+      document.getElementById('quizScoreBadge').textContent = `Bodovi: ${quizScore} / ${quizData.length}`;
+    }
+
+    function resetQuiz() {
+      renderQuiz();
+    }
+
+    // Initialize on load (with window.onload + ResizeObserver fallback for iframe preview)
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCard();
+      renderQuiz();
+    });
+
+    window.addEventListener('load', () => {
+      initPelvis3D();
+    });
+
+    // ==========================================
+    // 8. 3D PELVIS & PELVIC FLOOR (THREE.JS 360° - ANATOMICAL 1:1)
+    // ==========================================
+    let scene3D, camera3D, renderer3D;
+    let pelvis3DInitialized = false;
+    let pelvisRootGroup;
+    let layers3D = {
+      bones: null,
+      diaphragm: null,
+      perineum: null,
+      organs: null
+    };
+    let sexGroups3D = {
+      femaleOrgans: null,
+      maleOrgans: null,
+      femalePerineum: null,
+      malePerineum: null
+    };
+    let boneMaterials3D = [];
+    let bonesXray3D = true;
+    let isFemale3D = true;
+    let clickableMeshes3D = [];
+    let pinAnchors3D = [];
+    let selectedMesh3D = null;
+    let autoRotate3D = false;
+
+    // Spherical camera orbit controls state
+    let camSpherical = { radius: 13.5, theta: 0.48, phi: 0.88 };
+    let targetSpherical = { radius: 13.5, theta: 0.48, phi: 0.88 };
+    let isDragging3D = false;
+    let prevPointer3D = { x: 0, y: 0 };
+    let pointerDownPos3D = { x: 0, y: 0 };
+    let pinchStartDist3D = 0;
+
+    function createMuscleTexture3D(baseHex, stripeHex) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 256;
+      canvas.height = 256;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = baseHex;
+      ctx.fillRect(0, 0, 256, 256);
+
+      for (let i = 0; i < 256; i += 3) {
+        ctx.fillStyle = (i % 6 === 0) ? stripeHex : 'rgba(255,255,255,0.08)';
+        ctx.fillRect(0, i, 256, 1.5);
+      }
+      for (let n = 0; n < 700; n++) {
+        ctx.fillStyle = 'rgba(0,0,0,0.04)';
+        ctx.fillRect(Math.random() * 256, Math.random() * 256, 2, 2);
+      }
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(3, 3);
+      return tex;
+    }
+
+    function createBoneTexture3D() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 256;
+      canvas.height = 256;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#efe5cc';
+      ctx.fillRect(0, 0, 256, 256);
+      for (let n = 0; n < 1400; n++) {
+        ctx.fillStyle = n % 2 === 0 ? 'rgba(180, 160, 120, 0.14)' : 'rgba(255, 255, 255, 0.18)';
+        ctx.fillRect(Math.random() * 256, Math.random() * 256, 3, 2);
+      }
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      return tex;
+    }
+
+    function resize3DViewport() {
+      const container = document.getElementById('pelvis3DContainer');
+      if (!container || !renderer3D || !camera3D) return;
+      const w = container.clientWidth || 800;
+      const h = container.clientHeight || 540;
+      camera3D.aspect = w / h;
+      camera3D.updateProjectionMatrix();
+      renderer3D.setSize(w, h);
+    }
+
+    function initPelvis3D() {
+      if (pelvis3DInitialized) return;
+      const container = document.getElementById('pelvis3DContainer');
+      const panel = document.getElementById('info3DPanel');
+      if (!container) return;
+
+      if (typeof THREE === 'undefined') {
+        if (panel) {
+          panel.innerHTML = '<strong class="text-rose-700">Greška učitavanja 3D biblioteke:</strong> Provjerite internetsku vezu kako bi se učitao Three.js.';
+        }
+        return;
+      }
+
+      try {
+        pelvis3DInitialized = true;
+        const width = container.clientWidth || 800;
+        const height = container.clientHeight || 540;
+
+        scene3D = new THREE.Scene();
+
+        camera3D = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+        updateCameraFromSpherical();
+
+        renderer3D = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer3D.setSize(width, height);
+        renderer3D.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        container.innerHTML = '';
+        container.appendChild(renderer3D.domElement);
+
+        // Studio anatomical lighting
+        const hemiLight = new THREE.HemisphereLight(0xfffaf0, 0x334155, 0.95);
+        scene3D.add(hemiLight);
+
+        const keyLight = new THREE.DirectionalLight(0xffffff, 1.1);
+        keyLight.position.set(7, 15, 9);
+        scene3D.add(keyLight);
+
+        const fillLight = new THREE.DirectionalLight(0xe0f2fe, 0.75);
+        fillLight.position.set(-8, -10, 6);
+        scene3D.add(fillLight);
+
+        const backLight = new THREE.DirectionalLight(0xfef3c7, 0.65);
+        backLight.position.set(0, 6, -14);
+        scene3D.add(backLight);
+
+        pelvisRootGroup = new THREE.Group();
+        scene3D.add(pelvisRootGroup);
+
+        layers3D.bones = new THREE.Group();
+        layers3D.diaphragm = new THREE.Group();
+        layers3D.perineum = new THREE.Group();
+        layers3D.organs = new THREE.Group();
+
+        sexGroups3D.femaleOrgans = new THREE.Group();
+        sexGroups3D.maleOrgans = new THREE.Group();
+        sexGroups3D.maleOrgans.visible = false;
+
+        sexGroups3D.femalePerineum = new THREE.Group();
+        sexGroups3D.malePerineum = new THREE.Group();
+        sexGroups3D.malePerineum.visible = false;
+
+        layers3D.organs.add(sexGroups3D.femaleOrgans);
+        layers3D.organs.add(sexGroups3D.maleOrgans);
+        layers3D.perineum.add(sexGroups3D.femalePerineum);
+        layers3D.perineum.add(sexGroups3D.malePerineum);
+
+        pelvisRootGroup.add(layers3D.bones);
+        pelvisRootGroup.add(layers3D.diaphragm);
+        pelvisRootGroup.add(layers3D.perineum);
+        pelvisRootGroup.add(layers3D.organs);
+
+        buildAnatomicalGeometry3D();
+
+        // Observe container resize so canvas never stays 0x0
+        if (typeof ResizeObserver !== 'undefined') {
+          const ro = new ResizeObserver(() => resize3DViewport());
+          ro.observe(container);
+        }
+
+        // Mouse & Touch Orbit Controls + Raycasting Click
+        const domEl = renderer3D.domElement;
+
+        domEl.addEventListener('mousedown', (e) => {
+          isDragging3D = true;
+          prevPointer3D = { x: e.clientX, y: e.clientY };
+          pointerDownPos3D = { x: e.clientX, y: e.clientY };
+        });
+
+        window.addEventListener('mousemove', (e) => {
+          if (!isDragging3D) return;
+          const dx = e.clientX - prevPointer3D.x;
+          const dy = e.clientY - prevPointer3D.y;
+          targetSpherical.theta -= dx * 0.008;
+          targetSpherical.phi = Math.max(0.12, Math.min(Math.PI - 0.12, targetSpherical.phi - dy * 0.008));
+          prevPointer3D = { x: e.clientX, y: e.clientY };
+        });
+
+        window.addEventListener('mouseup', (e) => {
+          if (!isDragging3D) return;
+          isDragging3D = false;
+          const moveDist = Math.hypot(e.clientX - pointerDownPos3D.x, e.clientY - pointerDownPos3D.y);
+          if (moveDist < 6) {
+            handle3DClick(e.clientX, e.clientY);
+          }
+        });
+
+        domEl.addEventListener('wheel', (e) => {
+          e.preventDefault();
+          targetSpherical.radius = Math.max(6.0, Math.min(24, targetSpherical.radius + e.deltaY * 0.008));
+        }, { passive: false });
+
+        domEl.addEventListener('touchstart', (e) => {
+          if (e.touches.length === 1) {
+            isDragging3D = true;
+            prevPointer3D = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+            pointerDownPos3D = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+          } else if (e.touches.length === 2) {
+            isDragging3D = false;
+            pinchStartDist3D = Math.hypot(
+              e.touches[0].clientX - e.touches[1].clientX,
+              e.touches[0].clientY - e.touches[1].clientY
+            );
+          }
+        }, { passive: true });
+
+        domEl.addEventListener('touchmove', (e) => {
+          if (e.touches.length === 1 && isDragging3D) {
+            const dx = e.touches[0].clientX - prevPointer3D.x;
+            const dy = e.touches[0].clientY - prevPointer3D.y;
+            targetSpherical.theta -= dx * 0.009;
+            targetSpherical.phi = Math.max(0.12, Math.min(Math.PI - 0.12, targetSpherical.phi - dy * 0.009));
+            prevPointer3D = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+          } else if (e.touches.length === 2) {
+            const dist = Math.hypot(
+              e.touches[0].clientX - e.touches[1].clientX,
+              e.touches[0].clientY - e.touches[1].clientY
+            );
+            const delta = pinchStartDist3D - dist;
+            targetSpherical.radius = Math.max(6.0, Math.min(24, targetSpherical.radius + delta * 0.03));
+            pinchStartDist3D = dist;
+          }
+        }, { passive: true });
+
+        domEl.addEventListener('touchend', (e) => {
+          if (isDragging3D && e.changedTouches.length === 1) {
+            const t = e.changedTouches[0];
+            const moveDist = Math.hypot(t.clientX - pointerDownPos3D.x, t.clientY - pointerDownPos3D.y);
+            if (moveDist < 8) {
+              handle3DClick(t.clientX, t.clientY);
+            }
+          }
+          isDragging3D = false;
+        });
+
+        window.addEventListener('resize', resize3DViewport);
+        resize3DViewport();
+        animate3D();
+      } catch (err) {
+        console.error('3D Init Error:', err);
+        if (panel) {
+          panel.innerHTML = `<strong class="text-rose-700">Greška u 3D prikazu:</strong> ${err.message}`;
+        }
+      }
+    }
+
+    function createSmoothRibbonMesh(curveA, curveB, segsU, segsV, material) {
+      const geom = new THREE.BufferGeometry();
+      const positions = [];
+      const uvs = [];
+      const indices = [];
+
+      for (let i = 0; i <= segsU; i++) {
+        const u = i / segsU;
+        const pA = curveA.getPoint(u);
+        const pB = curveB.getPoint(u);
+        for (let j = 0; j <= segsV; j++) {
+          const v = j / segsV;
+          const sag = Math.sin(v * Math.PI) * -0.14;
+          const x = pA.x + (pB.x - pA.x) * v;
+          const y = pA.y + (pB.y - pA.y) * v + sag;
+          const z = pA.z + (pB.z - pA.z) * v;
+          positions.push(x, y, z);
+          uvs.push(u * 2, v * 2);
+        }
+      }
+
+      for (let i = 0; i < segsU; i++) {
+        for (let j = 0; j < segsV; j++) {
+          const a = i * (segsV + 1) + j;
+          const b = (i + 1) * (segsV + 1) + j;
+          const c = (i + 1) * (segsV + 1) + (j + 1);
+          const d = i * (segsV + 1) + (j + 1);
+          indices.push(a, b, d);
+          indices.push(b, c, d);
+        }
+      }
+
+      geom.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geom.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+      geom.setIndex(indices);
+      geom.computeVertexNormals();
+      return new THREE.Mesh(geom, material);
+    }
+
+    function buildAnatomicalGeometry3D() {
+      const boneTex = createBoneTexture3D();
+      const boneMat = new THREE.MeshStandardMaterial({
+        map: boneTex,
+        color: 0xf5ecd5,
+        roughness: 0.42,
+        metalness: 0.04,
+        transparent: true,
+        opacity: 0.58,
+        side: THREE.DoubleSide
+      });
+      boneMaterials3D.push(boneMat);
+
+      const cartilageMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.45 });
+      const puboanalisMat = new THREE.MeshStandardMaterial({
+        map: createMuscleTexture3D('#9e2235', '#6e1120'),
+        roughness: 0.38,
+        side: THREE.DoubleSide
+      });
+      const pubococcygeusMat = new THREE.MeshStandardMaterial({
+        map: createMuscleTexture3D('#c43b4d', '#8c1d2c'),
+        roughness: 0.42,
+        side: THREE.DoubleSide
+      });
+      const iliococcygeusMat = new THREE.MeshStandardMaterial({
+        map: createMuscleTexture3D('#dc5a68', '#a3323f'),
+        roughness: 0.45,
+        side: THREE.DoubleSide
+      });
+      const coccygeusMat = new THREE.MeshStandardMaterial({
+        map: createMuscleTexture3D('#b03a48', '#7a1c28'),
+        roughness: 0.45,
+        side: THREE.DoubleSide
+      });
+      const obturatorMat = new THREE.MeshStandardMaterial({
+        map: createMuscleTexture3D('#d9737e', '#9e3b46'),
+        roughness: 0.48,
+        transparent: true,
+        opacity: 0.65,
+        side: THREE.DoubleSide
+      });
+      const perineumDeepMat = new THREE.MeshStandardMaterial({
+        color: 0x3b82f6,
+        roughness: 0.35,
+        transparent: true,
+        opacity: 0.82,
+        side: THREE.DoubleSide
+      });
+      const perineumSupMat = new THREE.MeshStandardMaterial({
+        map: createMuscleTexture3D('#bd3344', '#7a1623'),
+        roughness: 0.38
+      });
+      const fasciaMat = new THREE.MeshStandardMaterial({ color: 0x93c5fd, roughness: 0.25, emissive: 0x1e3a8a, emissiveIntensity: 0.25 });
+
+      // Organ materials
+      const rectumMat = new THREE.MeshStandardMaterial({ color: 0xf59e6c, roughness: 0.48 });
+      const bladderMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.38, transparent: true, opacity: 0.88 });
+      const uterusMat = new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.42 });
+      const prostateMat = new THREE.MeshStandardMaterial({ color: 0xc084fc, roughness: 0.4 });
+
+      function registerPart(mesh, group, title, desc, pinPos = null, pinLabel = null) {
+        mesh.userData = {
+          title,
+          desc,
+          origEmissive: mesh.material && mesh.material.emissive ? mesh.material.emissive.getHex() : 0x000000
+        };
+        group.add(mesh);
+        clickableMeshes3D.push(mesh);
+        if (pinPos && pinLabel) {
+          pinAnchors3D.push({ pos: pinPos, label: pinLabel, group });
+        }
+      }
+
+      // =========================================================
+      // 1. REALISTIC ANATOMICAL BONY PELVIS (1:1 PROPORTIONS)
+      // =========================================================
+      // Symphysis pubica
+      const symphysis = new THREE.Mesh(new THREE.BoxGeometry(0.45, 1.35, 0.65), cartilageMat);
+      symphysis.position.set(0, -0.55, 3.65);
+      symphysis.rotation.x = 0.48;
+      registerPart(symphysis, layers3D.bones, 'Symphysis pubica', 'Hrskavični spoj lijeve i desne preponske kosti sprijeda. S unutarnje (stražnje) strane lateralno od simfize polaze <span class="latin">m. puboanalis</span> i <span class="latin">m. pubococcygeus</span>.', new THREE.Vector3(0, -0.4, 3.85), 'Symphysis pubica');
+
+      // Left & Right Os coxae (Anatomical Iliac Wing, Crista iliaca, Foramen obturatum, Ramus ischiopubicus, Tuber & Spina ischiadica)
+      [-1, 1].forEach(side => {
+        // 1. Linea terminalis / Pelvic brim
+        const brimCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(side * 0.25, -0.35, 3.6),
+          new THREE.Vector3(side * 1.65, 0.05, 2.65),
+          new THREE.Vector3(side * 2.65, 0.55, 0.65),
+          new THREE.Vector3(side * 2.25, 0.95, -1.55),
+          new THREE.Vector3(side * 1.15, 1.15, -2.85)
+        ]);
+        const brimMesh = new THREE.Mesh(new THREE.TubeGeometry(brimCurve, 32, 0.19, 12, false), boneMat);
+        registerPart(brimMesh, layers3D.bones, 'Linea terminalis (Apertura pelvis superior)', 'Anatomska granica između velike zdjelice (<span class="latin">pelvis major</span>) i male zdjelice (<span class="latin">pelvis minor</span>).');
+
+        // 2. Ala ossis ilii & Crista iliaca (Flared iliac wing built with smooth curved ribbon)
+        const cristaCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(side * 2.35, 1.25, 2.45), // ASIS
+          new THREE.Vector3(side * 3.55, 2.35, 0.75), // Iliac crest tubercle
+          new THREE.Vector3(side * 2.85, 2.45, -1.35),
+          new THREE.Vector3(side * 1.65, 1.85, -2.65)  // PSIS
+        ]);
+        const cristaTube = new THREE.Mesh(new THREE.TubeGeometry(cristaCurve, 28, 0.2, 10, false), boneMat);
+        registerPart(cristaTube, layers3D.bones, 'Crista iliaca & Ala ossis ilii', 'Krilo bočne kosti (<span class="latin">ala ossis ilii</span>) koje omeđuje veliku zdjelicu (<span class="latin">pelvis major</span>).');
+
+        const alaSheet = createSmoothRibbonMesh(cristaCurve, brimCurve, 24, 8, boneMat);
+        registerPart(alaSheet, layers3D.bones, 'Ala ossis ilii (Fossa iliaca)', 'Unutarnja ploha krila bočne kosti (<span class="latin">fossa iliaca</span>).');
+
+        // 3. Foramen obturatum ring + Ramus ischiopubicus + Tuber ischiadicum
+        const obtRingCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(side * 0.35, -0.35, 3.55), // Superior pubic ramus
+          new THREE.Vector3(side * 1.85, -0.35, 1.95), // Acetabular / iliopubic border
+          new THREE.Vector3(side * 2.05, -1.95, 0.35), // Ischial body & Tuber ischiadicum
+          new THREE.Vector3(side * 1.15, -1.65, 1.85), // Inferior ischiopubic ramus
+          new THREE.Vector3(side * 0.28, -1.05, 3.25)  // Inferior pubic symphysis
+        ], true);
+        const obtRingMesh = new THREE.Mesh(new THREE.TubeGeometry(obtRingCurve, 36, 0.18, 12, true), boneMat);
+        registerPart(
+          obtRingMesh,
+          layers3D.bones,
+          'Os pubis, Os ischii & Foramen obturatum',
+          'Preponska i sjedna kost omeđuju <span class="latin">foramen obturatum</span>. Donji dio čini sjednu kvrgu (<span class="latin">tuber ischiadicum</span>) i <span class="latin">ramus ischiopubicus</span>.'
+        );
+
+        // 4. Posterior border of Os ischii connecting to Spina ischiadica
+        const ischiumPostCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(side * 2.25, 0.95, -1.55),
+          new THREE.Vector3(side * 1.95, -0.75, -1.45),
+          new THREE.Vector3(side * 2.05, -1.95, 0.35)
+        ]);
+        const ischiumPostMesh = new THREE.Mesh(new THREE.TubeGeometry(ischiumPostCurve, 20, 0.17, 10, false), boneMat);
+        registerPart(ischiumPostMesh, layers3D.bones, 'Corpus ossis ischii & Incisura ischiadica', 'Stražnji rub sjedne kosti sa velikim i malim sjednim urezom odijeljenim sjednim trnom (<span class="latin">spina ischiadica</span>).');
+
+        // 5. Spina ischiadica landmark
+        const spineMesh = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.58, 10), boneMat);
+        spineMesh.position.set(side * 1.95, -0.75, -1.45);
+        spineMesh.rotation.z = side * 1.25;
+        registerPart(
+          spineMesh,
+          layers3D.bones,
+          'Spina ischiadica',
+          'Ključni koštani orijentir male zdjelice: stražnje hvatište <span class="latin">arcus tendineus m. levatoris ani</span>, polazište <span class="latin">m. coccygeus</span> i mjesto primjene pudendalnog bloka.',
+          side === 1 ? new THREE.Vector3(2.1, -0.75, -1.45) : null,
+          side === 1 ? 'Spina ischiadica' : null
+        );
+      });
+
+      // Os sacrum (Curved anatomical wedge)
+      const sacrumGroup = new THREE.Group();
+      const sacrumCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, 1.75, -2.85),
+        new THREE.Vector3(0, 0.75, -3.55),
+        new THREE.Vector3(0, -0.45, -3.55),
+        new THREE.Vector3(0, -1.35, -3.05)
+      ]);
+      const sacrumGeo = new THREE.TubeGeometry(sacrumCurve, 24, 1.05, 14, false);
+      sacrumGeo.scale(1.38, 1.0, 0.36);
+      const sacrumMesh = new THREE.Mesh(sacrumGeo, boneMat);
+      sacrumGroup.add(sacrumMesh);
+
+      [-1, 1].forEach(side => {
+        const alaMesh = new THREE.Mesh(new THREE.BoxGeometry(0.85, 1.15, 0.55), boneMat);
+        alaMesh.position.set(side * 1.15, 1.35, -2.95);
+        alaMesh.rotation.y = side * -0.35;
+        alaMesh.rotation.z = side * -0.2;
+        sacrumGroup.add(alaMesh);
+      });
+
+      registerPart(sacrumMesh, layers3D.bones, 'Os sacrum (Križna kost)', 'Trokutasta kost koja zatvara malu zdjelicu straga. Na njezinu prednju plohu (<span class="latin">facies pelvica</span>) naliježu <span class="latin">m. piriformis</span> i <span class="latin">plexus sacralis</span>.', new THREE.Vector3(0, 0.6, -3.6), 'Os sacrum');
+      layers3D.bones.add(sacrumGroup);
+
+      // Os coccygis
+      const coccyxCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, -1.35, -3.05),
+        new THREE.Vector3(0, -1.85, -2.65),
+        new THREE.Vector3(0, -2.15, -2.15)
+      ]);
+      const coccyxMesh = new THREE.Mesh(new THREE.TubeGeometry(coccyxCurve, 12, 0.28, 10, false), boneMat);
+      coccyxMesh.scale.set(1.25, 1, 0.65);
+      registerPart(coccyxMesh, layers3D.bones, 'Os coccygis (Trtična kost)', 'Hvatište za <span class="latin">m. coccygeus</span>, <span class="latin">m. iliococcygeus</span> i <span class="latin">lig. anococcygeum</span>. Kontrakcijom <span class="latin">m. coccygeus</span> povlači se ventralno.');
+
+      // =========================================================
+      // 2. DIAPHRAGMA PELVIS (ANATOMICAL FUNNEL & MUSCLE SLIPS)
+      // =========================================================
+      const slingCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-0.42, -0.62, 3.45),
+        new THREE.Vector3(-0.72, -1.15, 1.65),
+        new THREE.Vector3(-0.78, -1.55, -0.35),
+        new THREE.Vector3(-0.55, -1.72, -1.25),
+        new THREE.Vector3(0, -1.78, -1.48),
+        new THREE.Vector3(0.55, -1.72, -1.25),
+        new THREE.Vector3(0.78, -1.55, -0.35),
+        new THREE.Vector3(0.72, -1.15, 1.65),
+        new THREE.Vector3(0.42, -0.62, 3.45)
+      ]);
+      const slingGeo = new THREE.TubeGeometry(slingCurve, 56, 0.23, 14, false);
+      const slingMesh = new THREE.Mesh(slingGeo, puboanalisMat);
+      registerPart(
+        slingMesh,
+        layers3D.diaphragm,
+        'M. puboanalis (m. puborectalis)',
+        'Polazi s unutarnje površine preponske kosti lateralno od simfize, obavija rektum poput petlje i hvata se na <span class="latin">lig. anococcygeum</span>. Stvara <span class="latin">flexura anorectalis</span> (~90°) ključnu za kontinenciju stolice.',
+        new THREE.Vector3(0, -1.78, -1.5),
+        'M. puboanalis'
+      );
+
+      const ligCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, -1.78, -1.48),
+        new THREE.Vector3(0, -2.02, -1.85),
+        new THREE.Vector3(0, -2.15, -2.15)
+      ]);
+      const ligMesh = new THREE.Mesh(new THREE.TubeGeometry(ligCurve, 12, 0.09, 8, false), fasciaMat);
+      registerPart(ligMesh, layers3D.diaphragm, 'Lig. anococcygeum', 'Vezivni tračak u medijanoj ravnini između rektuma i vrha trtične kosti (<span class="latin">os coccygis</span>).');
+
+      [-1, 1].forEach(side => {
+        const obtCurveTop = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(side * 1.15, -0.25, 2.95),
+          new THREE.Vector3(side * 2.35, 0.05, 0.65),
+          new THREE.Vector3(side * 2.05, -0.35, -1.45)
+        ]);
+        const obtCurveBot = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(side * 0.95, -1.15, 2.45),
+          new THREE.Vector3(side * 2.15, -1.65, 0.25),
+          new THREE.Vector3(side * 1.95, -1.15, -1.45)
+        ]);
+        const obtMesh = createSmoothRibbonMesh(obtCurveTop, obtCurveBot, 20, 8, obturatorMat);
+        registerPart(obtMesh, layers3D.diaphragm, 'M. obturatorius internus & Fascia obturatoria', 'Oblaže bočnu stijenku male zdjelice. Zadebljanje njegove fascije čini <span class="latin">arcus tendineus m. levatoris ani</span>.');
+
+        const arcusCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(side * 1.1, -0.38, 2.85),
+          new THREE.Vector3(side * 2.28, -0.45, 0.55),
+          new THREE.Vector3(side * 1.95, -0.75, -1.45)
+        ]);
+        const arcusMesh = new THREE.Mesh(new THREE.TubeGeometry(arcusCurve, 28, 0.085, 10, false), fasciaMat);
+        registerPart(
+          arcusMesh,
+          layers3D.diaphragm,
+          'Arcus tendineus m. levatoris ani',
+          'Tetivni luk <span class="latin">fasciae obturatoriae</span> pruža se od <span class="latin">canalis obturatorius</span> sprijeda do <span class="latin">spina ischiadica</span> straga. Polazište je za <span class="latin">m. iliococcygeus</span>.',
+          side === -1 ? new THREE.Vector3(-2.28, -0.45, 0.55) : null,
+          side === -1 ? 'Arcus tendineus' : null
+        );
+
+        const pcOuter = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(side * 0.72, -0.52, 3.25),
+          new THREE.Vector3(side * 1.35, -0.95, 1.15),
+          new THREE.Vector3(side * 0.95, -1.55, -0.95),
+          new THREE.Vector3(side * 0.06, -1.92, -1.75)
+        ]);
+        const pcInner = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(side * 0.48, -0.62, 3.4),
+          new THREE.Vector3(side * 0.78, -1.18, 1.55),
+          new THREE.Vector3(side * 0.65, -1.62, -0.85),
+          new THREE.Vector3(side * 0.04, -1.82, -1.55)
+        ]);
+        const pcMesh = createSmoothRibbonMesh(pcOuter, pcInner, 24, 8, pubococcygeusMat);
+        registerPart(
+          pcMesh,
+          layers3D.diaphragm,
+          'M. pubococcygeus (dio m. levator ani)',
+          'Polazi s unutarnje površine preponske kosti lateralno od <span class="latin">m. puboanalis</span>, a hvata se na <span class="latin">lig. anococcygeum</span>.'
+        );
+
+        const icOuter = arcusCurve;
+        const icInner = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(side * 0.72, -0.52, 3.25),
+          new THREE.Vector3(side * 1.35, -0.95, 1.15),
+          new THREE.Vector3(side * 0.06, -2.02, -1.95)
+        ]);
+        const icMesh = createSmoothRibbonMesh(icOuter, icInner, 26, 10, iliococcygeusMat);
+        registerPart(
+          icMesh,
+          layers3D.diaphragm,
+          'M. iliococcygeus (dio m. levator ani)',
+          'Polazi s <span class="latin">arcus tendineus m. levatoris ani</span>, a hvata se na <span class="latin">os coccygis</span> i <span class="latin">lig. anococcygeum</span>.',
+          side === 1 ? new THREE.Vector3(1.5, -1.15, 0.2) : null,
+          side === 1 ? 'M. iliococcygeus' : null
+        );
+
+        const coccTop = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(side * 1.95, -0.75, -1.45),
+          new THREE.Vector3(side * 0.95, -1.15, -2.35),
+          new THREE.Vector3(side * 0.12, -1.45, -2.95)
+        ]);
+        const coccBot = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(side * 1.95, -0.75, -1.45),
+          new THREE.Vector3(side * 0.95, -1.55, -1.95),
+          new THREE.Vector3(side * 0.08, -2.08, -2.18)
+        ]);
+        const coccMesh = createSmoothRibbonMesh(coccTop, coccBot, 16, 6, coccygeusMat);
+        registerPart(
+          coccMesh,
+          layers3D.diaphragm,
+          'M. coccygeus',
+          'Stražnji parni mišić <span class="latin">diaphragmae pelvis</span>; polazi sa <span class="latin">spina ischiadica</span> i hvata se na <span class="latin">os coccygis</span>.'
+        );
+      });
+
+      // =========================================================
+      // 3. REALISTIC PELVIC ORGANS (COMMON + FEMALE / MALE)
+      // =========================================================
+      const rectumPoints = [
+        new THREE.Vector3(0, 1.85, -2.25),
+        new THREE.Vector3(0, 0.65, -2.15),
+        new THREE.Vector3(0, -0.45, -1.55),
+        new THREE.Vector3(0, -1.35, -0.95),
+        new THREE.Vector3(0, -2.25, -1.45)
+      ];
+      const rectumCurve = new THREE.CatmullRomCurve3(rectumPoints);
+      const rectumGeo = new THREE.TubeGeometry(rectumCurve, 40, 0.44, 18, false);
+      const rectumMesh = new THREE.Mesh(rectumGeo, rectumMat);
+      registerPart(
+        rectumMesh,
+        layers3D.organs,
+        'Rectum & Canalis analis (Flexura anorectalis)',
+        'Prolazi kroz stražnji dio procjepa (<span class="latin">hiatus anorectalis</span>). U razini petlje <span class="latin">m. puboanalis</span> čini oštar pregib (<span class="latin">flexura anorectalis</span>).'
+      );
+
+      const bladderGeo = new THREE.SphereGeometry(0.75, 24, 20);
+      bladderGeo.scale(1.05, 0.85, 1.15);
+      const bladderMesh = new THREE.Mesh(bladderGeo, bladderMat);
+      bladderMesh.position.set(0, 0.15, 2.25);
+      registerPart(bladderMesh, layers3D.organs, 'Vesica urinaria (Mokraćni mjehur)', 'Leži iza preponske simfize (<span class="latin">symphysis pubica</span>) i oslanja se na prednji dio zdjeličnog dna.');
+
+      // FEMALE ORGANS
+      const femaleUrethraCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, -0.35, 2.35),
+        new THREE.Vector3(0, -1.25, 2.42),
+        new THREE.Vector3(0, -2.1, 2.52)
+      ]);
+      const fUrethraMesh = new THREE.Mesh(new THREE.TubeGeometry(femaleUrethraCurve, 20, 0.13, 12, false), bladderMat);
+      registerPart(fUrethraMesh, sexGroups3D.femaleOrgans, 'Urethra feminina (Hiatus urogenitalis)', 'Kratka ženska mokraćna cijev prolazi ispred vagine kroz <span class="latin">hiatus urogenitalis</span>.');
+
+      const uterusBody = new THREE.Mesh(new THREE.SphereGeometry(0.68, 22, 18), uterusMat);
+      uterusBody.scale.set(0.85, 0.65, 1.35);
+      uterusBody.position.set(0, 0.95, 0.85);
+      uterusBody.rotation.x = 0.45;
+      registerPart(uterusBody, sexGroups3D.femaleOrgans, 'Uterus (Maternica)', 'Nagnuta prema naprijed (anteverzija/antefleksija) iznad mokraćnog mjehura; njezinu potporu čine ligamenti i <span class="latin">diaphragma pelvis</span>.');
+
+      const vaginaCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, 0.35, 0.35),
+        new THREE.Vector3(0, -0.85, 0.85),
+        new THREE.Vector3(0, -2.15, 1.45)
+      ]);
+      const vaginaGeo = new THREE.TubeGeometry(vaginaCurve, 24, 0.32, 14, false);
+      vaginaGeo.scale(1.25, 1, 0.65);
+      const vaginaMesh = new THREE.Mesh(vaginaGeo, uterusMat);
+      registerPart(vaginaMesh, sexGroups3D.femaleOrgans, 'Vagina (Hiatus urogenitalis)', 'Prolazi kroz <span class="latin">hiatus urogenitalis</span> iza uretre, a ispred <span class="latin">corpus perineale</span>. Obuhvaćaju je <span class="latin">m. pubovaginalis</span> i <span class="latin">m. bulbospongiosus</span>.');
+
+      // MALE ORGANS
+      const prostateMesh = new THREE.Mesh(new THREE.ConeGeometry(0.55, 0.72, 18), prostateMat);
+      prostateMesh.rotation.x = Math.PI;
+      prostateMesh.position.set(0, -0.65, 2.15);
+      registerPart(prostateMesh, sexGroups3D.maleOrgans, 'Prostata (Predstojna žlijezda)', 'Leži neposredno ispod mokraćnog mjehura i iznad <span class="latin">spatium profundum perinei</span>; podupire je <span class="latin">m. puboprostaticus</span>.');
+
+      const maleUrethraCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, -0.35, 2.2),
+        new THREE.Vector3(0, -1.15, 2.15),
+        new THREE.Vector3(0, -2.05, 2.15),
+        new THREE.Vector3(0, -2.45, 2.55)
+      ]);
+      const mUrethraMesh = new THREE.Mesh(new THREE.TubeGeometry(maleUrethraCurve, 24, 0.13, 12, false), bladderMat);
+      registerPart(mUrethraMesh, sexGroups3D.maleOrgans, 'Urethra masculina (Hiatus urogenitalis)', 'Kod muškarca kroz <span class="latin">hiatus urogenitalis</span> prolazi samo uretra, zbog čega je muška urogenitalna ploča čvršća i kompaktnija.');
+
+      // =========================================================
+      // 4. MUSCULI PERINEI (INFERIOR LAYER + ANAL SPHINCTER)
+      // =========================================================
+      const cpMesh = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 16), cartilageMat);
+      cpMesh.scale.set(1.2, 0.85, 0.9);
+      cpMesh.position.set(0, -2.05, 0.25);
+      registerPart(
+        cpMesh,
+        layers3D.perineum,
+        'Corpus perineale (Središte međice)',
+        'Fibromuskularno čvorište međice koje dijeli <span class="latin">hiatus levatorius</span> na urogenitalni i anorektalni dio.',
+        new THREE.Vector3(0, -2.05, 0.25),
+        'Corpus perineale'
+      );
+
+      [0, 1, 2].forEach(tier => {
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.46 + tier * 0.04, 0.13, 12, 24), perineumSupMat);
+        ring.position.set(0, -1.85 - tier * 0.22, -1.25 - tier * 0.1);
+        ring.rotation.x = Math.PI / 2 + 0.42;
+        registerPart(
+          ring,
+          layers3D.perineum,
+          'M. sphincter ani externus (pars profunda, superficialis et subcutanea)',
+          'Veliki voljni mišić koji u tri sloja okružuje donje dvije trećine analnog kanala.'
+        );
+      });
+
+      [-1, 1].forEach(side => {
+        const transSupMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.11, 1.85, 12), perineumSupMat);
+        transSupMesh.position.set(side * 0.95, -2.05, 0.25);
+        transSupMesh.rotation.z = Math.PI / 2;
+        registerPart(transSupMesh, layers3D.perineum, 'M. transversus superficialis perinei', 'Polazi s <span class="latin">tuber ischiadicum</span> i hvata se na <span class="latin">corpus perineale</span>; napinje središte međice.');
+
+        const ischioCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(side * 1.85, -2.05, 0.25),
+          new THREE.Vector3(side * 1.15, -1.55, 1.95),
+          new THREE.Vector3(side * 0.35, -1.05, 3.35)
+        ]);
+        const ischioMesh = new THREE.Mesh(new THREE.TubeGeometry(ischioCurve, 20, 0.14, 10, false), perineumSupMat);
+        registerPart(ischioMesh, layers3D.perineum, 'M. ischiocavernosus', 'Površinski mišić međice uz <span class="latin">ramus ischiopubicus</span>; obavija korijen kavernoznih tijela (<span class="latin">crus clitoridis / penis</span>).');
+      });
+
+      // Female Perineal Triangle
+      const fDeepTri = new THREE.Mesh(
+        new THREE.BufferGeometry().setFromPoints([
+          new THREE.Vector3(0, -1.35, 3.1),
+          new THREE.Vector3(-1.8, -2.0, 0.25),
+          new THREE.Vector3(1.8, -2.0, 0.25)
+        ]),
+        perineumDeepMat
+      );
+      fDeepTri.geometry.computeVertexNormals();
+      registerPart(fDeepTri, sexGroups3D.femalePerineum, 'Spatium profundum perinei (Žena)', 'Sadrži <span class="latin">m. sphincter externus urethrae</span>, <span class="latin">m. compressor urethrae</span> i <span class="latin">m. sphincter urethrovaginalis</span>.');
+
+      [-1, 1].forEach(side => {
+        const fBulbCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(0, -2.05, 0.25),
+          new THREE.Vector3(side * 0.55, -2.05, 1.45),
+          new THREE.Vector3(0, -1.45, 2.95)
+        ]);
+        const fBulbMesh = new THREE.Mesh(new THREE.TubeGeometry(fBulbCurve, 20, 0.13, 10, false), perineumSupMat);
+        registerPart(fBulbMesh, sexGroups3D.femalePerineum, 'M. bulbospongiosus (Žena)', 'Odvojen na lijevu i desnu polovicu oko <span class="latin">ostium vaginae</span> i <span class="latin">bulbus vestibuli</span>; sužava ulaz rodnice.');
+      });
+
+      // Male Perineal Triangle
+      const mDeepTri = new THREE.Mesh(
+        new THREE.BufferGeometry().setFromPoints([
+          new THREE.Vector3(0, -1.35, 3.1),
+          new THREE.Vector3(-1.85, -2.0, 0.25),
+          new THREE.Vector3(1.85, -2.0, 0.25)
+        ]),
+        perineumDeepMat
+      );
+      mDeepTri.geometry.computeVertexNormals();
+      registerPart(mDeepTri, sexGroups3D.malePerineum, 'M. transversus profundus perinei & Spatium profundum (Muškarac)', 'Dobro razvijen samo kod muškaraca! Čini čvrstu mišićnu ploču oko uretre.');
+
+      const mBulbCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, -2.1, 0.25),
+        new THREE.Vector3(0, -2.15, 1.55),
+        new THREE.Vector3(0, -1.75, 2.85)
+      ]);
+      const mBulbMesh = new THREE.Mesh(new THREE.TubeGeometry(mBulbCurve, 20, 0.34, 14, false), perineumSupMat);
+      mBulbMesh.scale.set(1.15, 0.75, 1);
+      registerPart(mBulbMesh, sexGroups3D.malePerineum, 'M. bulbospongiosus (Muškarac)', 'Spojen u središnjem šavu (<span class="latin">raphe</span>) oko <span class="latin">bulbus penis</span>; istiskuje zadnje kapi mokraće i pomaže pri ejakulaciji.');
+    }
+
+    function update3DPins() {
+      const pinsContainer = document.getElementById('pelvis3DPins');
+      const canvasContainer = document.getElementById('pelvis3DContainer');
+      if (!pinsContainer || !canvasContainer || !camera3D) return;
+
+      const w = canvasContainer.clientWidth;
+      const h = canvasContainer.clientHeight;
+
+      if (pinsContainer.children.length !== pinAnchors3D.length) {
+        pinsContainer.innerHTML = '';
+        pinAnchors3D.forEach(anchor => {
+          const el = document.createElement('div');
+          el.className = 'absolute -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-950/80 text-amber-200 border border-amber-400/50 shadow whitespace-nowrap transition-opacity duration-150';
+          el.textContent = anchor.label;
+          pinsContainer.appendChild(el);
+        });
+      }
+
+      pinAnchors3D.forEach((anchor, idx) => {
+        const el = pinsContainer.children[idx];
+        if (!el) return;
+        if (globalBlind || (anchor.group && !anchor.group.visible)) {
+          el.style.opacity = '0';
+          return;
+        }
+        const projected = anchor.pos.clone().project(camera3D);
+        if (projected.z > 1) {
+          el.style.opacity = '0';
+          return;
+        }
+        const x = (projected.x * 0.5 + 0.5) * w;
+        const y = (-(projected.y * 0.5) + 0.5) * h;
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        el.style.opacity = '1';
+      });
+    }
+
+    function updateCameraFromSpherical() {
+      if (!camera3D) return;
+      const x = camSpherical.radius * Math.sin(camSpherical.phi) * Math.sin(camSpherical.theta);
+      const y = camSpherical.radius * Math.cos(camSpherical.phi);
+      const z = camSpherical.radius * Math.sin(camSpherical.phi) * Math.cos(camSpherical.theta);
+      camera3D.position.set(x, y, z);
+      camera3D.lookAt(0, -0.55, 0.25);
+    }
+
+    function animate3D() {
+      requestAnimationFrame(animate3D);
+      if (autoRotate3D && !isDragging3D) {
+        targetSpherical.theta += 0.005;
+      }
+      // Smooth damping
+      camSpherical.radius += (targetSpherical.radius - camSpherical.radius) * 0.12;
+      camSpherical.theta += (targetSpherical.theta - camSpherical.theta) * 0.12;
+      camSpherical.phi += (targetSpherical.phi - camSpherical.phi) * 0.12;
+      updateCameraFromSpherical();
+      update3DPins();
+      if (renderer3D && scene3D && camera3D) {
+        renderer3D.render(scene3D, camera3D);
+      }
+    }
+
+    function set3DCameraPreset(preset) {
+      autoRotate3D = false;
+      const rotBtn = document.getElementById('btn3DRotate');
+      if (rotBtn) rotBtn.textContent = '🔄 Auto-rotacija: ISKLJUČENA';
+
+      if (preset === 'iso') {
+        targetSpherical = { radius: 13.8, theta: 0.52, phi: 0.92 };
+      } else if (preset === 'top') {
+        targetSpherical = { radius: 12.2, theta: 0.0, phi: 0.16 };
+      } else if (preset === 'bottom') {
+        targetSpherical = { radius: 12.2, theta: 0.0, phi: Math.PI - 0.16 };
+      } else if (preset === 'side') {
+        targetSpherical = { radius: 13.2, theta: Math.PI / 2, phi: Math.PI / 2 };
+      }
+    }
+
+    function toggle3DLayer(layerKey, btn) {
+      const grp = layers3D[layerKey];
+      if (!grp) return;
+      grp.visible = !grp.visible;
+      btn.style.opacity = grp.visible ? '1' : '0.42';
+    }
+
+    function toggle3DBoneXray(btn) {
+      bonesXray3D = !bonesXray3D;
+      boneMaterials3D.forEach(mat => {
+        mat.opacity = bonesXray3D ? 0.58 : 1.0;
+        mat.needsUpdate = true;
+      });
+      btn.textContent = bonesXray3D ? '👻 Prozirne kosti: UKLJUČENO' : '🦴 Prozirne kosti: PUNE KOSTI';
+    }
+
+    function toggle3DSex(btn) {
+      isFemale3D = !isFemale3D;
+      sexGroups3D.femaleOrgans.visible = isFemale3D;
+      sexGroups3D.femalePerineum.visible = isFemale3D;
+      sexGroups3D.maleOrgans.visible = !isFemale3D;
+      sexGroups3D.malePerineum.visible = !isFemale3D;
+      btn.textContent = isFemale3D ? '♀️ Model: Ženska zdjelica' : '♂️ Model: Muška zdjelica';
+      btn.className = isFemale3D
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-700 text-white shadow-sm transition'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-700 text-white shadow-sm transition';
+    }
+
+    function toggle3DAutoRotate(btn) {
+      autoRotate3D = !autoRotate3D;
+      btn.textContent = autoRotate3D ? '🔄 Auto-rotacija: UKLJUČENA' : '🔄 Auto-rotacija: ISKLJUČENA';
+    }
+
+    function isObjectActuallyVisible3D(obj) {
+      let curr = obj;
+      while (curr) {
+        if (!curr.visible) return false;
+        curr = curr.parent;
+      }
+      return true;
+    }
+
+    function handle3DClick(clientX, clientY) {
+      if (!renderer3D || !camera3D) return;
+      const rect = renderer3D.domElement.getBoundingClientRect();
+      const mouse = new THREE.Vector2(
+        ((clientX - rect.left) / rect.width) * 2 - 1,
+        -((clientY - rect.top) / rect.height) * 2 + 1
+      );
+
+      const raycaster = new THREE.Raycaster();
+      raycaster.setFromCamera(mouse, camera3D);
+
+      const visibleMeshes = clickableMeshes3D.filter(m => isObjectActuallyVisible3D(m));
+      const intersects = raycaster.intersectObjects(visibleMeshes, false);
+
+      if (intersects.length > 0) {
+        const hit = intersects[0].object;
+
+        if (selectedMesh3D && selectedMesh3D.material && selectedMesh3D.material.emissive) {
+          selectedMesh3D.material.emissive.setHex(selectedMesh3D.userData.origEmissive || 0x000000);
+        }
+
+        selectedMesh3D = hit;
+        if (hit.material && hit.material.emissive) {
+          hit.material.emissive.setHex(0x55182a);
+        }
+
+        const panel = document.getElementById('info3DPanel');
+        if (panel && hit.userData) {
+          panel.innerHTML = `<strong class="text-[#8b1e3f] block mb-0.5">${hit.userData.title}</strong>${hit.userData.desc}`;
+        }
+      }
+    }
+  </script>
+</body>
+</html>

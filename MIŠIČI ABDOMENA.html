@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mišići abdomena (musculi abdominis), stražnja i meka trbušna stijenka te inervacija</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f1f6f8;
+      --card: #ffffff;
+      --surface: #f7fafb;
+      --ink: #172730;
+      --muted: #4b616c;
+      --border: #d2e0e4;
+      --primary: #0f7c8a;
+      --primary-dark: #0a5560;
+      --nav-bg: #132229;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0c161b;
+      --card: #142229;
+      --surface: #1a2c34;
+      --ink: #e8f1f3;
+      --muted: #9eb3bc;
+      --border: #2a4049;
+      --primary: #4fb8c6;
+      --primary-dark: #bfe6eb;
+      --nav-bg: #081014;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+    }
+    .surface {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .muted { color: var(--muted); }
+    .latin { font-style: italic; font-weight: 600; }
+
+    /* Interactive SVG parts */
+    .svg-part {
+      cursor: pointer;
+      transition: opacity 0.2s ease, filter 0.16s ease, stroke-width 0.16s ease, fill 0.2s ease;
+    }
+    .svg-part:hover {
+      filter: brightness(1.08) drop-shadow(0 0 6px rgba(15, 124, 138, 0.55));
+    }
+    .svg-part.active-part {
+      stroke: #0f172a !important;
+      stroke-width: 3px !important;
+      filter: brightness(1.12) drop-shadow(0 0 8px rgba(15, 124, 138, 0.85));
+    }
+    [data-theme="dark"] .svg-part.active-part {
+      stroke: #ffffff !important;
+    }
+    .svg-dimmed { opacity: 0.14 !important; }
+    .svg-deep-hidden { opacity: 0.05 !important; pointer-events: none; }
+
+    /* Nerve Color Mode */
+    .nerve-mode .svg-part[data-nerve="intercostales"] { fill: #16a34a !important; stroke: #14532d !important; }
+    .nerve-mode .svg-part[data-nerve="subcostalis"] { fill: #eab308 !important; stroke: #854d0e !important; }
+    .nerve-mode .svg-part[data-nerve="iliohypogastricus"] { fill: #f97316 !important; stroke: #7c2d12 !important; }
+    .nerve-mode .svg-part[data-nerve="ilioinguinalis"] { fill: #ec4899 !important; stroke: #831843 !important; }
+    .nerve-mode .svg-part[data-nerve="femoralis"] { fill: #2563eb !important; stroke: #1e3a8a !important; }
+
+    /* Selective Exam Mode */
+    .recall-cell.is-hidden {
+      cursor: pointer;
+      user-select: none;
+      background-color: rgba(15, 124, 138, 0.06);
+    }
+    .recall-cell.is-hidden .recall-inner {
+      filter: blur(6px);
+      opacity: 0.35;
+      pointer-events: none;
+      transition: filter 0.18s ease, opacity 0.18s ease;
+    }
+    .recall-cell.is-revealed {
+      cursor: pointer;
+      box-shadow: inset 3px 0 0 #16a34a;
+    }
+
+    /* Flashcards 3D Flip */
+    .perspective-1000 { perspective: 1000px; }
+    .preserve-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    .backface-hidden { backface-visibility: hidden; }
+
+    .svg-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- LJEPLJIVA GORNJA NAVIGACIJA -->
+  <nav class="sticky top-0 z-50 text-white border-b border-[#2a4049] shadow-md" style="background-color: var(--nav-bg);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-extrabold text-sm sm:text-base tracking-tight">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#4fb8c6]"></span>
+        <span>Mišići abdomena</span>
+      </div>
+
+      <div class="flex items-center gap-1 overflow-x-auto text-xs sm:text-sm font-semibold py-0.5">
+        <a href="#prikazi" class="px-2.5 py-1.5 rounded-lg text-[#d2e6ea] hover:bg-[#1e333c] whitespace-nowrap transition">Prikazi</a>
+        <a href="#fascije" class="px-2.5 py-1.5 rounded-lg text-[#d2e6ea] hover:bg-[#1e333c] whitespace-nowrap transition">Fascije &amp; Ovojnice</a>
+        <a href="#koncepti" class="px-2.5 py-1.5 rounded-lg text-[#d2e6ea] hover:bg-[#1e333c] whitespace-nowrap transition">Koncepti</a>
+        <a href="#inervacija" class="px-2.5 py-1.5 rounded-lg text-[#d2e6ea] hover:bg-[#1e333c] whitespace-nowrap transition">Inervacija</a>
+        <a href="#funkcije" class="px-2.5 py-1.5 rounded-lg text-[#d2e6ea] hover:bg-[#1e333c] whitespace-nowrap transition">Funkcija</a>
+        <a href="#tablica" class="px-2.5 py-1.5 rounded-lg text-[#d2e6ea] hover:bg-[#1e333c] whitespace-nowrap transition">Tablica</a>
+        <a href="#kartice" class="px-2.5 py-1.5 rounded-lg text-[#d2e6ea] hover:bg-[#1e333c] whitespace-nowrap transition">Flashcards</a>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <button onclick="resetEverything()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[#1e333c] border border-[#334e59] text-amber-300 hover:bg-[#2a4551] transition">
+          Resetiraj sve
+        </button>
+        <button id="themeBtn" onclick="toggleTheme()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[#0f7c8a] text-white hover:opacity-90 transition">
+          Tamni prikaz
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-7">
+
+    <!-- HERO -->
+    <header class="card rounded-2xl p-6 sm:p-8 border-t-4 border-t-[#0f7c8a] shadow-sm">
+      <div class="inline-block text-xs font-bold uppercase tracking-wider text-[#0f7c8a] bg-[#e3f1f3] px-3 py-1 rounded-full mb-3">
+        Pars abdominalis systematis muscularis · Stražnja i meka trbušna stijenka · Fascije · Inervacija
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-2">
+        Mišići abdomena (<span class="latin">Pars abdominalis systematis muscularis</span>), fascije, ovojnice i inervacija
+      </h1>
+      <p class="text-sm sm:text-base muted max-w-4xl leading-relaxed">
+        Interaktivni anatomski vodič za stražnju trbušnu stijenku (<span class="latin">m. iliopsoas</span>, <span class="latin">m. quadratus lumborum</span>), meku anterolateralnu stijenku (tri pločasta i dva vertikalna mišića), preponske prolaze (<span class="latin">lacuna musculorum</span> i <span class="latin">lacuna vasorum</span>), <span class="latin">fascia thoracolumbalis</span>, <span class="latin">vagina m. recti abdominis</span> te inervaciju (<span class="latin">nn. intercostales</span> i <span class="latin">plexus lumbalis</span>) s interaktivnim SVG prikazima, izolacijom skupina, bojanjem prema inervaciji, tablicom s Active Recall ispitnim modom te 3D Flashcards karticama.
+      </p>
+    </header>
+
+    <!-- SEKCIJA 0: ERRATA -->
+    <section id="errata" class="card rounded-2xl p-5 sm:p-6 border-l-4 border-l-amber-500 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+          Sekcija 0: Ispravljene greške i tipfeleri iz PDF skripte (Errata)
+        </h2>
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">Verificirano</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs sm:text-sm">
+        <div class="surface rounded-xl p-3">
+          <strong>1. Rotacija <span class="latin">m. obliquus internus abdominis</span>:</strong> u PDF-u krivo piše da rotira prsnim dijelom kralježnice na <span class="line-through text-rose-600">„suprotnu stranu“</span>; ispravljeno na <strong>svoju (istu / ipsilateralnu) stranu</strong>, dok <span class="latin">m. obliquus externus</span> rotira na <strong>suprotnu (kontralateralnu)</strong> stranu!
+        </div>
+        <div class="surface rounded-xl p-3">
+          <strong>2. Segmenti <span class="latin">L1–L4</span>:</strong> u tablicama PDF-a pojavljuje se tipfeler <span class="line-through text-rose-600">LI-LA</span> / <span class="line-through text-rose-600">L1-LA</span>; ispravljeno je svugdje na točno <strong>L1–L4</strong>.
+        </div>
+        <div class="surface rounded-xl p-3">
+          <strong>3. Broj interkostalnih živaca:</strong> u uvodu (4.1.3.) piše „donjih šest“, a u 4.1.3.1. „donjih sedam“. Točno je <strong>VII–XI + <span class="latin">n. subcostalis</span> (XII)</strong> = ukupno 6 živaca (<span class="latin">Th7–Th12</span>).
+        </div>
+        <div class="surface rounded-xl p-3">
+          <strong>4. Tipfeleri i nazivlje:</strong> <span class="latin">crista iliaca</span> (ne <span class="line-through">illiaca</span>), <span class="latin">proc. xiphoideus</span> (ne <span class="line-through">xiophoideus</span>), <span class="latin">intervertebrales</span>, <span class="latin">intersectiones tendineae</span>, <em>omeđenje</em>, <em>prema</em>, <em>interferiraju</em>, <em>abdominalna preša</em>; „supinacija natkoljenice“ standardno je <strong>vanjska (lateralna) rotacija</strong>.
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKCIJA 1: TRI INTERAKTIVNA SLOJEVITA SVG PRIKAZA -->
+    <section id="prikazi" class="card rounded-2xl p-5 sm:p-8 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--border)] pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0f7c8a]">Sekcija 1 · Anatomski atlas</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Tri interaktivna slojevita SVG prikaza</h2>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="switchDiagram('soft', this)" class="diag-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-[#0f7c8a] text-white transition">1. Meka (anterolateralna) stijenka</button>
+          <button onclick="switchDiagram('post', this)" class="diag-tab px-3.5 py-2 rounded-xl text-xs font-bold surface hover:border-[#0f7c8a] transition">2. Stražnja stijenka &amp; preponski prolazi</button>
+          <button onclick="switchDiagram('innerv', this)" class="diag-tab px-3.5 py-2 rounded-xl text-xs font-bold surface hover:border-[#0f7c8a] transition">3. Inervacija trbušnih stijenki</button>
+        </div>
+      </div>
+
+      <!-- KONTROLE IZNAD SVG-OVA -->
+      <div class="flex flex-wrap items-center justify-between gap-2 surface rounded-xl p-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="toggleDeepBtn" onclick="toggleDeepLayer()" class="px-3 py-1.5 rounded-lg text-xs font-bold card hover:border-[#0f7c8a] transition">
+            Sakrij duboke mišiće
+          </button>
+          <button id="toggleNerveBtn" onclick="toggleNerveMode()" class="px-3 py-1.5 rounded-lg text-xs font-bold card hover:border-[#0f7c8a] transition">
+            Bojaj prema inervaciji
+          </button>
+        </div>
+        <span class="text-xs muted">Klikni na bilo koji dio sheme za Polazište, Hvatište, Smjer vlakana i Funkciju.</span>
+      </div>
+
+      <!-- LEGENDA INERVACIJE -->
+      <div id="nerveLegend" class="hidden flex-wrap items-center gap-3 text-xs font-semibold px-3.5 py-2 rounded-xl surface">
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#16a34a]"></span> <span class="latin">nn. intercostales VII–XI</span></span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#eab308]"></span> <span class="latin">n. subcostalis (XII)</span></span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#f97316]"></span> <span class="latin">n. iliohypogastricus</span></span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#ec4899]"></span> <span class="latin">n. ilioinguinalis</span></span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#2563eb]"></span> <span class="latin">n. femoralis / rr. anteriores L1–L4</span></span>
+      </div>
+
+      <!-- PRIKAZ 1: MEKA (ANTEROLATERALNA) TRBUŠNA STIJENKA -->
+      <div id="diag-soft" class="diag-panel space-y-4">
+        <div class="flex flex-wrap items-center gap-1.5 surface rounded-xl p-2.5">
+          <span class="text-xs font-bold muted mr-1">Izoliraj skupinu:</span>
+          <button onclick="isolateSoft('all', this)" class="iso-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0f7c8a] text-white transition">Sve</button>
+          <button onclick="isolateSoft('plocasti', this)" class="iso-btn px-3 py-1.5 rounded-lg text-xs font-bold card hover:border-[#0f7c8a] transition">Pločasti</button>
+          <button onclick="isolateSoft('vertikalni', this)" class="iso-btn px-3 py-1.5 rounded-lg text-xs font-bold card hover:border-[#0f7c8a] transition">Vertikalni</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+          <div class="lg:col-span-2 surface rounded-2xl p-3 svg-scroll flex justify-center">
+            <svg id="softSvg" viewBox="0 0 820 560" class="w-full min-w-[540px] h-auto" aria-label="Meka anterolateralna trbušna stijenka">
+              <defs>
+                <marker id="arrW" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <path d="M 0 1 L 8 5 L 0 9 z" fill="#ffffff"/>
+                </marker>
+              </defs>
+
+              <text x="410" y="28" text-anchor="middle" font-size="12.5" font-weight="800" fill="#172730">MEKA (ANTEROLATERALNA) TRBUŠNA STIJENKA</text>
+              <text x="235" y="48" text-anchor="middle" font-size="10" font-weight="700" fill="#4b616c">Desna strana: površni sloj</text>
+              <text x="585" y="48" text-anchor="middle" font-size="10" font-weight="700" fill="#4b616c">Lijeva strana: duboki slojevi (prikaz presjeka)</text>
+
+              <!-- Kostur -->
+              <g pointer-events="none">
+                <path d="M 380 86 Q 280 88 210 176 L 232 190 Q 296 114 388 106 Z" fill="#e8e0cf" stroke="#9e9075" stroke-width="1.6"/>
+                <path d="M 440 86 Q 540 88 610 176 L 588 190 Q 524 114 432 106 Z" fill="#e8e0cf" stroke="#9e9075" stroke-width="1.6"/>
+                <path d="M 396 72 L 424 72 L 410 112 Z" fill="#e8e0cf" stroke="#9e9075" stroke-width="1.6"/>
+                <path d="M 206 346 Q 222 394 276 422 L 288 408 Q 238 380 226 342 Z" fill="#e8e0cf" stroke="#9e9075" stroke-width="1.6"/>
+                <path d="M 614 346 Q 598 394 544 422 L 532 408 Q 582 380 594 342 Z" fill="#e8e0cf" stroke="#9e9075" stroke-width="1.6"/>
+                <rect x="380" y="458" width="60" height="24" rx="6" fill="#e8e0cf" stroke="#9e9075" stroke-width="1.6"/>
+                <text x="410" y="474" text-anchor="middle" font-size="8.5" font-weight="700" fill="#524938">symphysis</text>
+              </g>
+
+              <!-- Pločasti mišići -->
+              <g data-sgroup="plocasti">
+                <path class="svg-part" data-id="obl_ext" data-nerve="intercostales" d="M 218 182 L 326 130 L 336 410 L 278 416 Q 218 360 206 270 Z" fill="#d9626f" stroke="#8b1e3f" stroke-width="1.6"/>
+                <g stroke="#fff" stroke-width="1.5" pointer-events="none">
+                  <line x1="234" y1="210" x2="310" y2="254" marker-end="url(#arrW)"/>
+                  <line x1="232" y1="264" x2="310" y2="308" marker-end="url(#arrW)"/>
+                  <line x1="238" y1="318" x2="314" y2="362" marker-end="url(#arrW)"/>
+                </g>
+
+                <path class="svg-part deep-muscle" data-id="obl_int" data-nerve="iliohypogastricus" d="M 594 186 L 516 146 L 516 320 L 598 320 Z" fill="#f97316" stroke="#7c2d12" stroke-width="1.6"/>
+                <g stroke="#fff" stroke-width="1.5" pointer-events="none" class="deep-muscle">
+                  <line x1="580" y1="296" x2="528" y2="254" marker-end="url(#arrW)"/>
+                  <line x1="582" y1="252" x2="528" y2="210" marker-end="url(#arrW)"/>
+                </g>
+
+                <path class="svg-part deep-muscle" data-id="trans_abd" data-nerve="ilioinguinalis" d="M 516 324 L 604 324 Q 596 382 544 416 L 512 412 Q 496 368 516 324 Z" fill="#0d9488" stroke="#134e4a" stroke-width="1.6"/>
+                <g stroke="#fff" stroke-width="1.5" pointer-events="none" class="deep-muscle">
+                  <line x1="584" y1="350" x2="524" y2="350" marker-end="url(#arrW)"/>
+                  <line x1="572" y1="382" x2="522" y2="382" marker-end="url(#arrW)"/>
+                </g>
+                <path class="svg-part deep-muscle" data-id="linea_semi" data-nerve="" d="M 514 146 Q 486 280 510 412" fill="none" stroke="#fde047" stroke-width="3.5" stroke-dasharray="5,3"/>
+              </g>
+
+              <!-- Vertikalni mišići -->
+              <g data-sgroup="vertikalni">
+                <rect class="svg-part" data-id="rectus_abd" data-nerve="intercostales" x="330" y="114" width="66" height="342" rx="8" fill="#c74b59" stroke="#8b1e3f" stroke-width="1.8"/>
+                <rect class="svg-part" data-id="rectus_abd" data-nerve="intercostales" x="424" y="114" width="66" height="342" rx="8" fill="#c74b59" stroke="#8b1e3f" stroke-width="1.8"/>
+                <g pointer-events="none">
+                  <line x1="330" y1="184" x2="396" y2="184" stroke="#f3efe6" stroke-width="6"/>
+                  <line x1="424" y1="184" x2="490" y2="184" stroke="#f3efe6" stroke-width="6"/>
+                  <line x1="330" y1="252" x2="396" y2="252" stroke="#f3efe6" stroke-width="6"/>
+                  <line x1="424" y1="252" x2="490" y2="252" stroke="#f3efe6" stroke-width="6"/>
+                  <line x1="330" y1="322" x2="396" y2="322" stroke="#f3efe6" stroke-width="6"/>
+                  <line x1="424" y1="322" x2="490" y2="322" stroke="#f3efe6" stroke-width="6"/>
+                </g>
+                <polygon class="svg-part" data-id="pyramidalis" data-nerve="subcostalis" points="396,456 424,456 410,398" fill="#eab308" stroke="#854d0e" stroke-width="1.6"/>
+              </g>
+
+              <path class="svg-part" data-id="linea_alba" data-nerve="" d="M 398 112 L 422 112 L 418 322 L 414 456 L 406 456 L 402 322 Z" fill="#f3efe6" stroke="#9e9687" stroke-width="1.4"/>
+              <circle cx="410" cy="322" r="7" fill="#94a3b8" stroke="#475569" stroke-width="1.6" pointer-events="none"/>
+
+              <path class="svg-part" data-id="lig_ing_s" data-nerve="" d="M 278 416 Q 332 444 384 462" fill="none" stroke="#facc15" stroke-width="6" stroke-linecap="round"/>
+              <path class="svg-part" data-id="lig_ing_s" data-nerve="" d="M 542 416 Q 488 444 436 462" fill="none" stroke="#facc15" stroke-width="6" stroke-linecap="round"/>
+
+              <g font-size="9.5" font-weight="700" fill="#172730" pointer-events="none">
+                <text x="192" y="266" text-anchor="end" font-style="italic">m. obliquus externus</text>
+                <text x="192" y="280" text-anchor="end" font-size="8.5" fill="#4b616c">(dolje i medijalno)</text>
+                <text x="614" y="246" text-anchor="start" font-style="italic">m. obliquus internus</text>
+                <text x="614" y="260" text-anchor="start" font-size="8.5" fill="#4b616c">(gore i medijalno)</text>
+                <text x="614" y="366" text-anchor="start" font-style="italic">m. transversus abd.</text>
+                <text x="614" y="380" text-anchor="start" font-size="8.5" fill="#4b616c">(vodoravna vlakna)</text>
+                <text x="410" y="508" text-anchor="middle" fill="#4b616c">
+                  <tspan font-style="italic">linea alba</tspan> (šira iznad, uža ispod pupka) · <tspan font-style="italic">lig. inguinale</tspan> (žuto) · <tspan font-style="italic">m. pyramidalis</tspan> (dolje u sredini)
+                </text>
+                <text x="410" y="528" text-anchor="middle" font-size="9" fill="#0f7c8a">
+                  3 <tspan font-style="italic">intersectiones tendineae</tspan>: VIII. rebro · sredina · pupak
+                </text>
+              </g>
+            </svg>
+          </div>
+          <div class="surface border-l-4 border-l-[#0f7c8a] rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span id="sGroup" class="text-xs font-bold uppercase tracking-wider text-[#0f7c8a]">Meka stijenka</span>
+              <span id="sNerve" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#e3f1f3] text-[#0a5560]">Inervacija</span>
+            </div>
+            <h3 id="sTitle" class="text-lg font-extrabold italic">Klikni na mišić na shemi</h3>
+            <div class="text-xs sm:text-sm space-y-2">
+              <div><strong class="text-[#0f7c8a]">Polazište (Origo):</strong> <span id="sOrigo" class="muted">Odaberi bilo koji mišić ili vezivnu strukturu.</span></div>
+              <div><strong class="text-[#16a34a]">Hvatište (Insertio):</strong> <span id="sInsertio" class="muted">—</span></div>
+              <div><strong class="text-[#6366f1]">Smjer vlakana:</strong> <span id="sDir" class="muted">—</span></div>
+              <div><strong class="text-[#b86e00]">Funkcija:</strong> <span id="sFunc" class="muted">—</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRIKAZ 2: STRAŽNJA TRBUŠNA STIJENKA I PREPONSKI PROLAZI -->
+      <div id="diag-post" class="diag-panel hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+          <div class="lg:col-span-2 surface rounded-2xl p-3 svg-scroll flex justify-center">
+            <svg id="postSvg" viewBox="0 0 820 560" class="w-full min-w-[540px] h-auto" aria-label="Stražnja trbušna stijenka i preponski prolazi">
+              <text x="290" y="28" text-anchor="middle" font-size="12" font-weight="800" fill="#172730">STRAŽNJA TRBUŠNA STIJENKA</text>
+              <text x="655" y="28" text-anchor="middle" font-size="11.5" font-weight="800" fill="#172730">PREPONSKI PROLAZI (DESNO)</text>
+
+              <g pointer-events="none">
+                <path d="M 260 112 Q 192 126 144 166" fill="none" stroke="#e8e0cf" stroke-width="11" stroke-linecap="round"/>
+                <path d="M 320 112 Q 388 126 436 166" fill="none" stroke="#e8e0cf" stroke-width="11" stroke-linecap="round"/>
+                <rect x="258" y="88" width="64" height="240" rx="10" fill="#e8e0cf" stroke="#9e9075" stroke-width="1.8"/>
+                <text x="290" y="206" text-anchor="middle" font-size="10" font-weight="700" fill="#524938">Th12–L5</text>
+                <path d="M 258 310 Q 152 290 120 356 Q 112 426 218 460 L 260 390 Z" fill="#e8e0cf" fill-opacity="0.55" stroke="#9e9075" stroke-width="1.8"/>
+                <path d="M 322 310 Q 428 290 460 356 Q 468 426 362 460 L 320 390 Z" fill="#e8e0cf" fill-opacity="0.55" stroke="#9e9075" stroke-width="1.8"/>
+              </g>
+
+              <rect class="svg-part deep-muscle" data-id="fascia_tl" data-nerve="" x="148" y="138" width="88" height="176" rx="8" fill="#cbd5e1" fill-opacity="0.5" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4,3"/>
+              <rect class="svg-part" data-id="quad_lumb" data-nerve="subcostalis" x="158" y="146" width="66" height="162" rx="6" fill="#eab308" stroke="#854d0e" stroke-width="1.6"/>
+              <rect class="svg-part" data-id="quad_lumb" data-nerve="subcostalis" x="356" y="146" width="66" height="162" rx="6" fill="#eab308" stroke="#854d0e" stroke-width="1.6"/>
+
+              <path class="svg-part" data-id="iliacus" data-nerve="femoralis" d="M 136 330 Q 190 318 228 360 L 210 472 L 182 472 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.6"/>
+              <path class="svg-part" data-id="iliacus" data-nerve="femoralis" d="M 444 330 Q 390 318 352 360 L 370 472 L 398 472 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.6"/>
+
+              <path class="svg-part" data-id="psoas_maj" data-nerve="femoralis" d="M 256 124 L 218 148 L 214 358 L 204 472 L 234 472 L 258 320 Z" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.6"/>
+              <path class="svg-part" data-id="psoas_maj" data-nerve="femoralis" d="M 324 124 L 362 148 L 366 358 L 376 472 L 346 472 L 322 320 Z" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.6"/>
+              <path class="svg-part" data-id="psoas_min" data-nerve="femoralis" d="M 252 128 L 240 132 L 240 312 L 248 312 Z" fill="#60a5fa" stroke="#1e3a8a" stroke-width="1.4"/>
+
+              <g font-size="9.5" font-weight="700" fill="#172730" pointer-events="none">
+                <text x="148" y="232" text-anchor="end" font-style="italic">m. quadratus</text>
+                <text x="148" y="244" text-anchor="end" font-style="italic">lumborum</text>
+                <text x="430" y="232" text-anchor="start" font-style="italic">fascia</text>
+                <text x="430" y="244" text-anchor="start" font-style="italic">thoracolumbalis</text>
+                <text x="290" y="502" text-anchor="middle" fill="#1e3a8a" font-style="italic">m. iliopsoas = m. psoas major + m. psoas minor + m. iliacus</text>
+              </g>
+
+              <line x1="510" y1="24" x2="510" y2="536" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5,4"/>
+
+              <g transform="translate(530, 0)">
+                <path d="M 16 140 Q 120 260 250 186 L 250 320 Q 120 380 16 260 Z" fill="#e8e0cf" stroke="#9e9075" stroke-width="2" pointer-events="none"/>
+                <line class="svg-part" data-id="lig_ing_p" data-nerve="" x1="16" y1="136" x2="250" y2="180" stroke="#facc15" stroke-width="8" stroke-linecap="round"/>
+                <line class="svg-part" data-id="arcus_ilio" data-nerve="" x1="138" y1="158" x2="128" y2="294" stroke="#f97316" stroke-width="5.5"/>
+
+                <ellipse class="svg-part" data-id="lacuna_m" data-nerve="femoralis" cx="76" cy="212" rx="48" ry="42" fill="#2563eb" fill-opacity="0.32" stroke="#1e3a8a" stroke-width="2"/>
+                <text x="76" y="200" text-anchor="middle" font-size="9" font-weight="800" fill="#1e3a8a" pointer-events="none" font-style="italic">m. iliopsoas</text>
+                <text x="76" y="216" text-anchor="middle" font-size="8.5" font-weight="700" fill="#854d0e" pointer-events="none" font-style="italic">+ n. femoralis</text>
+                <circle class="svg-part" data-id="n_cfl_lac" data-nerve="" cx="44" cy="232" r="9.5" fill="#eab308" stroke="#854d0e" stroke-width="1.6"/>
+                <text x="44" y="235" text-anchor="middle" font-size="7" font-weight="800" fill="#422006" pointer-events="none">CFL</text>
+
+                <ellipse class="svg-part" data-id="lacuna_v" data-nerve="" cx="182" cy="228" rx="42" ry="38" fill="#dc2626" fill-opacity="0.22" stroke="#7f1d1d" stroke-width="2"/>
+                <circle cx="168" cy="218" r="10.5" fill="#dc2626" pointer-events="none"/>
+                <text x="168" y="222" text-anchor="middle" font-size="9" font-weight="800" fill="#fff" pointer-events="none">A</text>
+                <circle cx="196" cy="218" r="10.5" fill="#2563eb" pointer-events="none"/>
+                <text x="196" y="222" text-anchor="middle" font-size="9" font-weight="800" fill="#fff" pointer-events="none">V</text>
+                <circle class="svg-part" data-id="r_fem_gf" data-nerve="" cx="168" cy="244" r="9" fill="#f97316" stroke="#7c2d12" stroke-width="1.6"/>
+                <text x="168" y="247" text-anchor="middle" font-size="6.8" font-weight="800" fill="#fff" pointer-events="none">r.f.</text>
+
+                <polygon class="svg-part" data-id="lig_lac" data-nerve="" points="222,190 250,184 242,248" fill="#eab308" stroke="#854d0e" stroke-width="1.6"/>
+
+                <g font-size="9" font-weight="700" fill="#172730" pointer-events="none">
+                  <text x="125" y="122" text-anchor="middle" font-style="italic" fill="#a16207">lig. inguinale (SIAS → tuberculum pubicum)</text>
+                  <text x="76" y="380" text-anchor="middle" fill="#1e3a8a" font-style="italic">lacuna musculorum</text>
+                  <text x="76" y="394" text-anchor="middle" font-size="7.5" fill="#854d0e" font-style="italic">(CFL = n. cut. fem. lat.)</text>
+                  <text x="182" y="380" text-anchor="middle" fill="#991b1b" font-style="italic">lacuna vasorum</text>
+                  <text x="182" y="394" text-anchor="middle" font-size="7.5" fill="#c2410c" font-style="italic">(r.f. = r. femoralis n. genitofem.)</text>
+                  <text x="130" y="418" text-anchor="middle" fill="#c2410c" font-style="italic">arcus iliopectineus</text>
+                  <text x="130" y="438" text-anchor="middle" fill="#a16207" font-style="italic">lig. lacunare (medijalni kut)</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="surface border-l-4 border-l-[#2563eb] rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span id="pGroup" class="text-xs font-bold uppercase tracking-wider text-[#2563eb]">Stražnja stijenka</span>
+              <span id="pNerve" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900">Inervacija</span>
+            </div>
+            <h3 id="pTitle" class="text-lg font-extrabold italic">Klikni na mišić ili prolaz</h3>
+            <div class="text-xs sm:text-sm space-y-2">
+              <div><strong class="text-[#0f7c8a]">Polazište / Omeđenje:</strong> <span id="pOrigo" class="muted">Odaberi element na shemi.</span></div>
+              <div><strong class="text-[#16a34a]">Hvatište / Sadržaj:</strong> <span id="pInsertio" class="muted">—</span></div>
+              <div><strong class="text-[#b86e00]">Funkcija i klinika:</strong> <span id="pFunc" class="muted">—</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRIKAZ 3: INERVACIJA TRBUŠNIH STIJENKI -->
+      <div id="diag-innerv" class="diag-panel hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+          <div class="lg:col-span-2 surface rounded-2xl p-3 svg-scroll flex justify-center">
+            <svg id="innervSvg" viewBox="0 0 820 520" class="w-full min-w-[540px] h-auto" aria-label="Inervacija trbušnih stijenki">
+              <text x="195" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="#172730">NN. INTERCOSTALES VII–XI &amp; SUBCOSTALIS</text>
+              <text x="580" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="#172730">PLEXUS LUMBALIS (Th12–L4)</text>
+
+              <rect x="64" y="64" width="260" height="360" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.6" pointer-events="none"/>
+              <g>
+                <path class="svg-part" data-id="n_ic_7_11" data-nerve="intercostales" d="M 86 100 Q 190 120 296 150" fill="none" stroke="#16a34a" stroke-width="5.5" stroke-linecap="round"/>
+                <path class="svg-part" data-id="n_ic_7_11" data-nerve="intercostales" d="M 86 150 Q 190 170 296 200" fill="none" stroke="#16a34a" stroke-width="5.5" stroke-linecap="round"/>
+                <path class="svg-part" data-id="n_ic_7_11" data-nerve="intercostales" d="M 86 200 Q 190 220 296 250" fill="none" stroke="#16a34a" stroke-width="5.5" stroke-linecap="round"/>
+                <path class="svg-part" data-id="n_ic_7_11" data-nerve="intercostales" d="M 86 250 Q 190 270 296 300" fill="none" stroke="#16a34a" stroke-width="5.5" stroke-linecap="round"/>
+                <path class="svg-part" data-id="n_ic_7_11" data-nerve="intercostales" d="M 86 300 Q 190 320 296 350" fill="none" stroke="#16a34a" stroke-width="5.5" stroke-linecap="round"/>
+                <path class="svg-part" data-id="n_subcost" data-nerve="subcostalis" d="M 86 356 Q 190 376 296 402" fill="none" stroke="#eab308" stroke-width="6" stroke-linecap="round"/>
+              </g>
+              <g font-size="9.5" font-weight="700" fill="#172730" pointer-events="none">
+                <text x="194" y="92" text-anchor="middle" fill="#14532d" font-style="italic">nn. intercostales VII–XI</text>
+                <text x="194" y="394" text-anchor="middle" fill="#854d0e" font-style="italic">n. subcostalis (XII)</text>
+                <text x="194" y="454" text-anchor="middle" fill="#4b616c" font-size="9">
+                  Između <tspan font-style="italic">m. obliquus internus</tspan> i <tspan font-style="italic">m. transversus abd.</tspan>
+                </text>
+              </g>
+
+              <line x1="382" y1="24" x2="382" y2="496" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5,4"/>
+
+              <rect x="424" y="74" width="66" height="296" rx="10" fill="#e8e0cf" stroke="#9e9075" stroke-width="1.8" pointer-events="none"/>
+              <g font-size="10" font-weight="800" fill="#524938" text-anchor="middle" pointer-events="none">
+                <text x="457" y="106">Th12</text>
+                <text x="457" y="160">L1</text>
+                <text x="457" y="214">L2</text>
+                <text x="457" y="268">L3</text>
+                <text x="457" y="322">L4</text>
+              </g>
+
+              <g>
+                <rect class="svg-part" data-id="n_ih" data-nerve="iliohypogastricus" x="536" y="76" width="248" height="44" rx="10" fill="#ffedd5" stroke="#f97316" stroke-width="1.6"/>
+                <text x="660" y="102" text-anchor="middle" font-size="10" font-weight="700" fill="#7c2d12" pointer-events="none" font-style="italic">n. iliohypogastricus (Th12–L1)</text>
+
+                <rect class="svg-part" data-id="n_ii" data-nerve="ilioinguinalis" x="536" y="132" width="248" height="44" rx="10" fill="#fce7f3" stroke="#ec4899" stroke-width="1.6"/>
+                <text x="660" y="158" text-anchor="middle" font-size="10" font-weight="700" fill="#831843" pointer-events="none" font-style="italic">n. ilioinguinalis (L1)</text>
+
+                <rect class="svg-part" data-id="n_gf" data-nerve="" x="536" y="188" width="248" height="44" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+                <text x="660" y="214" text-anchor="middle" font-size="10" font-weight="700" fill="#334155" pointer-events="none" font-style="italic">n. genitofemoralis (L1–L2)</text>
+
+                <rect class="svg-part" data-id="n_cfl" data-nerve="" x="536" y="244" width="248" height="44" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+                <text x="660" y="270" text-anchor="middle" font-size="10" font-weight="700" fill="#334155" pointer-events="none" font-style="italic">n. cutaneus femoris lateralis (L2–L3)</text>
+
+                <rect class="svg-part" data-id="n_fem" data-nerve="femoralis" x="536" y="300" width="248" height="44" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+                <text x="660" y="326" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a" pointer-events="none" font-style="italic">n. femoralis (L2–L4)</text>
+
+                <rect class="svg-part" data-id="n_obt" data-nerve="" x="536" y="356" width="248" height="44" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+                <text x="660" y="382" text-anchor="middle" font-size="10" font-weight="700" fill="#334155" pointer-events="none" font-style="italic">n. obturatorius (L2–L4)</text>
+              </g>
+
+              <rect x="424" y="424" width="360" height="48" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+              <text x="604" y="452" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e" pointer-events="none">
+                Uložen između površinskog i dubokog dijela <tspan font-style="italic">m. psoas major</tspan>!
+              </text>
+            </svg>
+          </div>
+          <div class="surface border-l-4 border-l-[#16a34a] rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span id="iGroup" class="text-xs font-bold uppercase tracking-wider text-[#16a34a]">Inervacija</span>
+              <span id="iNerve" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-green-100 text-green-900">Topografija</span>
+            </div>
+            <h3 id="iTitle" class="text-lg font-extrabold italic">Klikni na živac</h3>
+            <div class="text-xs sm:text-sm space-y-2">
+              <div><strong class="text-[#0f7c8a]">Podrijetlo / Položaj:</strong> <span id="iOrigo" class="muted">Odaberi živac na shemi.</span></div>
+              <div><strong class="text-[#16a34a]">Motorno / Osjetno:</strong> <span id="iInsertio" class="muted">—</span></div>
+              <div><strong class="text-[#b86e00]">Napomena:</strong> <span id="iFunc" class="muted">—</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKCIJA 2: FASCIJE, OVOJNICE I TOPOGRAFIJA TRBUŠNE STIJENKE (#fascije) -->
+    <section id="fascije" class="card rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--border)] pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0f7c8a]">Sekcija 2 · Topografija i vezivne strukture (4.1. – 4.1.2.)</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Fascije, ovojnice i topografija trbušne stijenke</h2>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="switchFascia('tl', this)" class="fascia-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-[#0f7c8a] text-white transition">1. Fascia thoracolumbalis &amp; kanal</button>
+          <button onclick="switchFascia('vagina', this)" class="fascia-tab px-3.5 py-2 rounded-xl text-xs font-bold surface hover:border-[#0f7c8a] transition">2. Vagina m. recti abdominis &amp; linea alba</button>
+        </div>
+      </div>
+
+      <!-- PRESJEK 1: FASCIA THORACOLUMBALIS I OSTEOFIBROZNI KANAL -->
+      <div id="fascia-tl" class="fascia-panel grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+        <div class="lg:col-span-2 surface rounded-2xl p-3 svg-scroll flex justify-center">
+          <svg viewBox="0 0 640 360" class="w-full min-w-[460px] h-auto" aria-label="Poprečni presjek: fascia thoracolumbalis i osteofibrozni kanal">
+            <text x="320" y="24" text-anchor="middle" font-size="11.5" font-weight="800" fill="#172730">POPREČNI PRESJEK: FASCIA THORACOLUMBALIS I OSTEOFIBROZNI KANAL</text>
+            <text x="320" y="40" text-anchor="middle" font-size="9" font-weight="600" fill="#4b616c">Dorzalno (leđa) dolje · Ventralno (trbušna šupljina) gore</text>
+
+            <g class="svg-part" onclick="showFasciaInfo('ft_vertebra')">
+              <ellipse cx="320" cy="148" rx="48" ry="38" fill="#e8e0cf" stroke="#9e9075" stroke-width="2"/>
+              <path d="M 272 152 L 210 176 L 214 192 L 280 172 Z" fill="#e8e0cf" stroke="#9e9075" stroke-width="1.8"/>
+              <path d="M 368 152 L 430 176 L 426 192 L 360 172 Z" fill="#e8e0cf" stroke="#9e9075" stroke-width="1.8"/>
+              <path d="M 310 186 L 310 282 L 330 282 L 330 186 Z" fill="#e8e0cf" stroke="#9e9075" stroke-width="1.8"/>
+              <text x="320" y="152" text-anchor="middle" font-size="9" font-weight="700" fill="#524938" pointer-events="none">corpus</text>
+              <text x="320" y="244" text-anchor="middle" font-size="8" font-weight="700" fill="#524938" transform="rotate(-90 320 244)" pointer-events="none">proc. spinosus</text>
+            </g>
+
+            <g class="svg-part" onclick="showFasciaInfo('ft_autohtoni')">
+              <path d="M 308 190 L 216 194 Q 198 250 250 278 L 308 278 Z" fill="#c74b59" fill-opacity="0.72" stroke="#8b1e3f" stroke-width="1.6"/>
+              <path d="M 332 190 L 424 194 Q 442 250 390 278 L 332 278 Z" fill="#c74b59" fill-opacity="0.72" stroke="#8b1e3f" stroke-width="1.6"/>
+              <text x="262" y="238" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff" pointer-events="none">autohtoni</text>
+              <text x="262" y="250" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff" pointer-events="none">mišići leđa</text>
+              <text x="378" y="238" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff" pointer-events="none">autohtoni</text>
+              <text x="378" y="250" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff" pointer-events="none">mišići leđa</text>
+            </g>
+
+            <g class="svg-part" onclick="showFasciaInfo('ft_psoas')">
+              <ellipse cx="240" cy="128" rx="34" ry="26" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.6"/>
+              <ellipse cx="400" cy="128" rx="34" ry="26" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.6"/>
+              <text x="240" y="132" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff" pointer-events="none" font-style="italic">psoas major</text>
+              <text x="400" y="132" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff" pointer-events="none" font-style="italic">psoas major</text>
+            </g>
+
+            <g class="svg-part" onclick="showFasciaInfo('ft_ql')">
+              <rect x="148" y="128" width="60" height="44" rx="10" fill="#eab308" stroke="#854d0e" stroke-width="1.6"/>
+              <rect x="432" y="128" width="60" height="44" rx="10" fill="#eab308" stroke="#854d0e" stroke-width="1.6"/>
+              <text x="178" y="153" text-anchor="middle" font-size="8" font-weight="700" fill="#422006" pointer-events="none" font-style="italic">quadratus</text>
+              <text x="462" y="153" text-anchor="middle" font-size="8" font-weight="700" fill="#422006" pointer-events="none" font-style="italic">quadratus</text>
+            </g>
+
+            <path class="svg-part" onclick="showFasciaInfo('ft_lam_ant')" d="M 210 184 L 136 206 M 430 184 L 504 206" fill="none" stroke="#f97316" stroke-width="6" stroke-linecap="round"/>
+            <path class="svg-part" onclick="showFasciaInfo('ft_lam_post')" d="M 310 282 L 246 286 Q 178 278 136 206 M 330 282 L 394 286 Q 462 278 504 206" fill="none" stroke="#9333ea" stroke-width="6" stroke-linecap="round"/>
+
+            <g class="svg-part" onclick="showFasciaInfo('ft_junction')">
+              <circle cx="136" cy="206" r="8" fill="#0f7c8a" stroke="#fff" stroke-width="2"/>
+              <circle cx="504" cy="206" r="8" fill="#0f7c8a" stroke="#fff" stroke-width="2"/>
+              <path d="M 136 206 Q 92 184 58 148" fill="none" stroke="#0d9488" stroke-width="9" stroke-linecap="round"/>
+              <path d="M 504 206 Q 548 184 582 148" fill="none" stroke="#0d9488" stroke-width="9" stroke-linecap="round"/>
+            </g>
+
+            <g class="svg-part" onclick="showFasciaInfo('ft_lat')">
+              <path d="M 176 266 Q 126 278 78 256" fill="none" stroke="#ec4899" stroke-width="8" stroke-linecap="round"/>
+              <path d="M 464 266 Q 514 278 562 256" fill="none" stroke="#ec4899" stroke-width="8" stroke-linecap="round"/>
+            </g>
+
+            <g font-size="8.8" font-weight="700" fill="#172730" pointer-events="none">
+              <text x="56" y="136" text-anchor="start" fill="#0f766e" font-style="italic">m. obliquus int.</text>
+              <text x="56" y="146" text-anchor="start" fill="#0f766e" font-style="italic">&amp; transversus</text>
+              <text x="72" y="294" text-anchor="start" fill="#be185d" font-style="italic">m. latissimus dorsi</text>
+              <text x="320" y="318" text-anchor="middle" fill="#7e22ce" font-style="italic">lamina posterior (ljubičasto)</text>
+              <text x="320" y="336" text-anchor="middle" fill="#c2410c" font-style="italic">lamina anterior (narančasto) · odvaja od psoas i quadratus lumborum</text>
+            </g>
+          </svg>
+        </div>
+        <div class="surface border-l-4 border-l-[#9333ea] rounded-2xl p-5 space-y-2.5 text-xs sm:text-sm">
+          <span id="fiGroup" class="text-xs font-bold uppercase tracking-wider text-[#9333ea]">Fascia thoracolumbalis</span>
+          <h3 id="fiTitle" class="text-base sm:text-lg font-extrabold italic">Klikni na dio presjeka</h3>
+          <p id="fiBody" class="muted leading-relaxed">
+            Autohtoni mišići leđa smješteni su u <strong>osteofibroznom kanalu s 3 stijenke</strong>: prednja (<span class="latin">procc. costales</span> + <span class="latin">lamina anterior</span>), medijalna (<span class="latin">procc. spinosi</span>) i stražnja (<span class="latin">lamina posterior</span>).
+          </p>
+        </div>
+      </div>
+
+      <!-- PRESJEK 2: VAGINA M. RECTI ABDOMINIS I LINEA ALBA -->
+      <div id="fascia-vagina" class="fascia-panel hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 surface rounded-xl p-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold muted">Razina poprečnog presjeka:</span>
+            <button onclick="setVaginaLevel('above', this)" class="vag-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0f7c8a] text-white transition">Iznad pupka</button>
+            <button onclick="setVaginaLevel('below', this)" class="vag-btn px-3 py-1.5 rounded-lg text-xs font-bold card hover:border-[#0f7c8a] transition">Ispod pupka (ispod linea arcuata)</button>
+          </div>
+          <span class="text-xs muted">Klikni na bilo koji mišić, aponeurozu, fasciju, peritoneum ili <span class="latin">linea alba</span>.</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+          <div class="lg:col-span-2 surface rounded-2xl p-3 svg-scroll flex justify-center">
+            <svg id="vaginaRectiSvg" viewBox="0 0 760 440" class="w-full min-w-[540px] h-auto" aria-label="Detaljni poprečni presjek: vagina m. recti abdominis i linea alba">
+              <text x="380" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#172730">POPREČNI PRESJEK: <tspan font-style="italic">VAGINA M. RECTI ABDOMINIS</tspan> I <tspan font-style="italic">LINEA ALBA</tspan></text>
+              <text id="vagSub" x="380" y="42" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f7c8a">Iznad pupka — podjela aponeuroze <tspan font-style="italic">m. obliquus internus</tspan> na prednji i stražnji list; šira <tspan font-style="italic">linea alba</tspan></text>
+
+              <g font-size="8.5" font-weight="700" fill="#4b616c" pointer-events="none">
+                <text x="380" y="60" text-anchor="middle">VENTRALNO (ANTERIOR / KOŽA)</text>
+                <text x="380" y="426" text-anchor="middle">DORZALNO (POSTERIOR / TRBUŠNA ŠUPLJINA)</text>
+              </g>
+
+              <!-- Koža i potkožje -->
+              <path class="svg-part" onclick="showVaginaInfo('vg_cutis')" d="M 46 132 Q 380 76 714 132 L 714 148 Q 380 94 46 148 Z" fill="#f7d6be" stroke="#c28e6b" stroke-width="1.5"/>
+              <path class="svg-part" onclick="showVaginaInfo('vg_cutis')" d="M 46 148 Q 380 94 714 148 L 714 166 Q 380 114 46 166 Z" fill="#fef3c7" fill-opacity="0.72" stroke="#d97706" stroke-width="1.2" stroke-dasharray="4,2"/>
+
+              <!-- Lateralni pločasti mišići -->
+              <g class="svg-part" onclick="showVaginaInfo('vg_ext')">
+                <path d="M 56 168 L 216 146 L 220 164 L 56 188 Z" fill="#d9626f" stroke="#8b1e3f" stroke-width="1.5"/>
+                <path d="M 704 168 L 544 146 L 540 164 L 704 188 Z" fill="#d9626f" stroke="#8b1e3f" stroke-width="1.5"/>
+              </g>
+              <g class="svg-part" onclick="showVaginaInfo('vg_int')">
+                <path d="M 56 192 L 216 178 L 216 198 L 56 214 Z" fill="#f97316" stroke="#7c2d12" stroke-width="1.5"/>
+                <path d="M 704 192 L 544 178 L 544 198 L 704 214 Z" fill="#f97316" stroke="#7c2d12" stroke-width="1.5"/>
+              </g>
+              <g class="svg-part" onclick="showVaginaInfo('vg_trans')">
+                <path d="M 56 218 L 216 214 L 216 232 L 56 238 Z" fill="#0d9488" stroke="#134e4a" stroke-width="1.5"/>
+                <path d="M 704 218 L 544 214 L 544 232 L 704 238 Z" fill="#0d9488" stroke="#134e4a" stroke-width="1.5"/>
+              </g>
+
+              <!-- Linea semilunaris -->
+              <g class="svg-part" onclick="showVaginaInfo('vg_semi')">
+                <circle cx="218" cy="184" r="6.5" fill="#fde047" stroke="#a16207" stroke-width="1.6"/>
+                <circle cx="542" cy="184" r="6.5" fill="#fde047" stroke="#a16207" stroke-width="1.6"/>
+              </g>
+
+              <!-- Lamina anterior -->
+              <g class="svg-part" onclick="showVaginaInfo('vg_ant')">
+                <path d="M 218 154 Q 272 136 352 136" fill="none" stroke="#0f7c8a" stroke-width="5.5" stroke-linecap="round"/>
+                <path d="M 542 154 Q 488 136 408 136" fill="none" stroke="#0f7c8a" stroke-width="5.5" stroke-linecap="round"/>
+              </g>
+
+              <!-- Lamina posterior (vidljivo iznad pupka) -->
+              <g id="apPostGroup" class="svg-part" onclick="showVaginaInfo('vg_post')">
+                <path d="M 218 222 Q 272 242 352 242" fill="none" stroke="#4338ca" stroke-width="5.5" stroke-linecap="round"/>
+                <path d="M 542 222 Q 488 242 408 242" fill="none" stroke="#4338ca" stroke-width="5.5" stroke-linecap="round"/>
+              </g>
+
+              <!-- Aponeuroze ispod pupka (sve tri idu sprijeda u lamina anterior) -->
+              <g id="apBelowExtra" class="hidden" pointer-events="none">
+                <path d="M 218 188 Q 278 148 356 144" fill="none" stroke="#f97316" stroke-width="3.5" stroke-dasharray="4,2"/>
+                <path d="M 218 222 Q 284 156 360 152" fill="none" stroke="#0d9488" stroke-width="3.5" stroke-dasharray="4,2"/>
+                <path d="M 542 188 Q 482 148 404 144" fill="none" stroke="#f97316" stroke-width="3.5" stroke-dasharray="4,2"/>
+                <path d="M 542 222 Q 476 156 400 152" fill="none" stroke="#0d9488" stroke-width="3.5" stroke-dasharray="4,2"/>
+              </g>
+
+              <!-- m. rectus abdominis -->
+              <rect id="rectL" class="svg-part" onclick="showVaginaInfo('vg_rect')" x="232" y="146" width="114" height="86" rx="18" fill="#c74b59" stroke="#8b1e3f" stroke-width="2"/>
+              <rect id="rectR" class="svg-part" onclick="showVaginaInfo('vg_rect')" x="414" y="146" width="114" height="86" rx="18" fill="#c74b59" stroke="#8b1e3f" stroke-width="2"/>
+              <text id="rectLblL" x="289" y="193" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff" pointer-events="none" font-style="italic">m. rectus abdominis</text>
+              <text id="rectLblR" x="471" y="193" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff" pointer-events="none" font-style="italic">m. rectus abdominis</text>
+
+              <!-- m. pyramidalis (ispod pupka) -->
+              <g id="pyrGroup" class="hidden svg-part" onclick="showVaginaInfo('vg_pyr')">
+                <polygon points="362,150 376,150 369,188" fill="#eab308" stroke="#854d0e" stroke-width="1.6"/>
+                <polygon points="398,150 384,150 391,188" fill="#eab308" stroke="#854d0e" stroke-width="1.6"/>
+              </g>
+
+              <!-- linea alba -->
+              <rect id="vagLinea" class="svg-part" onclick="showVaginaInfo('vg_linea')" x="354" y="132" width="52" height="114" rx="8" fill="#fde047" stroke="#a16207" stroke-width="2"/>
+              <text x="380" y="193" text-anchor="middle" font-size="8.5" font-weight="800" fill="#713f12" transform="rotate(-90 380 193)" pointer-events="none" font-style="italic">linea alba</text>
+
+              <!-- fascia transversalis & peritoneum -->
+              <path class="svg-part" onclick="showVaginaInfo('vg_transversalis')" d="M 76 252 Q 380 278 684 252" fill="none" stroke="#64748b" stroke-width="4.5" stroke-dasharray="7,3"/>
+              <path class="svg-part" onclick="showVaginaInfo('vg_peritoneum')" d="M 76 274 Q 380 302 684 274" fill="none" stroke="#38bdf8" stroke-width="5"/>
+
+              <g font-size="8.8" font-weight="700" fill="#172730" pointer-events="none">
+                <text x="134" y="160" text-anchor="middle" fill="#8b1e3f" font-style="italic">m. obliquus externus</text>
+                <text x="134" y="206" text-anchor="middle" fill="#7c2d12" font-style="italic">m. obliquus internus</text>
+                <text x="134" y="248" text-anchor="middle" fill="#134e4a" font-style="italic">m. transversus abd.</text>
+                <text x="626" y="160" text-anchor="middle" fill="#8b1e3f" font-style="italic">m. obliquus externus</text>
+                <text x="626" y="206" text-anchor="middle" fill="#7c2d12" font-style="italic">m. obliquus internus</text>
+                <text x="626" y="248" text-anchor="middle" fill="#134e4a" font-style="italic">m. transversus abd.</text>
+                <text x="292" y="124" text-anchor="middle" fill="#0f7c8a" font-style="italic">lamina anterior</text>
+                <text id="lblPostLayer" x="292" y="256" text-anchor="middle" fill="#4338ca" font-style="italic">lamina posterior</text>
+                <text x="218" y="114" text-anchor="middle" fill="#a16207" font-style="italic">linea semilunaris</text>
+                <line x1="218" y1="118" x2="218" y2="176" stroke="#a16207" stroke-width="1.2" stroke-dasharray="3,2"/>
+                <text x="560" y="274" text-anchor="start" fill="#475569" font-style="italic">fascia transversalis</text>
+                <text x="560" y="298" text-anchor="start" fill="#0284c7" font-style="italic">peritoneum (parijetalni)</text>
+              </g>
+
+              <rect x="46" y="322" width="668" height="84" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+              <text x="380" y="342" text-anchor="middle" font-size="9.5" font-weight="800" fill="#172730">ANATOMSKA NAPOMENA: <tspan font-style="italic">LINEA ARCUATA</tspan> (DOUGLASOVA LINIJA)</text>
+              <text x="380" y="360" text-anchor="middle" font-size="8.8" fill="#4b616c">
+                Oko jedne trećine puta između pupka i pubične simfize završava stražnji list ovojnice (<tspan font-style="italic">lamina posterior</tspan>) i stvara oštar luk — <tspan font-style="italic">linea arcuata</tspan>.
+              </text>
+              <text id="vagNoteDynamic" x="380" y="378" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0f7c8a">
+                Iznad pupka: aponeuroza <tspan font-style="italic">m. obliquus internus</tspan> dijeli se oko <tspan font-style="italic">m. rectus abdominis</tspan>; <tspan font-style="italic">linea alba</tspan> je šira.
+              </text>
+              <text x="380" y="394" text-anchor="middle" font-size="8.5" fill="#4b616c">
+                Križanjem aponeurotičnih vlakana u medijanoj ravnini gradi se <tspan font-style="italic">linea alba</tspan> (od <tspan font-style="italic">proc. xiphoideus</tspan> do <tspan font-style="italic">symphysis pubica</tspan>).
+              </text>
+            </svg>
+          </div>
+
+          <div class="surface border-l-4 border-l-[#0f7c8a] rounded-2xl p-5 space-y-3 text-xs sm:text-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span id="vgGroup" class="text-xs font-bold uppercase tracking-wider text-[#0f7c8a]">Vagina m. recti abdominis</span>
+              <span id="vgLevelBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#e3f1f3] text-[#0a5560]">Iznad pupka</span>
+            </div>
+            <h3 id="vgTitle" class="text-base sm:text-lg font-extrabold italic">Klikni na sloj ovojnice</h3>
+            <p id="vgBody" class="muted leading-relaxed">
+              Aponeuroze pločastih mišića meke trbušne stijenke pružaju se prema svom hvatištu, <span class="latin">linea alba</span>, i grade oko <span class="latin">m. rectus abdominis</span> vezivnu ovojnicu s prednjim (<span class="latin">lamina anterior</span>) i stražnjim listom (<span class="latin">lamina posterior</span>).
+            </p>
+            <div class="card rounded-xl p-3 space-y-1 text-xs">
+              <strong class="text-[#0f7c8a]">Usporedba razina:</strong>
+              <div class="muted">• <strong>Iznad pupka:</strong> aponeuroza <span class="latin">m. obliquus internus</span> dijeli se oko <span class="latin">m. rectus abdominis</span>, <span class="latin">m. transversus</span> ide straga, a <span class="latin">linea alba</span> je šira.</div>
+              <div class="muted">• <strong>Ispod pupka:</strong> sve aponeuroze pločastih mišića idu ispred u <span class="latin">lamina anterior</span>; straga su samo <span class="latin">fascia transversalis</span> i <span class="latin">peritoneum</span>, <span class="latin">linea alba</span> je uža, a prisutan je i <span class="latin">m. pyramidalis</span>.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKCIJA 2B: KLJUČNI KONCEPTI -->
+    <section id="koncepti" class="card rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
+      <div class="border-b border-[var(--border)] pb-3">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#0f7c8a]">Sinteza (4.1. – 4.1.2.)</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Ključni koncepti i anatomija trbušnih stijenki</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs sm:text-sm">
+        <div class="surface rounded-xl p-4 border-l-4 border-l-[#0f7c8a]">
+          <h3 class="font-bold uppercase tracking-wide text-[#0f7c8a] mb-1.5">Trbušna šupljina (<span class="latin">cavitas abdominis</span>)</h3>
+          <p class="muted leading-relaxed">
+            Deficit skeletne potpore omogućava fleksibilnost pri promjeni tonusa i volumena organa. Kranijalno ulazi u prsni koš sve do ošita, a kaudalno do <span class="latin">apertura superior pelvis</span> (<span class="latin">pelvis major</span> pripada trbuhu). Nema donje stijenke jer se stijenke sastaju uzduž <span class="latin">lig. inguinale</span>.
+          </p>
+        </div>
+        <div class="surface rounded-xl p-4 border-l-4 border-l-[#eab308]">
+          <h3 class="font-bold uppercase tracking-wide text-[#a16207] mb-1.5"><span class="latin">Lig. inguinale</span> i preponski prolazi</h3>
+          <p class="muted leading-relaxed">
+            Polazi od <span class="latin">SIAS</span> do <span class="latin">tuberculum pubicum</span>. Daje vezivni tračak <strong><span class="latin">arcus iliopectineus</span></strong> koji dijeli prolaz na: <strong><span class="latin">lacuna musculorum</span></strong> (<span class="latin">m. iliopsoas</span>, <span class="latin">n. femoralis</span>, <span class="latin">n. cutaneus femoris lateralis</span>) i <strong><span class="latin">lacuna vasorum</span></strong> (<span class="latin">a. et v. femoralis</span>, <span class="latin">r. femoralis n. genitofemoralis</span>). Medijalni kut ispunjava <strong><span class="latin">lig. lacunare</span></strong>.
+          </p>
+        </div>
+        <div class="surface rounded-xl p-4 border-l-4 border-l-[#64748b]">
+          <h3 class="font-bold uppercase tracking-wide text-[#475569] mb-1.5"><span class="latin">Fascia thoracolumbalis</span></h3>
+          <p class="muted leading-relaxed">
+            Sastavljena od dva lista: <strong><span class="latin">lamina posterior</span></strong> (pokriva autohtone mišiće leđa straga) i <strong><span class="latin">lamina anterior</span></strong> (odvaja ih od <span class="latin">m. psoas major</span> i <span class="latin">m. quadratus lumborum</span>). S <span class="latin">procc. spinosi</span> i <span class="latin">procc. costales</span> tvori osteofibrozni kanal.
+          </p>
+        </div>
+        <div class="surface rounded-xl p-4 border-l-4 border-l-[#c74b59]">
+          <h3 class="font-bold uppercase tracking-wide text-[#c74b59] mb-1.5"><span class="latin">Linea alba</span> i <span class="latin">vagina m. recti abdominis</span></h3>
+          <p class="muted leading-relaxed">
+            Vezivna pruga od <span class="latin">proc. xiphoideus</span> do <span class="latin">symphysis pubica</span>. <strong>Šira je iznad pupka</strong>, a uža ispod pupka. Aponeuroze pločastih mišića oblikuju oko <span class="latin">m. rectus abdominis</span> ovojnicu s prednjim (<span class="latin">lamina anterior</span>) i stražnjim listom (<span class="latin">lamina posterior</span>).
+          </p>
+        </div>
+        <div class="surface rounded-xl p-4 border-l-4 border-l-[#16a34a]">
+          <h3 class="font-bold uppercase tracking-wide text-[#16a34a] mb-1.5"><span class="latin">Intersectiones tendineae</span></h3>
+          <p class="muted leading-relaxed">
+            Tri poprečne tetive s prednje strane <span class="latin">m. rectus abdominis</span>: jedna u visini hrskavice <strong>VIII. rebra</strong>, jedna u visini <strong>pupka</strong>, a treća u <strong>sredini između njih</strong>. Dorzalno su neznatne i mišićna vlakna prelaze preko njih.
+          </p>
+        </div>
+        <div class="surface rounded-xl p-4 border-l-4 border-l-[#2563eb]">
+          <h3 class="font-bold uppercase tracking-wide text-[#2563eb] mb-1.5"><span class="latin">Linea semilunaris</span></h3>
+          <p class="muted leading-relaxed">
+            Savijena granica konkavna prema medijalno između mišićnog i aponeurotičnog dijela <span class="latin">m. transversus abdominis</span>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKCIJA 3: INERVACIJA TRBUŠNIH STIJENKI -->
+    <section id="inervacija" class="card rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--border)] pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0f7c8a]">Sekcija 3 · Neuroanatomija</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Inervacija trbušnih stijenki (4.1.3.1. – 4.1.3.4.)</h2>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="filterNerves('all', this)" class="nfilter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0f7c8a] text-white transition">Sve</button>
+          <button onclick="filterNerves('intercostales', this)" class="nfilter-btn px-3 py-1.5 rounded-xl text-xs font-bold surface hover:border-[#0f7c8a] transition">Nn. intercostales</button>
+          <button onclick="filterNerves('plexus', this)" class="nfilter-btn px-3 py-1.5 rounded-xl text-xs font-bold surface hover:border-[#0f7c8a] transition">Plexus lumbalis</button>
+          <button onclick="filterNerves('ilio', this)" class="nfilter-btn px-3 py-1.5 rounded-xl text-xs font-bold surface hover:border-[#0f7c8a] transition">N. iliohypogastricus &amp; ilioinguinalis</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs sm:text-sm">
+        <article class="nerve-card surface rounded-2xl p-5 border-t-4 border-t-[#16a34a] space-y-2.5" data-ncat="intercostales">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#16a34a]">4.1.3.1. Segmentalni živci</span>
+          <h3 class="text-base sm:text-lg font-extrabold italic">nn. intercostales VII–XI &amp; n. subcostalis</h3>
+          <p class="muted leading-relaxed">
+            Predstavljaju <span class="latin">rami anteriores nn. thoracici</span>. Križaju duboku stranu rebrenog luka i nastavljaju se između <span class="latin">m. transversus abdominis</span> i <span class="latin">m. obliquus internus abdominis</span> silazno prema <span class="latin">linea alba</span>.
+          </p>
+          <p class="muted leading-relaxed">
+            Daju dva osjetna ogranka za kožu abdomena (<span class="latin">r. cutaneus lateralis</span> i <span class="latin">r. cutaneus anterior</span>), a motorno inerviraju mišiće meke trbušne stijenke osim najkaudalnijeg dijela.
+          </p>
+        </article>
+
+        <article class="nerve-card surface rounded-2xl p-5 border-t-4 border-t-[#2563eb] space-y-2.5" data-ncat="plexus">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#2563eb]">4.1.3.2. Lumbalni splet</span>
+          <h3 class="text-base sm:text-lg font-extrabold italic">plexus lumbalis (Th12–L4)</h3>
+          <p class="muted leading-relaxed">
+            Uložen je između površinskog i dubokog dijela <span class="latin">m. psoas major</span>. Daje motorne ogranke za <span class="latin">m. psoas major</span> i <span class="latin">m. quadratus lumborum</span> te 6 živaca:
+          </p>
+          <ul class="space-y-1 muted list-disc list-inside">
+            <li><span class="latin">n. iliohypogastricus</span>, <span class="latin">n. ilioinguinalis</span></li>
+            <li><span class="latin">n. genitofemoralis</span>, <span class="latin">n. cutaneus femoris lateralis</span></li>
+            <li><span class="latin">n. femoralis</span>, <span class="latin">n. obturatorius</span></li>
+          </ul>
+        </article>
+
+        <article class="nerve-card surface rounded-2xl p-5 border-t-4 border-t-[#f97316] space-y-2.5" data-ncat="ilio">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#f97316]">4.1.3.3. – 4.1.3.4.</span>
+          <h3 class="text-base sm:text-lg font-extrabold italic">n. iliohypogastricus &amp; n. ilioinguinalis</h3>
+          <p class="muted leading-relaxed">
+            <strong><span class="latin">n. iliohypogastricus</span>:</strong> ide između <span class="latin">m. quadratus lumborum</span> i bubrega pa između <span class="latin">m. obliquus internus</span> i <span class="latin">m. transversus abdominis</span> (motorno za pločaste mišiće + <span class="latin">r. cutaneus lateralis/anterior</span>).
+          </p>
+          <p class="muted leading-relaxed">
+            <strong><span class="latin">n. ilioinguinalis</span>:</strong> prati ga nešto niže prema gornjem rubu <span class="latin">os ilium</span>; motorno za pločaste mišiće, senzibilno za kožu mošnje i velikih usana.
+          </p>
+        </article>
+      </div>
+
+      <div class="overflow-x-auto border border-[var(--border)] rounded-xl">
+        <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-[#e3f1f3] dark:bg-[#1c353d] text-[#0a5560] dark:text-[#bfe6eb] text-xs uppercase tracking-wider">
+              <th class="p-3 border-b border-[var(--border)]">Živac</th>
+              <th class="p-3 border-b border-[var(--border)]">Segmenti</th>
+              <th class="p-3 border-b border-[var(--border)]">Položaj / Tok</th>
+              <th class="p-3 border-b border-[var(--border)]">Motorna / Osjetna opskrba</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)]">
+            <tr class="hover:bg-[#0f7c8a]/5">
+              <td class="p-3 font-bold italic">nn. intercostales VII–XI</td>
+              <td class="p-3">Th7–Th11</td>
+              <td class="p-3">Između <span class="latin">m. transversus</span> i <span class="latin">m. obliquus int.</span></td>
+              <td class="p-3">Meka trbušna stijenka; <span class="latin">r. cutaneus lat. et ant.</span></td>
+            </tr>
+            <tr class="hover:bg-[#0f7c8a]/5">
+              <td class="p-3 font-bold italic">n. subcostalis</td>
+              <td class="p-3">Th12 (XII)</td>
+              <td class="p-3">Ispod XII. rebra</td>
+              <td class="p-3"><span class="latin">m. quadratus lumborum</span> i meka trbušna stijenka</td>
+            </tr>
+            <tr class="hover:bg-[#0f7c8a]/5">
+              <td class="p-3 font-bold italic">n. iliohypogastricus</td>
+              <td class="p-3">Th12–L1</td>
+              <td class="p-3">Između <span class="latin">m. quadratus lumborum</span> i bubrega</td>
+              <td class="p-3">Pločasti mišići, <span class="latin">m. pyramidalis</span>; koža trbuha</td>
+            </tr>
+            <tr class="hover:bg-[#0f7c8a]/5">
+              <td class="p-3 font-bold italic">n. ilioinguinalis</td>
+              <td class="p-3">L1</td>
+              <td class="p-3">Niže od <span class="latin">n. iliohypogastricus</span></td>
+              <td class="p-3">Pločasti mišići; koža mošnje i velikih usana</td>
+            </tr>
+            <tr class="hover:bg-[#0f7c8a]/5">
+              <td class="p-3 font-bold italic">n. femoralis</td>
+              <td class="p-3">L2–L4</td>
+              <td class="p-3">Prolazi kroz <span class="latin">lacuna musculorum</span></td>
+              <td class="p-3"><span class="latin">m. iliopsoas</span> (i mišići prednje natkoljenice)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SEKCIJA 4: ZAJEDNIČKA FUNKCIJA MEKE TRBUŠNE STIJENKE -->
+    <section id="funkcije" class="card rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0f7c8a]">Sekcija 4 · Biomehanika (4.1.2.1.)</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Zajednička funkcija meke trbušne stijenke</h2>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="switchFunc('tonus', this)" class="func-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0f7c8a] text-white transition">Tonus</button>
+          <button onclick="switchFunc('stat', this)" class="func-btn px-3 py-1.5 rounded-xl text-xs font-bold surface hover:border-[#0f7c8a] transition">Statička funkcija (abdominalna preša)</button>
+          <button onclick="switchFunc('din', this)" class="func-btn px-3 py-1.5 rounded-xl text-xs font-bold surface hover:border-[#0f7c8a] transition">Dinamička funkcija</button>
+        </div>
+      </div>
+      <div id="funcContent" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs sm:text-sm"></div>
+    </section>
+
+    <!-- SEKCIJA 5: TABLICA SVIH 9 MIŠIĆA ABDOMENA (ACTIVE RECALL) -->
+    <section id="tablica" class="card rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0f7c8a]">Sekcija 5 · Active Recall</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Interaktivna tablica svih 9 mišića abdomena</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="shuffleTableOrder()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0f7c8a] text-white hover:opacity-90">Izmiješaj redoslijed</button>
+          <button onclick="restoreTableOrder()" class="px-3 py-1.5 rounded-lg text-xs font-bold surface hover:border-[#0f7c8a]">Vrati izvorni redoslijed</button>
+          <button onclick="revealAllCells()" class="px-3 py-1.5 rounded-lg text-xs font-bold surface hover:border-[#16a34a]">Otkrij sve</button>
+          <button onclick="blurAllActiveCols()" class="px-3 py-1.5 rounded-lg text-xs font-bold surface hover:border-rose-500">Zamuti sve</button>
+        </div>
+      </div>
+      <div class="surface rounded-xl p-3.5 flex flex-wrap items-center gap-4 text-xs sm:text-sm font-semibold">
+        <span class="uppercase tracking-wider text-xs muted">Selektivni ispitni mod (sakrij stupce):</span>
+        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="exam-cb accent-[#0f7c8a]" value="name" onchange="updateExamCols()" /> Ime mišića</label>
+        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="exam-cb accent-[#0f7c8a]" value="origo" onchange="updateExamCols()" /> Polazište</label>
+        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="exam-cb accent-[#0f7c8a]" value="insertio" onchange="updateExamCols()" /> Hvatište</label>
+        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="exam-cb accent-[#0f7c8a]" value="func" onchange="updateExamCols()" /> Funkcija</label>
+        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="exam-cb accent-[#0f7c8a]" value="nerve" onchange="updateExamCols()" /> Inervacija</label>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+        <input id="searchInput" type="search" oninput="renderTable()" placeholder="Pretraži naziv, origo, insertio, funkciju, živac..." class="md:col-span-2 px-4 py-2.5 rounded-xl text-sm card border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[#0f7c8a]" />
+        <select id="groupFilter" onchange="renderTable()" class="px-3.5 py-2.5 rounded-xl text-sm card border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[#0f7c8a]">
+          <option value="all">Sve skupine</option>
+          <option value="straznja">Stražnja stijenka</option>
+          <option value="meka">Meka stijenka</option>
+        </select>
+        <select id="nerveFilter" onchange="renderTable()" class="px-3.5 py-2.5 rounded-xl text-sm card border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[#0f7c8a]">
+          <option value="all">Sve inervacije</option>
+          <option value="femoralis">n. femoralis / L1–L4</option>
+          <option value="subcostalis">n. subcostalis</option>
+          <option value="intercostales">nn. intercostales VII–XI</option>
+          <option value="ilio">n. iliohypogastricus / ilioinguinalis</option>
+        </select>
+      </div>
+      <div id="tableCount" class="text-xs font-bold muted"></div>
+      <div class="overflow-x-auto border border-[var(--border)] rounded-xl">
+        <table class="w-full text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-[#e3f1f3] dark:bg-[#1c353d] text-[#0a5560] dark:text-[#bfe6eb] text-xs uppercase tracking-wider select-none">
+              <th class="p-3 border-b border-[var(--border)] cursor-pointer hover:underline" onclick="sortTable('name')">Mišić (latinski) ⇅</th>
+              <th class="p-3 border-b border-[var(--border)] cursor-pointer hover:underline" onclick="sortTable('groupLabel')">Skupina ⇅</th>
+              <th class="p-3 border-b border-[var(--border)]">Polazište (Origo)</th>
+              <th class="p-3 border-b border-[var(--border)]">Hvatište (Insertio)</th>
+              <th class="p-3 border-b border-[var(--border)]">Funkcija</th>
+              <th class="p-3 border-b border-[var(--border)] cursor-pointer hover:underline" onclick="sortTable('nerve')">Inervacija ⇅</th>
+            </tr>
+          </thead>
+          <tbody id="muscleTbody" class="divide-y divide-[var(--border)]"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SEKCIJA 6: 3D FLASHCARDS -->
+    <section id="kartice" class="card rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0f7c8a]">Sekcija 6 · Aktivno ponavljanje</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Flashcards (<span id="fcMastered">0</span> / <span id="fcTotal">0</span> naučeno)</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="shuffleCards()" class="px-3 py-1.5 rounded-lg text-xs font-bold surface hover:border-[#0f7c8a]">Promiješaj</button>
+          <button onclick="resetMastered()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-100 text-rose-800 hover:bg-rose-200">Resetiraj naučeno</button>
+        </div>
+      </div>
+      <div class="max-w-2xl mx-auto space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <select id="fcGroupFilter" onchange="applyFcFilter()" class="px-3 py-1.5 rounded-lg card border border-[var(--border)] font-semibold">
+            <option value="all">Sve skupine</option>
+            <option value="review">Samo za ponavljanje</option>
+            <option value="straznja">Stražnja stijenka</option>
+            <option value="meka">Meka stijenka</option>
+          </select>
+          <div class="flex gap-1">
+            <button onclick="setFcMode('all', this)" class="fcmode-btn px-2.5 py-1.5 rounded-lg font-bold bg-[#0f7c8a] text-white">Sve</button>
+            <button onclick="setFcMode('nerve', this)" class="fcmode-btn px-2.5 py-1.5 rounded-lg font-bold surface">Samo inervacija</button>
+            <button onclick="setFcMode('func', this)" class="fcmode-btn px-2.5 py-1.5 rounded-lg font-bold surface">Samo funkcija</button>
+          </div>
+        </div>
+        <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+          <div id="fcProgressBar" class="h-full bg-[#16a34a] transition-all duration-300" style="width: 0%;"></div>
+        </div>
+        <div onclick="flipFlashcard()" class="perspective-1000 cursor-pointer h-64 select-none">
+          <div id="fcInner" class="relative w-full h-full preserve-3d">
+            <div class="absolute inset-0 backface-hidden bg-gradient-to-br from-[#132229] to-[#0a5560] text-white rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-md">
+              <div class="flex justify-between items-center text-xs font-bold uppercase tracking-wider text-[#9fdcb7]">
+                <span id="fcGroupTag">Skupina</span>
+                <span id="fcCounter">1 / 1</span>
+              </div>
+              <div class="text-center my-auto">
+                <div id="fcFrontName" class="text-2xl sm:text-3xl font-extrabold italic"></div>
+              </div>
+              <div class="text-xs text-[#d2e6ea] text-center">Klikni za okretanje kartice ↻</div>
+            </div>
+            <div class="absolute inset-0 backface-hidden rotate-y-180 card border-2 border-[#0f7c8a] rounded-2xl p-5 sm:p-6 flex flex-col justify-between shadow-md overflow-y-auto">
+              <div class="flex justify-between items-center gap-2">
+                <span id="fcBackName" class="font-extrabold italic text-[#0f7c8a] text-base"></span>
+                <span id="fcBackNerve" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#e3f1f3] text-[#0a5560]"></span>
+              </div>
+              <div id="fcBackBody" class="text-xs sm:text-sm space-y-2 my-2"></div>
+              <div class="text-xs muted text-center">Klikni za povratak ↺</div>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button onclick="prevCard()" class="px-4 py-2 rounded-xl surface text-xs sm:text-sm font-bold hover:border-[#0f7c8a]">← Prethodna</button>
+          <div class="flex gap-2">
+            <button onclick="markCard(false)" class="px-4 py-2 rounded-xl bg-rose-100 text-rose-800 text-xs sm:text-sm font-bold hover:bg-rose-200">Ponovi kasnije</button>
+            <button onclick="markCard(true)" class="px-4 py-2 rounded-xl bg-[#16a34a] text-white text-xs sm:text-sm font-bold hover:bg-green-700">Znam ovaj mišić</button>
+          </div>
+          <button onclick="nextCard()" class="px-4 py-2 rounded-xl surface text-xs sm:text-sm font-bold hover:border-[#0f7c8a]">Sljedeća →</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center py-6 px-4 text-xs muted border-t border-[var(--border)] mt-6">
+    Mišići abdomena (<span class="latin">musculi abdominis</span>), stražnja i meka trbušna stijenka te inervacija — Interaktivni anatomski vodič.
+  </footer>
+
+  <script>
+    const SVG_DATA = {
+      obl_ext: { group: "Meka stijenka (pločasti)", name: "m. obliquus externus abdominis", origo: "Vanjska površina V.–XII. rebra.", insertio: "linea alba, crista iliaca (labium externum), lig. inguinale.", dir: "Koso prema medijalno i dolje.", func: "Jednostrano: rotacija prsnog dijela kralježnice na SUPROTNU stranu i laterofleksija na svoju; obostrano: fleksija trupa, abdominalna preša, ekspirij.", nerve: "nn. intercostales VII–XI, n. subcostalis, n. iliohypogastricus" },
+      obl_int: { group: "Meka stijenka (pločasti)", name: "m. obliquus internus abdominis", origo: "crista iliaca (linea intermedia), lig. inguinale, fascia thoracolumbalis, SIAS.", insertio: "Posljednja 2–3 rebra, linea alba.", dir: "Divergentno: gore-medijalno (najkaudalnija vlakna vodoravno i nishodno).", func: "Jednostrano: rotacija na SVOJU (ipsilateralnu) stranu i laterofleksija na svoju; obostrano: fleksija trupa, abdominalna preša, ekspirij.", nerve: "nn. intercostales VII–XI, n. subcostalis, n. iliohypogastricus, n. ilioinguinalis" },
+      trans_abd: { group: "Meka stijenka (pločasti)", name: "m. transversus abdominis", origo: "Unutarnja površina VII.–XII. rebra, labium internum cristae iliacae, lig. inguinale (lat. trećina).", insertio: "linea alba.", dir: "Horizontalna (vodoravna) vlakna.", func: "Jednostrano: rotacija prsnog dijela trupa na svoju stranu; obostrano: abdominalna preša i pomoćna ekspiracija.", nerve: "nn. intercostales VII–XI, n. subcostalis, n. iliohypogastricus, n. ilioinguinalis" },
+      rectus_abd: { group: "Meka stijenka (vertikalni)", name: "m. rectus abdominis", origo: "Tri zupca: lat. V., srednji VI., med. VII. rebro i proc. xiphoideus.", insertio: "os pubis između symphysis pubica i tuberculum pubicum.", dir: "Vertikalno uz linea alba (3 intersectiones tendineae).", func: "Obostrano: privlačenje prsnog koša zdjelici i obrnuto; abdominalna preša i ekspiracija.", nerve: "nn. intercostales VII–XI, n. subcostalis" },
+      pyramidalis: { group: "Meka stijenka (vertikalni)", name: "m. pyramidalis", origo: "os pubis.", insertio: "linea alba.", dir: "Pruža se prema gore i sužava.", func: "Napinje linea alba i isteže trbušnu aponeurozu.", nerve: "n. subcostalis, n. iliohypogastricus" },
+      linea_alba: { group: "Vezivna struktura", name: "linea alba", origo: "proc. xiphoideus.", insertio: "symphysis pubica.", dir: "Medijana ravnina.", func: "Šira iznad pupka, uža ispod; križanje aponeuroza pločastih mišića.", nerve: "—" },
+      linea_semi: { group: "Vezivna struktura", name: "linea semilunaris", origo: "Granica mišićnog i aponeurotičnog dijela m. transversus abdominis.", insertio: "Konkavna prema medijalno.", dir: "—", func: "Anatomski orijentir prednje trbušne stijenke.", nerve: "—" },
+      lig_ing_s: { group: "Ligament", name: "lig. inguinale", origo: "spina iliaca anterior superior (SIAS).", insertio: "tuberculum pubicum.", dir: "Koso dolje i medijalno.", func: "Razdvaja meku trbušnu stijenku od natkoljenice.", nerve: "—" },
+      quad_lumb: { group: "Stražnja stijenka", name: "m. quadratus lumborum", origo: "XII. rebro.", insertio: "crista iliaca.", func: "Uspravan položaj lumbalne kralježnice; podiže zdjelicu, ekstenzija (obostrano) i laterofleksija (jednostrano); pomoćni ekspirator.", nerve: "n. subcostalis, rr. anteriores L1–L4" },
+      fascia_tl: { group: "Fascija", name: "fascia thoracolumbalis", origo: "procc. spinosi, crista iliaca, procc. costales, XII. rebro.", insertio: "Polazište za m. obliquus int. i m. transversus abd.", func: "Dva lista (lamina posterior/anterior) oblikuju osteofibrozni kanal za autohtone mišiće leđa.", nerve: "—" },
+      iliacus: { group: "Stražnja stijenka (m. iliopsoas)", name: "m. iliacus", origo: "fossa iliaca.", insertio: "trochanter minor.", func: "Fleksija, abdukcija i vanjska rotacija (supinacija) natkoljenice u zglobu kuka.", nerve: "n. femoralis, rr. anteriores L1–L4" },
+      psoas_maj: { group: "Stražnja stijenka (m. iliopsoas)", name: "m. psoas major", origo: "a) površinski dio: lat. trupovi Th12–L4, disci intervertebrales; b) duboki dio: proc. costalis lumbalnih kralježaka.", insertio: "trochanter minor.", func: "Fleksija, abdukcija i vanjska rotacija natkoljenice; pregiba kralježnicu naprijed i na svoju stranu.", nerve: "n. femoralis, rr. anteriores L1–L4" },
+      psoas_min: { group: "Stražnja stijenka (m. iliopsoas)", name: "m. psoas minor", origo: "Trupovi kralježaka Th12 i L1.", insertio: "eminentia iliopubica.", func: "Pomaže fleksiji lumbalne kralježnice.", nerve: "rr. anteriores L1–L4" },
+      lig_ing_p: { group: "Preponska veza", name: "lig. inguinale", origo: "SIAS.", insertio: "tuberculum pubicum.", func: "Gornje omeđenje velikog prolaza iz abdomena u natkoljeničnu regiju.", nerve: "—" },
+      arcus_ilio: { group: "Vezivni tračak", name: "arcus iliopectineus", origo: "lig. inguinale.", insertio: "eminentia iliopubica.", func: "Dijeli prolaz na lacuna musculorum (lateralno) i lacuna vasorum (medijalno).", nerve: "—" },
+      lacuna_m: { group: "Preponski prolaz", name: "lacuna musculorum", origo: "Lateralno od arcus iliopectineus.", insertio: "Prolaze: m. iliopsoas, n. femoralis i n. cutaneus femoris lateralis.", func: "Spoj stražnje trbušne stijenke s prednjom natkoljenicom.", nerve: "n. femoralis, n. cutaneus femoris lateralis" },
+      n_cfl_lac: { group: "Lacuna musculorum", name: "n. cutaneus femoris lateralis (CFL)", origo: "Plexus lumbalis (L2–L3).", insertio: "Prolazi u najlateralnijem dijelu lacuna musculorum, uz SIAS.", func: "Osjetno inervira kožu lateralne strane natkoljenice.", nerve: "plexus lumbalis (L2–L3)" },
+      lacuna_v: { group: "Preponski prolaz", name: "lacuna vasorum", origo: "Medijalno od arcus iliopectineus.", insertio: "Prolaze: a. femoralis, v. femoralis i r. femoralis n. genitofemoralis.", func: "Vaskularni prolaz u natkoljenicu.", nerve: "r. femoralis n. genitofemoralis" },
+      r_fem_gf: { group: "Lacuna vasorum", name: "r. femoralis n. genitofemoralis (r.f.)", origo: "Plexus lumbalis (L1–L2).", insertio: "Prolazi kroz lacuna vasorum lateralno i ispred a. femoralis.", func: "Osjetno inervira kožu gornjeg prednjeg dijela natkoljenice (trigonum femorale).", nerve: "plexus lumbalis (L1–L2)" },
+      lig_lac: { group: "Ligament", name: "lig. lacunare", origo: "Medijalni oštar kut između hvatišta lig. inguinale i kosti.", insertio: "os pubis.", func: "Ispunjava medijalni kut preponskog prolaza.", nerve: "—" },
+      n_ic_7_11: { group: "Segmentalni živci", name: "nn. intercostales VII–XI", origo: "rr. anteriores nn. thoracici.", insertio: "Meka trbušna stijenka (motorno i osjetno).", func: "Križaju duboku stranu rebrenog luka; idu između m. transversus i m. obliquus int.", nerve: "nn. intercostales VII–XI" },
+      n_subcost: { group: "Segmentalni živac", name: "n. subcostalis (XII)", origo: "r. anterior Th12.", insertio: "m. quadratus lumborum, m. rectus, m. pyramidalis, pločasti mišići.", func: "Leži ispod XII. rebra.", nerve: "n. subcostalis" },
+      n_ih: { group: "Plexus lumbalis", name: "n. iliohypogastricus", origo: "Th12–L1.", insertio: "Pločasti mišići, m. pyramidalis; r. cutaneus lat. et ant.", func: "Ide između m. quadratus lumborum i bubrega.", nerve: "n. iliohypogastricus" },
+      n_ii: { group: "Plexus lumbalis", name: "n. ilioinguinalis", origo: "L1.", insertio: "Pločasti mišići; koža mošnje i velikih usana.", func: "Prati n. iliohypogastricus nešto niže.", nerve: "n. ilioinguinalis" },
+      n_gf: { group: "Plexus lumbalis", name: "n. genitofemoralis", origo: "L1–L2.", insertio: "Preponska i femoralna regija.", func: "Jedna od 6 grana plexus lumbalis.", nerve: "plexus lumbalis" },
+      n_cfl: { group: "Plexus lumbalis", name: "n. cutaneus femoris lateralis", origo: "L2–L3.", insertio: "Koža lateralne strane natkoljenice.", func: "Osjetna grana plexus lumbalis.", nerve: "plexus lumbalis" },
+      n_fem: { group: "Plexus lumbalis", name: "n. femoralis", origo: "L2–L4.", insertio: "m. iliopsoas (prolazi kroz lacuna musculorum).", func: "Glavni živac prednje lože natkoljenice.", nerve: "n. femoralis" },
+      n_obt: { group: "Plexus lumbalis", name: "n. obturatorius", origo: "L2–L4.", insertio: "Medijalna loža natkoljenice.", func: "Jedna od 6 grana plexus lumbalis.", nerve: "plexus lumbalis" }
+    };
+
+    const FUNC_DATA = {
+      tonus: [
+        { title: "Održavanje posture", body: "Svojim tonusom mišići meke trbušne stijenke održavaju posturu tijela i suprotstavljaju se sili gravitacije da poveća <strong>lumbalnu lordozu</strong>." },
+        { title: "Retencija organa", body: "Doprinose stabilizaciji i retenciji visceralnih organa unutar trbušne šupljine s obzirom na to da utrobni organi svojom težinom stvaraju tlak na stijenke." },
+        { title: "Čvrstoća stijenke", body: "Sustav različitih smjerova mišićnih vlakana, građa <span class=\"latin\">linea alba</span> i <span class=\"latin\">vagina m. recti abdominis</span> daju znatnu čvrstoću." }
+      ],
+      stat: [
+        { title: "Abdominalna preša", body: "Statičkom kontrakcijom, stvarajući dva <span class=\"latin\">punctum fixum</span>, povećavaju <strong>intraabdominalni tlak</strong> i potiskuju organe prema natrag do slabinske kralježnice." },
+        { title: "Fiziološke potrebe", body: "Zatvara se <span class=\"latin\">rima glottidis</span> (sprječava potiskivanje ošita gore). Pomaže pri <strong>porodu, mikciji, defekaciji i povraćanju</strong>." },
+        { title: "Stabilizacija trupa", body: "Osiguravaju <span class=\"latin\">punctum fixum</span> kod pokreta natkoljenice, potkoljenice i fleksije glave/vrata uz otpor." }
+      ],
+      din: [
+        { title: "Fleksija i podizanje zdjelice", body: "Fiksirana zdjelica → fleksija gornjeg dijela trupa prema zdjelici; fiksiran trup → podizanje i primicanje zdjelice trupu." },
+        { title: "Rotacija i laterofleksija", body: "Izvode rotaciju i laterofleksiju trupa (<span class=\"latin\">obliquus ext.</span> na suprotnu, <span class=\"latin\">obliquus int.</span> na svoju stranu)." },
+        { title: "Ekspiracija i fonacija", body: "Pomoćna ekspiratorna muskulatura: vuku rebra i <span class=\"latin\">sternum</span> dolje te potiskuju ošit, čime sudjeluju i u <strong>fonaciji</strong>." }
+      ]
+    };
+
+    const MUSCLES = [
+      { name: "m. iliacus", group: "straznja", groupLabel: "Stražnja stijenka", nerveKey: "femoralis", origo: "fossa iliaca", insertio: "trochanter minor", func: "Fleksija, abdukcija i vanjska rotacija (supinacija) natkoljenice u zglobu kuka", nerve: "n. femoralis, rr. anteriores L1–L4" },
+      { name: "m. psoas major", group: "straznja", groupLabel: "Stražnja stijenka", nerveKey: "femoralis", origo: "a) površinski dio: lat. trupovi Th12–L4, disci intervertebrales; b) duboki dio: proc. costalis lumbalnih kralježaka", insertio: "trochanter minor", func: "Fleksija, abdukcija i vanjska rotacija natkoljenice; pregiba kralježnicu naprijed i na svoju stranu", nerve: "n. femoralis, rr. anteriores L1–L4" },
+      { name: "m. psoas minor", group: "straznja", groupLabel: "Stražnja stijenka", nerveKey: "femoralis", origo: "trupovi kralježaka Th12 i L1", insertio: "eminentia iliopubica", func: "Pomaže fleksiji lumbalne kralježnice", nerve: "rr. anteriores L1–L4" },
+      { name: "m. quadratus lumborum", group: "straznja", groupLabel: "Stražnja stijenka", nerveKey: "subcostalis", origo: "XII. rebro", insertio: "crista iliaca", func: "Uspravan položaj lumbalne kralježnice; podiže zdjelicu, ekstenzija (obostrano) i laterofleksija (jednostrano); pomoćni ekspirator", nerve: "n. subcostalis, rr. anteriores L1–L4" },
+      { name: "m. rectus abdominis", group: "meka", groupLabel: "Meka stijenka", nerveKey: "intercostales", origo: "tri zupca: lat. V., srednji VI., med. VII. rebro i proc. xiphoideus", insertio: "os pubis između symphysis pubica i tuberculum pubicum", func: "Obostrano: privlačenje prsnog koša zdjelici i obrnuto; abdominalna preša i ekspiracija", nerve: "nn. intercostales VII–XI, n. subcostalis" },
+      { name: "m. obliquus externus abdominis", group: "meka", groupLabel: "Meka stijenka", nerveKey: "intercostales", origo: "vanjska površina V.–XII. rebra", insertio: "linea alba, crista iliaca (labium externum), lig. inguinale", func: "Jednostrano: rotacija na SUPROTNU stranu i laterofleksija na svoju; obostrano: fleksija trupa, abdominalna preša, ekspirij", nerve: "nn. intercostales VII–XI, n. subcostalis, n. iliohypogastricus" },
+      { name: "m. obliquus internus abdominis", group: "meka", groupLabel: "Meka stijenka", nerveKey: "ilio", origo: "crista iliaca (linea intermedia), lig. inguinale, fascia thoracolumbalis, SIAS", insertio: "posljednja 2–3 rebra, linea alba", func: "Jednostrano: rotacija na SVOJU stranu i laterofleksija na svoju; obostrano: fleksija trupa, abdominalna preša, ekspirij", nerve: "nn. intercostales VII–XI, n. subcostalis, n. iliohypogastricus, n. ilioinguinalis" },
+      { name: "m. transversus abdominis", group: "meka", groupLabel: "Meka stijenka", nerveKey: "ilio", origo: "unutarnja površina VII.–XII. rebra, labium internum cristae iliacae, lig. inguinale (lat. trećina)", insertio: "linea alba", func: "Jednostrano: rotacija prsnog dijela trupa na svoju stranu; obostrano: abdominalna preša i ekspiracija", nerve: "nn. intercostales VII–XI, n. subcostalis, n. iliohypogastricus, n. ilioinguinalis" },
+      { name: "m. pyramidalis", group: "meka", groupLabel: "Meka stijenka", nerveKey: "subcostalis", origo: "os pubis", insertio: "linea alba", func: "Napinje linea alba i isteže trbušnu aponeurozu", nerve: "n. subcostalis, n. iliohypogastricus" }
+    ];
+
+    const FASCIA_INFO = {
+      ft_vertebra: { group: "Kostur (medijalna i prednja stijenka)", title: "Lumbalni kralješak (corpus, proc. costalis, proc. spinosus)", body: "Medijalnu stijenku osteofibroznog kanala tvore processus spinosi donjih prsnih i lumbalnih kralježaka, a prednju stijenku processus costales lumbalnih kralježaka zajedno s prednjim listom fascije." },
+      ft_autohtoni: { group: "Sadržaj kanala", title: "Autohtoni mišići leđa", body: "Smješteni su u osteofibroznom kanalu s 3 stijenke, odvojeni od stražnje trbušne stijenke (m. psoas major i m. quadratus lumborum) prednjim listom torakolumbalne fascije." },
+      ft_psoas: { group: "Stražnja trbušna stijenka", title: "m. psoas major", body: "Nalazi se ispred processus costales i lamina anterior fasciae thoracolumbalis." },
+      ft_ql: { group: "Stražnja trbušna stijenka", title: "m. quadratus lumborum", body: "Smješten u frontalnoj ravnini stražnje trbušne stijenke, odvojen od autohtonih leđnih mišića pomoću lamina anterior." },
+      ft_lam_ant: { group: "Duboki list fascije", title: "lamina anterior fasciae thoracolumbalis", body: "Pokriva autohtone mišiće leđa s prednje strane i odvaja ih od m. psoas major i m. quadratus lumborum. Hvata se dolje na crista iliaca, medijalno na procc. costales, a gore na XII. rebro." },
+      ft_lam_post: { group: "Površni list fascije", title: "lamina posterior fasciae thoracolumbalis", body: "Polazi od processus spinosi donjih prsnih, slabinskih i sakralnih kralježaka, hvata se na crista iliaca i pokriva autohtone mišiće leđa straga. Bočno se spaja s dubokim listom." },
+      ft_junction: { group: "Spojište listova", title: "Polazište pločastih mišića", body: "Od mjesta gdje se spajaju lamina posterior i lamina anterior polaze m. obliquus internus abdominis i m. transversus abdominis." },
+      ft_lat: { group: "Mišić leđa", title: "m. latissimus dorsi", body: "Koristi stražnji list torakolumbalne fascije (lamina posterior) kao dio svog polazišta." }
+    };
+
+    const VAGINA_INFO = {
+      vg_cutis: { group: "Površinski slojevi", title: "Koža (cutis) i potkožje (tela subcutanea)", body: "Pokrivaju prednju i bočnu trbušnu stijenku; sadrže potkožno masno tkivo, površinske krvne žile i kožne ogranke živaca." },
+      vg_ext: { group: "Pločasti mišić", title: "m. obliquus externus abdominis", body: "Najpovršniji pločasti mišić; njegova aponeuroza sudjeluje u izgradnji prednjeg lista ovojnice (lamina anterior) na obje razine (iznad i ispod pupka) i hvata se u linea alba." },
+      vg_int: { group: "Pločasti mišić", title: "m. obliquus internus abdominis", body: "Iznad pupka se aponeuroza dijeli na prednji i stražnji list oko m. rectus abdominis, dok ispod pupka u cijelosti prelazi ispred njega u lamini anterior." },
+      vg_trans: { group: "Pločasti mišić", title: "m. transversus abdominis", body: "Iznad pupka aponeuroza ide straga (iza m. rectus abdominis), a ispod pupka prelazi ispred njega u lamini anterior; granica mišićnog i aponeurotičnog dijela je linea semilunaris." },
+      vg_semi: { group: "Vezivna granica", title: "linea semilunaris", body: "Zakrivljena linija konkavna prema medijalno koja označava prijelaz mišićnog dijela m. transversus abdominis u njegovu aponeurozu na lateralnom rubu m. rectus abdominis." },
+      vg_rect: { group: "Vertikalni mišić", title: "m. rectus abdominis", body: "Smješten unutar vezivne ovojnice (vagina m. recti abdominis) uz linea alba; podijeljen je poprečnim tetivama (intersectiones tendineae) s prednje strane." },
+      vg_pyr: { group: "Mali vertikalni mišić", title: "m. pyramidalis", body: "Nalazi se u donjem dijelu prednje trbušne stijenke (ispod pupka) ispred donjeg dijela m. rectus abdominis; polazi od os pubis i hvata se u linea alba koju napinje." },
+      vg_ant: { group: "Prednji list ovojnice", title: "lamina anterior vaginae m. recti abdominis", body: "Prekriva m. rectus abdominis s prednje strane: iznad pupka čine ga aponeuroza m. obliquus externus i prednji list aponeuroze m. obliquus internus, a ispod pupka aponeuroze svih triju pločastih mišića." },
+      vg_post: { group: "Stražnji list ovojnice", title: "lamina posterior vaginae m. recti abdominis", body: "Prislanja se na stražnju stranu m. rectus abdominis iznad razine linea arcuata (čine ga stražnji list aponeuroze m. obliquus internus i aponeuroza m. transversus abdominis); ispod linea arcuata nema aponeurotičnog stražnjeg lista nego su straga samo fascia transversalis i peritoneum." },
+      vg_linea: { group: "Središnja vezivna pruga", title: "linea alba", body: "Pruža se u medijanoj ravnini od processus xiphoideus do symphysis pubica. Iznad pupka je znatno šira zbog većeg razmaka lijevog i desnog m. rectus abdominis, dok je ispod pupka uža. U njoj se križaju aponeurotična vlakna pločastih mišića." },
+      vg_transversalis: { group: "Duboka fascija", title: "fascia transversalis", body: "Fascijalni sloj na unutarnjoj strani trbušne stijenke; ispod linea arcuata (ispod pupka) nalazi se neposredno straga od m. rectus abdominis, između mišića i peritoneuma." },
+      vg_peritoneum: { group: "Serozna ovojnica", title: "peritoneum (parijetalni list)", body: "Parijetalni peritoneum oblaže unutarnju površinu trbušne stijenke (cavitas abdominis) dublje od fascia transversalis." }
+    };
+
+    let deepVisible = true, nerveMode = false, tableOrder = MUSCLES.map((_, i) => i), sortKey = null, sortAsc = true;
+    const hiddenCols = new Set();
+
+    function switchFascia(key, btn) {
+      document.querySelectorAll('.fascia-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('fascia-' + key).classList.remove('hidden');
+      document.querySelectorAll('.fascia-tab').forEach(b => b.className = 'fascia-tab px-3.5 py-2 rounded-xl text-xs font-bold surface hover:border-[#0f7c8a] transition');
+      btn.className = 'fascia-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-[#0f7c8a] text-white transition';
+    }
+    function showFasciaInfo(id) {
+      const d = FASCIA_INFO[id]; if (!d) return;
+      document.getElementById('fiGroup').textContent = d.group;
+      document.getElementById('fiTitle').textContent = d.title;
+      document.getElementById('fiBody').textContent = d.body;
+    }
+    function showVaginaInfo(id) {
+      const d = VAGINA_INFO[id]; if (!d) return;
+      document.getElementById('vgGroup').textContent = d.group;
+      document.getElementById('vgTitle').textContent = d.title;
+      document.getElementById('vgBody').textContent = d.body;
+    }
+    function setVaginaLevel(lvl, btn) {
+      document.querySelectorAll('.vag-btn').forEach(b => b.className = 'vag-btn px-3 py-1.5 rounded-lg text-xs font-bold card hover:border-[#0f7c8a] transition');
+      btn.className = 'vag-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0f7c8a] text-white transition';
+      const isAbove = lvl === 'above';
+
+      document.getElementById('vagLevelBadge').textContent = isAbove ? 'Iznad pupka' : 'Ispod pupka';
+      document.getElementById('vagSub').innerHTML = isAbove
+        ? 'Iznad pupka — podjela aponeuroze <tspan font-style="italic">m. obliquus internus</tspan> na prednji i stražnji list; šira <tspan font-style="italic">linea alba</tspan>'
+        : 'Ispod pupka — sve aponeuroze idu ispred u <tspan font-style="italic">lamina anterior</tspan>; straga <tspan font-style="italic">fascia transversalis</tspan> i <tspan font-style="italic">peritoneum</tspan>; uža <tspan font-style="italic">linea alba</tspan> i <tspan font-style="italic">m. pyramidalis</tspan>';
+
+      document.getElementById('vagNoteDynamic').innerHTML = isAbove
+        ? 'Iznad pupka: aponeuroza <tspan font-style="italic">m. obliquus internus</tspan> dijeli se oko <tspan font-style="italic">m. rectus abdominis</tspan>; <tspan font-style="italic">linea alba</tspan> je šira.'
+        : 'Ispod pupka (ispod <tspan font-style="italic">linea arcuata</tspan>): sve aponeuroze prolaze ispred (<tspan font-style="italic">lamina anterior</tspan>), prisutan je <tspan font-style="italic">m. pyramidalis</tspan>, a <tspan font-style="italic">linea alba</tspan> je uža.';
+
+      document.getElementById('vagLinea').setAttribute('x', isAbove ? '354' : '364');
+      document.getElementById('vagLinea').setAttribute('width', isAbove ? '52' : '32');
+      document.getElementById('rectL').setAttribute('x', isAbove ? '232' : '244');
+      document.getElementById('rectR').setAttribute('x', isAbove ? '414' : '402');
+      document.getElementById('rectLblL').setAttribute('x', isAbove ? '289' : '302');
+      document.getElementById('rectLblR').setAttribute('x', isAbove ? '471' : '458');
+
+      document.getElementById('apPostGroup').classList.toggle('hidden', !isAbove);
+      document.getElementById('apBelowExtra').classList.toggle('hidden', isAbove);
+      document.getElementById('pyrGroup').classList.toggle('hidden', isAbove);
+
+      const lblPost = document.getElementById('lblPostLayer');
+      if (isAbove) {
+        lblPost.textContent = 'lamina posterior';
+        lblPost.setAttribute('fill', '#4338ca');
+      } else {
+        lblPost.textContent = 'nema aponeuroze straga (fascia transversalis)';
+        lblPost.setAttribute('fill', '#475569');
+      }
+    }
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      if (isDark) { root.removeAttribute('data-theme'); document.getElementById('themeBtn').textContent = 'Tamni prikaz'; }
+      else { root.setAttribute('data-theme', 'dark'); document.getElementById('themeBtn').textContent = 'Svijetli prikaz'; }
+    }
+    function switchDiagram(key, btn) {
+      document.querySelectorAll('.svg-part.active-part').forEach(p => p.classList.remove('active-part'));
+      document.querySelectorAll('.diag-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('diag-' + key).classList.remove('hidden');
+      document.querySelectorAll('.diag-tab').forEach(b => b.className = 'diag-tab px-3.5 py-2 rounded-xl text-xs font-bold surface hover:border-[#0f7c8a] transition');
+      btn.className = 'diag-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-[#0f7c8a] text-white transition';
+    }
+    function isolateSoft(group, btn) {
+      document.querySelectorAll('.iso-btn').forEach(b => b.className = 'iso-btn px-3 py-1.5 rounded-lg text-xs font-bold card hover:border-[#0f7c8a] transition');
+      btn.className = 'iso-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0f7c8a] text-white transition';
+      document.querySelectorAll('#softSvg [data-sgroup]').forEach(g => g.classList.toggle('svg-dimmed', group !== 'all' && g.getAttribute('data-sgroup') !== group));
+    }
+    function toggleDeepLayer() {
+      deepVisible = !deepVisible;
+      document.getElementById('toggleDeepBtn').textContent = deepVisible ? 'Sakrij duboke mišiće' : 'Prikaži duboke mišiće';
+      document.querySelectorAll('.deep-muscle').forEach(el => el.classList.toggle('svg-deep-hidden', !deepVisible));
+    }
+    function toggleNerveMode() {
+      nerveMode = !nerveMode;
+      document.getElementById('toggleNerveBtn').textContent = nerveMode ? 'Ukloni boje inervacije' : 'Bojaj prema inervaciji';
+      const legend = document.getElementById('nerveLegend');
+      legend.classList.toggle('hidden', !nerveMode);
+      legend.classList.toggle('flex', nerveMode);
+      ['softSvg', 'postSvg', 'innervSvg'].forEach(id => document.getElementById(id).classList.toggle('nerve-mode', nerveMode));
+    }
+    function filterNerves(cat, btn) {
+      document.querySelectorAll('.nfilter-btn').forEach(b => b.className = 'nfilter-btn px-3 py-1.5 rounded-xl text-xs font-bold surface hover:border-[#0f7c8a] transition');
+      btn.className = 'nfilter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0f7c8a] text-white transition';
+      document.querySelectorAll('#inervacija .nerve-card').forEach(card => {
+        card.classList.toggle('hidden', cat !== 'all' && card.getAttribute('data-ncat') !== cat);
+      });
+    }
+    function resetEverything() {
+      if (!deepVisible) toggleDeepLayer();
+      if (nerveMode) toggleNerveMode();
+      const firstIso = document.querySelector('.iso-btn');
+      if (firstIso) isolateSoft('all', firstIso);
+      const firstNFilter = document.querySelector('.nfilter-btn');
+      if (firstNFilter) filterNerves('all', firstNFilter);
+      document.querySelectorAll('.svg-part.active-part').forEach(p => p.classList.remove('active-part'));
+      document.querySelectorAll('.exam-cb').forEach(cb => cb.checked = false);
+      hiddenCols.clear();
+      document.getElementById('searchInput').value = '';
+      document.getElementById('groupFilter').value = 'all';
+      document.getElementById('nerveFilter').value = 'all';
+      restoreTableOrder();
+    }
+    document.querySelectorAll('.svg-part').forEach(el => {
+      el.addEventListener('click', () => {
+        const panel = el.closest('.diag-panel');
+        if (!panel) return;
+        panel.querySelectorAll('.svg-part').forEach(s => s.classList.remove('active-part'));
+        const id = el.getAttribute('data-id');
+        if (!id) return;
+        panel.querySelectorAll(`.svg-part[data-id="${id}"]`).forEach(s => s.classList.add('active-part'));
+        const d = SVG_DATA[id];
+        if (!d) return;
+        const p = panel.id === 'diag-soft' ? 's' : (panel.id === 'diag-post' ? 'p' : 'i');
+        document.getElementById(p + 'Group').textContent = d.group;
+        document.getElementById(p + 'Nerve').textContent = d.nerve;
+        document.getElementById(p + 'Title').textContent = d.name;
+        document.getElementById(p + 'Origo').textContent = d.origo;
+        document.getElementById(p + 'Insertio').textContent = d.insertio;
+        if (p === 's') document.getElementById('sDir').textContent = d.dir || '—';
+        document.getElementById(p + 'Func').textContent = d.func;
+      });
+    });
+    function switchFunc(key, btn) {
+      document.querySelectorAll('.func-btn').forEach(b => b.className = 'func-btn px-3 py-1.5 rounded-xl text-xs font-bold surface hover:border-[#0f7c8a] transition');
+      btn.className = 'func-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0f7c8a] text-white transition';
+      document.getElementById('funcContent').innerHTML = FUNC_DATA[key].map(i => `<div class="surface rounded-xl p-4 border-l-4 border-l-[#0f7c8a]"><h3 class="font-bold uppercase tracking-wide text-[#0f7c8a] mb-1.5">${i.title}</h3><p class="muted leading-relaxed">${i.body}</p></div>`).join('');
+    }
+    function updateExamCols() { hiddenCols.clear(); document.querySelectorAll('.exam-cb:checked').forEach(cb => hiddenCols.add(cb.value)); renderTable(); }
+    function revealAllCells() { document.querySelectorAll('.recall-cell').forEach(c => { c.classList.remove('is-hidden'); c.classList.add('is-revealed'); }); }
+    function blurAllActiveCols() { renderTable(); }
+    function shuffleTableOrder() { for (let i = tableOrder.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [tableOrder[i], tableOrder[j]] = [tableOrder[j], tableOrder[i]]; } sortKey = null; renderTable(); }
+    function restoreTableOrder() { tableOrder = MUSCLES.map((_, i) => i); sortKey = null; renderTable(); }
+    function sortTable(key) { if (sortKey === key) sortAsc = !sortAsc; else { sortKey = key; sortAsc = true; } renderTable(); }
+    function renderTable() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase();
+      const grp = document.getElementById('groupFilter').value;
+      const nrv = document.getElementById('nerveFilter').value;
+      const tbody = document.getElementById('muscleTbody');
+      tbody.innerHTML = '';
+      let list = tableOrder.map(i => MUSCLES[i]).filter(m => (grp === 'all' || grp === m.group) && (nrv === 'all' || m.nerveKey === nrv) && `${m.name} ${m.groupLabel} ${m.origo} ${m.insertio} ${m.func} ${m.nerve}`.toLowerCase().includes(q));
+      if (sortKey) list = list.slice().sort((a, b) => sortAsc ? (a[sortKey]||'').localeCompare(b[sortKey]||'', 'hr') : (b[sortKey]||'').localeCompare(a[sortKey]||'', 'hr'));
+      document.getElementById('tableCount').textContent = `Prikazano: ${list.length} / ${MUSCLES.length} mišića`;
+      const cell = (col, html, cls = '') => { const isH = hiddenCols.has(col); return `<td class="p-3 align-top recall-cell ${isH ? 'is-hidden' : ''} ${cls}" onclick="if(this.classList.contains('is-hidden')||this.classList.contains('is-revealed')){this.classList.toggle('is-hidden');this.classList.toggle('is-revealed');}"><div class="recall-inner">${html}</div></td>`; };
+      list.forEach(m => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-[#0f7c8a]/5';
+        tr.innerHTML = cell('name', `<span class="font-bold italic">${m.name}</span>`, 'min-w-[180px]') + `<td class="p-3 align-top text-xs muted font-semibold whitespace-nowrap">${m.groupLabel}</td>` + cell('origo', m.origo) + cell('insertio', m.insertio) + cell('func', m.func) + cell('nerve', `<span class="font-semibold text-[#0f7c8a]">${m.nerve}</span>`);
+        tbody.appendChild(tr);
+      });
+    }
+    let fcDeck = MUSCLES.map((_, i) => i), fcPos = 0, fcMastered = new Set(), fcReview = new Set(), fcFlipped = false, fcMode = 'all';
+    function setFcMode(mode, btn) { fcMode = mode; document.querySelectorAll('.fcmode-btn').forEach(b => b.className = 'fcmode-btn px-2.5 py-1.5 rounded-lg font-bold surface'); btn.className = 'fcmode-btn px-2.5 py-1.5 rounded-lg font-bold bg-[#0f7c8a] text-white'; renderFlashcard(); }
+    function applyFcFilter() { const f = document.getElementById('fcGroupFilter').value; fcDeck = []; MUSCLES.forEach((m, i) => { if (f === 'all' || (f === 'review' && fcReview.has(i)) || m.group === f) fcDeck.push(i); }); fcPos = 0; renderFlashcard(); }
+    function renderFlashcard() {
+      document.getElementById('fcMastered').textContent = fcMastered.size;
+      document.getElementById('fcTotal').textContent = MUSCLES.length;
+      document.getElementById('fcProgressBar').style.width = `${Math.round((fcMastered.size / MUSCLES.length) * 100)}%`;
+      if (!fcDeck.length) { document.getElementById('fcGroupTag').textContent = 'Prazno'; document.getElementById('fcCounter').textContent = '0 / 0'; document.getElementById('fcFrontName').textContent = 'Nema kartica'; document.getElementById('fcBackBody').innerHTML = ''; return; }
+      if (fcPos >= fcDeck.length) fcPos = 0;
+      const m = MUSCLES[fcDeck[fcPos]];
+      document.getElementById('fcGroupTag').textContent = m.groupLabel;
+      document.getElementById('fcCounter').textContent = `${fcPos + 1} / ${fcDeck.length}`;
+      document.getElementById('fcFrontName').textContent = m.name;
+      document.getElementById('fcBackName').textContent = m.name;
+      document.getElementById('fcBackNerve').textContent = m.nerve;
+      document.getElementById('fcBackBody').innerHTML = fcMode === 'nerve' ? `<div class="text-center py-6 text-lg font-extrabold text-[#0f7c8a]">${m.nerve}</div>` : (fcMode === 'func' ? `<div class="py-2"><strong class="text-[#b86e00]">Funkcija:</strong> ${m.func}</div>` : `<div><strong class="text-[#0f7c8a]">Polazište:</strong> ${m.origo}</div><div><strong class="text-[#16a34a]">Hvatište:</strong> ${m.insertio}</div><div><strong class="text-[#b86e00]">Funkcija:</strong> ${m.func}</div>`);
+      fcFlipped = false; document.getElementById('fcInner').classList.remove('rotate-y-180');
+    }
+    function flipFlashcard() { if (!fcDeck.length) return; fcFlipped = !fcFlipped; document.getElementById('fcInner').classList.toggle('rotate-y-180', fcFlipped); }
+    function nextCard() { if (fcDeck.length) { fcPos = (fcPos + 1) % fcDeck.length; renderFlashcard(); } }
+    function prevCard() { if (fcDeck.length) { fcPos = (fcPos - 1 + fcDeck.length) % fcDeck.length; renderFlashcard(); } }
+    function markCard(known) { if (!fcDeck.length) return; const idx = fcDeck[fcPos]; if (known) { fcMastered.add(idx); fcReview.delete(idx); } else { fcReview.add(idx); fcMastered.delete(idx); } nextCard(); }
+    function shuffleCards() { for (let i = fcDeck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]]; } fcPos = 0; renderFlashcard(); }
+    function resetMastered() { fcMastered.clear(); fcReview.clear(); renderFlashcard(); }
+    window.addEventListener('DOMContentLoaded', () => { switchFunc('tonus', document.querySelector('.func-btn')); renderTable(); renderFlashcard(); });
+  </script>
+</body>
+</html>

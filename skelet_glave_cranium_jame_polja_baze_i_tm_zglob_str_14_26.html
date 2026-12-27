@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skelet glave (Cranium) — Jame, polja, baze i TM zglob (str. 14–26) | Interaktivni anatomski atlas</title>
+  <!-- Tailwind CSS CDN s podrškom za ručni tamni mod (.dark / data-theme="dark") -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class'
+    };
+  </script>
+  <!-- Google Font Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Design tokens — usklađeno s prvim dijelom atlasa (str. 1–13) */
+    :root {
+      color-scheme: light;
+      --bg: #f1f6f8;
+      --card: #ffffff;
+      --surface: #f7fafb;
+      --ink: #172730;
+      --muted: #4b616c;
+      --border: #d2e0e4;
+      --primary: #0f7c8a;
+      --primary-dark: #0a5560;
+      --nav-bg: #132229;
+      --svg-bg: #f8fbfc;
+      --svg-text: #1e293b;
+      --svg-sub: #475569;
+      --svg-line: #64748b;
+      --active-stroke: #0f172a;
+      --bone-fill: #e8e0cc;
+      --bone-stroke: #8c7b56;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0c161b;
+      --card: #142229;
+      --surface: #1a2c34;
+      --ink: #e8f1f3;
+      --muted: #9eb3bc;
+      --border: #2a4049;
+      --primary: #4fb8c6;
+      --primary-dark: #bfe6eb;
+      --nav-bg: #081014;
+      --svg-bg: #101e24;
+      --svg-text: #e2e8f0;
+      --svg-sub: #94a3b8;
+      --svg-line: #94a3b8;
+      --active-stroke: #f8fafc;
+      --bone-fill: #474135;
+      --bone-stroke: #b5a27c;
+    }
+
+    html { scroll-behavior: smooth; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    body { background-color: var(--bg); color: var(--ink); transition: background-color .2s ease, color .2s ease; }
+
+    .card { background-color: var(--card); border: 1px solid var(--border); }
+    .surface { background-color: var(--surface); border: 1px solid var(--border); }
+    .muted { color: var(--muted); }
+    .latin { font-style: italic; font-weight: 600; }
+
+    /* SVG spremnik i čitljive oznake */
+    .svg-box { background-color: var(--svg-bg); border: 1px solid var(--border); }
+    .svg-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .svg-label { fill: var(--svg-text); font-size: 10.5px; font-weight: 700; pointer-events: none; transition: opacity .18s ease; }
+    .svg-sub { fill: var(--svg-sub); font-size: 9.5px; font-weight: 600; pointer-events: none; transition: opacity .18s ease; }
+    .svg-leader { stroke: var(--svg-line); stroke-width: 1.1; fill: none; pointer-events: none; transition: opacity .18s ease; }
+    .labels-hidden .svg-label,
+    .labels-hidden .svg-sub,
+    .labels-hidden .svg-leader { opacity: 0 !important; pointer-events: none; }
+
+    /* Strogo pravilo odabira: bez žute boje i glowa — čisti kontrastni obrub i prigušenje ostalih */
+    .svg-part { cursor: pointer; transition: opacity .18s ease, stroke-width .15s ease, fill .18s ease; }
+    .svg-has-selection .svg-part:not(.active-part) { opacity: 0.28; }
+    .svg-part.active-part {
+      stroke: var(--active-stroke) !important;
+      stroke-width: 3px !important;
+      opacity: 1 !important;
+    }
+    .svg-deep-hidden { opacity: 0.04 !important; pointer-events: none !important; }
+
+    /* ATM animacija (sigurni SVG transform-box pivot u svim preglednicima) */
+    .atm-anim {
+      transition: transform .55s cubic-bezier(.22, 1, .36, 1);
+      transform-box: view-box;
+    }
+
+    /* Bojanje prema tipu strukture */
+    .cat-mode .svg-part[data-cat="bone"] { fill: #d6c9a5 !important; stroke: #6e5f3e !important; }
+    .cat-mode .svg-part[data-cat="process"] { fill: #93c5fd !important; stroke: #1e40af !important; }
+    .cat-mode .svg-part[data-cat="opening"] { fill: #fca5a5 !important; stroke: #991b1b !important; }
+    .cat-mode .svg-part[data-cat="sinus"] { fill: #5eead4 !important; stroke: #0f766e !important; }
+    .cat-mode .svg-part[data-cat="joint"] { fill: #c4b5fd !important; stroke: #5b21b6 !important; }
+    .cat-mode .svg-part[data-cat="muscle"] { fill: #fdba74 !important; stroke: #9a3412 !important; }
+    .cat-mode .svg-part[data-cat="fossa"] { fill: #fde68a !important; stroke: #b45309 !important; }
+
+    /* Active Recall ćelije tablice */
+    .recall-cell.is-hidden { cursor: pointer; user-select: none; background-color: rgba(15, 124, 138, 0.06); }
+    .recall-cell.is-hidden .recall-inner { filter: blur(6px); opacity: 0.3; pointer-events: none; }
+    .recall-cell.is-revealed { cursor: pointer; box-shadow: inset 3px 0 0 #16a34a; }
+
+    /* 3D Flashcards */
+    .perspective-1000 { perspective: 1000px; }
+    .preserve-3d { transform-style: preserve-3d; transition: transform .45s cubic-bezier(.22, 1, .36, 1); }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    .backface-hidden { backface-visibility: hidden; }
+
+    /* Diskretni summary marker */
+    details.tmz-qa > summary::-webkit-details-marker { display: none; }
+    details.tmz-qa[open] .qa-chevron { transform: rotate(180deg); }
+  </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+  <!-- LJEPLJIVA GORNJA NAVIGACIJA -->
+  <nav class="sticky top-0 z-50 text-white border-b border-[#2a4049] shadow-md" style="background-color: var(--nav-bg);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-extrabold text-sm sm:text-base tracking-tight">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#4fb8c6]"></span>
+        <span>Skelet glave (<span class="latin">Cranium</span> · str. 14–26)</span>
+      </div>
+      <div class="flex items-center gap-1 overflow-x-auto text-xs sm:text-sm font-semibold py-0.5">
+        <a href="#errata" class="px-2.5 py-1.5 rounded-lg text-[#d2e6ea] hover:bg-[#1e333c] whitespace-nowrap">Errata (23)</a>
+        <a href="#prikazi" class="px-2.5 py-1.5 rounded-lg text-[#d2e6ea] hover:bg-[#1e333c] whitespace-nowrap">Prikazi (8)</a>
+        <a href="#koncepti" class="px-2.5 py-1.5 rounded-lg text-[#d2e6ea] hover:bg-[#1e333c] whitespace-nowrap">Koncepti</a>
+        <a href="#tmz-pitanja" class="px-2.5 py-1.5 rounded-lg text-[#d2e6ea] hover:bg-[#1e333c] whitespace-nowrap">TMZ pitanja (20)</a>
+        <a href="#tablica" class="px-2.5 py-1.5 rounded-lg text-[#d2e6ea] hover:bg-[#1e333c] whitespace-nowrap">Tablica</a>
+        <a href="#kartice" class="px-2.5 py-1.5 rounded-lg text-[#d2e6ea] hover:bg-[#1e333c] whitespace-nowrap">Flashcards</a>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button onclick="resetEverything()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[#1e333c] border border-[#334e59] text-slate-200 hover:bg-[#2a4551] transition">Resetiraj sve</button>
+        <button id="themeBtn" onclick="toggleTheme()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[#0f7c8a] text-white hover:opacity-90 transition">Tamni prikaz</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-7">
+
+    <!-- HERO -->
+    <header class="card rounded-2xl p-6 sm:p-8 border-t-4 border-t-[#0f7c8a] shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-[#0f7c8a] dark:text-[#7dd3df] bg-[#e3f1f3] dark:bg-[#1c353d] px-3 py-1 rounded-full">
+          Osteologia capitis · Stranice 14–26
+        </span>
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100 dark:bg-amber-900/40 dark:text-amber-200 px-3 py-1 rounded-full">
+          + Word pregled jama, Fig. 8.16 / 8.17 &amp; TMZ (2025)
+        </span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+        Lubanja u cjelini, baze, spojevi (<span class="latin">ATM/TMZ</span>), šupljine i bočne jame
+      </h1>
+      <p class="text-sm sm:text-base muted max-w-4xl leading-relaxed">
+        Potpuni nastavak interaktivnog anatomskog atlasa strogo po redoslijedu PDF skripte (<strong>1.3.1 → 1.6.3</strong>): lubanjski krov, unutarnja i vanjska baza lubanje sa svim otvorima, šavovi i <strong>nadograđeni animirani simulator čeljusnog zgloba (<span class="latin">articulatio temporomandibularis</span>)</strong> usklađen s proširenim Word vodičem (bilaminarna zona, kut kondila ~160°, ligamenti, žvačni mišići, <span class="latin">punctum fixum</span>, inervacija, TMD i literatura [1]–[6]), šupljine viscerokranija, bočne jame lica, <strong>23 ispravljene greške i nijanse (Errata)</strong>, <strong>20 kompleksnih TMZ pitanja</strong>, potpuna tablica s <em>Active Recall</em> ispitnim modom i <strong>3D Flashcards</strong>.
+      </p>
+    </header>
+
+    <!-- SEKCIJA 0: ERRATA (23 STAVKE) -->
+    <section id="errata" class="card rounded-2xl p-5 sm:p-6 border-l-4 border-l-amber-500 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+          Sekcija 0: Ispravljene greške, tipfeleri, TA2 razlike i stručne nijanse — PDF, Word pregled jama &amp; TMZ (23 stavke)
+        </h2>
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">Verificirano prema TA2 &amp; literaturi</span>
+      </div>
+      <div id="errataGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs sm:text-sm"></div>
+    </section>
+
+    <!-- SEKCIJA 1: 8 INTERAKTIVNIH SVG PRIKAZA -->
+    <section id="prikazi" class="card rounded-2xl p-5 sm:p-7 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--border)] pb-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0f7c8a]">Sekcija 1 · Interaktivni SVG atlas</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">8 slojevitih prikaza (1.3.1 → 1.6.3 + animirani TMZ simulator)</h2>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="stepTab(-1)" class="px-3 py-1.5 rounded-lg text-xs font-bold surface hover:border-[#0f7c8a] transition">← Prethodni prikaz</button>
+          <button onclick="stepTab(1)" class="px-3 py-1.5 rounded-lg text-xs font-bold surface hover:border-[#0f7c8a] transition">Sljedeći prikaz →</button>
+        </div>
+      </div>
+
+      <!-- TAB NAVIGACIJA (8 TABOVA) -->
+      <div class="space-y-2 text-xs">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="font-bold uppercase tracking-wider muted w-24 shrink-0">Krov / Baze:</span>
+          <button data-tab="0" onclick="selectTab(0)" class="bone-tab px-2.5 py-1.5 rounded-lg font-bold bg-[#0f7c8a] text-white transition">1.3.1 Calvaria (krov)</button>
+          <button data-tab="1" onclick="selectTab(1)" class="bone-tab px-2.5 py-1.5 rounded-lg font-bold surface transition">1.3.2 Basis interna</button>
+          <button data-tab="2" onclick="selectTab(2)" class="bone-tab px-2.5 py-1.5 rounded-lg font-bold surface transition">1.3.3 Basis externa</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="font-bold uppercase tracking-wider muted w-24 shrink-0">Spojevi / TMZ:</span>
+          <button data-tab="3" onclick="selectTab(3)" class="bone-tab px-2.5 py-1.5 rounded-lg font-bold surface transition">1.4 Suturae &amp; ATM / TMZ (simulator)</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="font-bold uppercase tracking-wider muted w-24 shrink-0">Šupljine / Jame:</span>
+          <button data-tab="4" onclick="selectTab(4)" class="bone-tab px-2.5 py-1.5 rounded-lg font-bold surface transition">1.5.1 Orbita</button>
+          <button data-tab="5" onclick="selectTab(5)" class="bone-tab px-2.5 py-1.5 rounded-lg font-bold surface transition">1.5.2 Cavitas nasi</button>
+          <button data-tab="6" onclick="selectTab(6)" class="bone-tab px-2.5 py-1.5 rounded-lg font-bold surface transition">1.5.3 Cavitas oris</button>
+          <button data-tab="7" onclick="selectTab(7)" class="bone-tab px-2.5 py-1.5 rounded-lg font-bold surface transition">1.6 Bočne jame lica (3)</button>
+        </div>
+      </div>
+
+      <!-- KONTROLNA TRAKA -->
+      <div class="surface rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnLabels" onclick="toggleLabels()" class="px-3 py-1.5 rounded-lg font-bold card hover:border-[#0f7c8a] transition">Sakrij oznake (Ispitni mod)</button>
+          <button id="btnDeep" onclick="toggleDeep()" class="px-3 py-1.5 rounded-lg font-bold card hover:border-[#0f7c8a] transition">Sakrij dublje / žive strukture</button>
+          <button id="btnCat" onclick="toggleCatMode()" class="px-3 py-1.5 rounded-lg font-bold card hover:border-[#0f7c8a] transition">Bojaj po tipu dijela</button>
+          <button onclick="clearSelection()" class="px-3 py-1.5 rounded-lg font-bold card hover:border-[#0f7c8a] transition">Poništi odabir</button>
+        </div>
+        <div id="tabSpecialControls" class="flex flex-wrap items-center gap-1.5"></div>
+      </div>
+
+      <!-- LEGENDA PO TIPU DIJELA -->
+      <div id="catLegend" class="hidden flex-wrap items-center gap-3 text-xs font-semibold px-3.5 py-2 rounded-xl surface">
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#d6c9a5] border border-[#6e5f3e]"></span> Kost / ploča</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#93c5fd] border border-[#1e40af]"></span> Nastavak / greben / linija</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#fca5a5] border border-[#991b1b]"></span> Otvor / kanal / pukotina</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#5eead4] border border-[#0f766e]"></span> Sinus / komora / šupljina</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#c4b5fd] border border-[#5b21b6]"></span> Zglob / šav / sveza</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#fdba74] border border-[#9a3412]"></span> Mišić / hvatište / zona</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#fde68a] border border-[#b45309]"></span> Jama / polje</span>
+      </div>
+
+      <!-- GLAVNI PRIKAZ: SVG + STICKY INFO PANEL -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+        <div class="lg:col-span-2 svg-box rounded-2xl p-3 svg-scroll">
+          <div id="svgStage" class="w-full min-w-[600px]"></div>
+        </div>
+
+        <aside id="infoPanel" class="surface border-l-4 border-l-[#0f7c8a] rounded-2xl p-5 space-y-3 lg:sticky lg:top-20">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="infoBone" class="text-xs font-bold uppercase tracking-wider text-[#0f7c8a]">Odaberi strukturu</span>
+            <span id="infoCat" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#e3f1f3] dark:bg-[#1c353d] text-[#0a5560] dark:text-[#bfe6eb]">Atlas</span>
+          </div>
+          <div>
+            <h3 id="infoHr" class="text-lg font-extrabold leading-snug">Klikni na dio na slici</h3>
+            <div id="infoLat" class="text-sm latin text-[#0f7c8a] mt-0.5">Cranium (1.3.1 → 1.6.3)</div>
+          </div>
+          <div class="text-xs sm:text-sm space-y-2 pt-2 border-t border-[var(--border)]">
+            <div><strong class="text-[#0f7c8a]">Položaj / Granice:</strong> <span id="infoPos" class="muted">Odaberi bilo koji dio na SVG prikazu ili klikni chip-gumb ispod slike.</span></div>
+            <div><strong class="text-[#16a34a] dark:text-emerald-400">Opis / Građa:</strong> <span id="infoDesc" class="muted">—</span></div>
+            <div><strong class="text-[#b86e00] dark:text-amber-300">Prolazi / Komunikacije / Funkcija:</strong> <span id="infoRel" class="muted">—</span></div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- CHIP-POPIS SVIH DIJELOVA U AKTIVNOM SVG-u -->
+      <div class="surface rounded-2xl p-4 space-y-2.5">
+        <div class="text-xs font-bold uppercase tracking-wider muted">
+          Brzi odabir svih dijelova na ovom prikazu (<span id="chipCount">0/0</span>)
+        </div>
+        <div id="chipContainer" class="flex flex-wrap gap-1.5"></div>
+      </div>
+    </section>
+
+    <!-- SEKCIJA 2: KLJUČNI KONCEPTI, OTVORI, MASTER TMZ 1.4.2, PRAVILA I LITERATURA -->
+    <section id="koncepti" class="card rounded-2xl p-6 sm:p-8 shadow-sm space-y-7">
+      <div class="border-b border-[var(--border)] pb-3">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#0f7c8a]">Sekcija 2 · Sinteza gradiva str. 14–26 &amp; Word 002</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Ključni koncepti, otvori baza lubanje, prošireni TMZ vodič i pravila pamćenja</h2>
+      </div>
+
+      <!-- 3 SAŽETNE KARTICE -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+        <div class="surface rounded-xl p-4 border-l-4 border-l-[#0f7c8a] space-y-1.5">
+          <h3 class="font-bold uppercase tracking-wide text-[#0f7c8a]">1.3 Krov &amp; baze lubanje</h3>
+          <p class="muted leading-relaxed">
+            <strong>Calvaria:</strong> <span class="latin">lamina externa</span>, spužvasta <span class="latin">diploe</span> i tanka krhka <span class="latin">lamina interna</span>.
+            <strong>Unutarnja baza:</strong> 3 stepenasto spuštene jame (<span class="latin">anterior, media, posterior</span>).
+            <strong>Vanjska baza:</strong> prednje, srednje i stražnje polje.
+          </p>
+        </div>
+        <div class="surface rounded-xl p-4 border-l-4 border-l-[#2563eb] space-y-1.5">
+          <h3 class="font-bold uppercase tracking-wide text-[#2563eb] dark:text-sky-400">1.5 Šupljine viscerokranija</h3>
+          <p class="muted leading-relaxed">
+            <strong>Orbita</strong> (4 stijenke; medijalna = <span class="latin">proc. frontalis maxillae + lacrimale + lamina orbitalis ethmoidalis + sphenoidale</span>),
+            <strong>Cavitas nasi</strong> (3 školjke i 3 hodnika) i
+            <strong>Cavitas oris</strong> (<span class="latin">palatum durum</span> 2/3+1/3 i mišićno dno <span class="latin">m. mylohyoideus</span>).
+          </p>
+        </div>
+        <div class="surface rounded-xl p-4 border-l-4 border-l-[#16a34a] space-y-1.5">
+          <h3 class="font-bold uppercase tracking-wide text-[#16a34a] dark:text-emerald-400">1.6 Bočne jame lica</h3>
+          <p class="muted leading-relaxed">
+            Povezani prostori s lateralne strane lica: <strong><span class="latin">fossa temporalis</span></strong> (iznad jagodičnog luka), <strong><span class="latin">fossa infratemporalis</span></strong> (V3, <span class="latin">a. maxillaris</span>, pterigoidni mišići) i središnja raskrsnica <strong><span class="latin">fossa pterygopalatina</span></strong> (V2, 5 izlaza!).
+          </p>
+        </div>
+      </div>
+
+      <!-- TABLICA GLAVNIH OTVORA BAZA LUBANJE -->
+      <div class="space-y-2.5">
+        <h3 class="text-base font-extrabold flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-[#0f7c8a]"></span>
+          Pregled ključnih otvora unutarnje i vanjske baze lubanje (verificirano prema TA2)
+        </h3>
+        <div class="overflow-x-auto border border-[var(--border)] rounded-xl">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse">
+            <thead class="bg-[#e3f1f3] dark:bg-[#1c353d] text-[#0a5560] dark:text-[#bfe6eb] uppercase text-xs">
+              <tr><th class="p-3">Otvor / kanal</th><th class="p-3">Jama / polje</th><th class="p-3">Sadržaj / prolazi</th></tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr>
+                <td class="p-3 latin">Foramina cribrosa</td>
+                <td class="p-3 muted">Prednja lubanjska jama</td>
+                <td class="p-3 muted"><span class="latin">Nn. olfactorii</span> (I) → <span class="latin">bulbus olfactorius</span>.</td>
+              </tr>
+              <tr>
+                <td class="p-3 latin">Canalis opticus</td>
+                <td class="p-3 muted">Prednja / srednja (ala minor)</td>
+                <td class="p-3 muted"><span class="latin">N. opticus</span> (II), <span class="latin">a. ophthalmica</span>.</td>
+              </tr>
+              <tr>
+                <td class="p-3 latin">Fissura orbitalis superior</td>
+                <td class="p-3 muted">Srednja jama → Orbita</td>
+                <td class="p-3 muted"><strong>III, IV, V1</strong> (<span class="latin">frontalis, lacrimalis, nasociliaris</span>), <strong>VI</strong>, <span class="latin">v. ophthalmica sup.</span></td>
+              </tr>
+              <tr>
+                <td class="p-3 latin">Foramen rotundum</td>
+                <td class="p-3 muted">Srednja jama → <span class="latin">F. pterygopalatina</span></td>
+                <td class="p-3 muted"><strong>V2</strong> (<span class="latin">n. maxillaris</span>).</td>
+              </tr>
+              <tr>
+                <td class="p-3 latin">Foramen ovale / spinosum</td>
+                <td class="p-3 muted">Srednja jama → <span class="latin">F. infratemporalis</span></td>
+                <td class="p-3 muted"><span class="latin">Ovale</span>: <strong>V3</strong> (<span class="latin">n. mandibularis</span>), <span class="latin">a. meningea accessoria</span>, <span class="latin">n. petrosus minor</span>. <span class="latin">Spinosum</span>: <span class="latin">a./v. meningea media</span>, <span class="latin">r. meningeus V3</span>.</td>
+              </tr>
+              <tr>
+                <td class="p-3 latin">Foramen lacerum / Fissura sphenopetrosa</td>
+                <td class="p-3 muted">Vanjska baza (ispunjeno hrskavicom!)</td>
+                <td class="p-3 muted"><span class="latin">N. petrosus major</span> (VII) i <span class="latin">profundus</span> (simpatikus) iznad otvora (<span class="latin">n. petrosus minor</span> uz <span class="latin">fissura sphenopetrosa</span>). <span class="latin">A. carotis interna</span> prelazi <em>iznad</em> njega.</td>
+              </tr>
+              <tr>
+                <td class="p-3 latin">Canalis caroticus</td>
+                <td class="p-3 muted">Vanjska baza → vrh piramide</td>
+                <td class="p-3 muted"><span class="latin">A. carotis interna</span> i simpatički splet.</td>
+              </tr>
+              <tr>
+                <td class="p-3 latin">Porus acusticus internus</td>
+                <td class="p-3 muted">Stražnja jama (stražnja ploha piramide)</td>
+                <td class="p-3 muted"><strong>VII</strong> (<span class="latin">n. facialis</span>), <strong>VIII</strong> (<span class="latin">n. vestibulocochlearis</span>), <span class="latin">a./v. labyrinthi</span>.</td>
+              </tr>
+              <tr>
+                <td class="p-3 latin">Foramen stylomastoideum</td>
+                <td class="p-3 muted">Vanjska baza (između proc. styl. i mast.)</td>
+                <td class="p-3 muted">Izlaz motornog stabla <strong>VII</strong> (<span class="latin">n. facialis</span>), <span class="latin">a. stylomastoidea</span>.</td>
+              </tr>
+              <tr>
+                <td class="p-3 latin">Foramen jugulare</td>
+                <td class="p-3 muted">Vanjska baza / vrat</td>
+                <td class="p-3 muted">Anteromedijalno: <strong><span class="latin">sinus petrosus inf.</span></strong>; središnji dio: <strong>IX, X, XI</strong> (u starijim skriptama IX sprijeda, X i XI straga); posterolateralno: <strong><span class="latin">v. jugularis interna</span></strong> (<span class="latin">sinus sigmoideus</span>), <span class="latin">a. meningea posterior</span>.</td>
+              </tr>
+              <tr>
+                <td class="p-3 latin">Canalis n. hypoglossi</td>
+                <td class="p-3 muted">Stražnja jama (iznad kondila)</td>
+                <td class="p-3 muted"><strong>XII</strong> (<span class="latin">n. hypoglossus</span>).</td>
+              </tr>
+              <tr>
+                <td class="p-3 latin">Foramen magnum</td>
+                <td class="p-3 muted">Granica srednjeg i stražnjeg polja</td>
+                <td class="p-3 muted"><span class="latin">Medulla oblongata/spinalis</span>, <span class="latin">aa. vertebrales</span>, spinalni korijeni <strong>XI</strong>, moždane ovojnice.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 1.4.2 ATM / TMZ PROŠIRENI MASTER BLOK (USKLAĐENO S WORD 002) -->
+      <div class="space-y-5 pt-2 border-t border-[var(--border)]">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#5b21b6]"></span>
+            1.4.2. Temporomandibularni zglob (<span class="latin">ATM / TMZ</span>) — građa, ligamenti, mišići i biomehanika
+          </h3>
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#ede9fe] dark:bg-[#2d234a] text-[#4c1d95] dark:text-[#ddd6fe]">Usklađeno s Word 002 &amp; referencama [1]–[6]</span>
+        </div>
+
+        <!-- Opća građa, kondilarne osi, diskus i bilaminarna zona -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div class="surface rounded-xl p-4 border-l-4 border-l-[#5b21b6] space-y-1.5">
+            <h4 class="font-extrabold text-[#5b21b6] dark:text-[#c4b5fd] uppercase tracking-wide">Opća građa i hrskavica</h4>
+            <p class="muted leading-relaxed">
+              Parni, funkcionalno objedinjeni zglob (<strong>desni + lijevi sljepoočni dio + jedna mandibula</strong>) — precizno: <strong>jedini pokretni zglob donje čeljusti</strong> (slušne koščice također imaju male sinovijalne zglobove!). Zglobne plohe prekriva <strong>vlaknasta hrskavica (<span class="latin">fibrocartilago</span>)</strong>, a ne hijalina. [1,2]
+            </p>
+            <p class="muted leading-relaxed">
+              <strong>Preoblikovanje:</strong> dob, rast, denticija i žvačno opterećenje mijenjaju oblik <span class="latin">fossa mandibularis</span> i <span class="latin">tuberculum articulare</span> (kod djece i dugotrajne bezubosti kvržica može biti niža — tendencija, ne apsolutno pravilo). [1,5]
+            </p>
+          </div>
+          <div class="surface rounded-xl p-4 border-l-4 border-l-[#0f7c8a] space-y-1.5">
+            <h4 class="font-extrabold text-[#0f7c8a] uppercase tracking-wide">Orijentacija kondila (~160°) &amp; mirovanje</h4>
+            <p class="muted leading-relaxed">
+              <span class="latin">Condylus mandibulae</span> ovalno-elipsoidnog je oblika; uzdužna os ide <strong>naprijed-lateralno → natrag-medijalno</strong>. Produžene osi obaju kondila približno se sastaju <strong>ispred <span class="latin">foramen magnum</span></strong> pod kutom od <strong>~160°</strong>.
+            </p>
+            <p class="muted leading-relaxed">
+              <strong>Položaj mirovanja:</strong> mandibula opuštena, mali slobodni međuzubni prostor (zubi obično bez kontakta), kondil u <span class="latin">fossa mandibularis</span>. U uobičajenom zagrizu prisutan je blagi <span class="latin">overjet</span>, ali u mirovanju donji zubi ne moraju stalno biti strogo „iza“ gornjih u cijelom luku.
+            </p>
+          </div>
+          <div class="surface rounded-xl p-4 border-l-4 border-l-rose-500 space-y-1.5">
+            <h4 class="font-extrabold text-rose-700 dark:text-rose-300 uppercase tracking-wide"><span class="latin">Discus</span> &amp; bilaminarna zona</h4>
+            <p class="muted leading-relaxed">
+              Bikonkavna fibrohrskavična pločica (<strong>prednja traka</strong>, tanka <strong>avaskularna/aneuralna srednja zona</strong>, <strong>stražnja traka</strong>). Kolateralnim (diskalnim) ligamentima vezan je za polove kondila i dijeli šupljinu na <strong>2 komore koje normalno ne komuniciraju</strong>. [1,2]
+            </p>
+            <p class="muted leading-relaxed">
+              <strong>Retroartikularno tkivo (bilaminarna zona):</strong> gornja fibroelastična lamina (→ sljepoočna kost/<span class="latin">pars tympanica</span>), donja čvršća kolagena lamina (→ stražnja strana vrata kondila), između njih rahlo tkivo s <strong>venskim spletom</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tablica ligamenata -->
+        <div class="space-y-2">
+          <h4 class="font-extrabold text-sm flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#4338ca]"></span>
+            Čahura, glavni i pomoćni ligamenti TMZ-a (razlika u odnosu na <span class="latin">raphe pterygomandibularis</span>)
+          </h4>
+          <div class="overflow-x-auto border border-[var(--border)] rounded-xl">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse">
+              <thead class="bg-[#e0e7ff] dark:bg-[#1e2547] text-[#312e81] dark:text-[#c7d2fe] uppercase text-xs">
+                <tr><th class="p-3">Sveza / struktura</th><th class="p-3">Polazište (gornji pripoj)</th><th class="p-3">Hvatište (donji pripoj)</th><th class="p-3">Uloga i napomena</th></tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--border)]">
+                <tr>
+                  <td class="p-3 font-bold latin">Lig. laterale<br><span class="text-[11px] font-normal muted">(klasični: lig. temporomandibulare lat.)</span></td>
+                  <td class="p-3 muted"><span class="latin">Tuberculum articulare</span> i korijen <span class="latin">arcus / proc. zygomaticus</span></td>
+                  <td class="p-3 muted">Lateralna strana vrata <span class="latin">condylus mandibulae</span></td>
+                  <td class="p-3 muted">Površinska kosija vlakna ograničavaju otvaranje i prednji pomak; dublja vodoravna stražnji i lateralni. <strong>Studija 2025. [4]:</strong> zasebnost nije nađena u svim preparatima (kontinuitet fascije masetera/temporalisa sa čahurom).</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold latin">Lig. stylomandibulare</td>
+                  <td class="p-3 muted"><span class="latin">Processus styloideus ossis temporalis</span></td>
+                  <td class="p-3 muted">Stražnji rub <span class="latin">ramus</span> i <span class="latin">angulus mandibulae</span></td>
+                  <td class="p-3 muted">Zadebljanje duboke vratne/parotidne fascije; napinje se i ograničava pretjeranu <strong>protruziju</strong>.</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold latin">Lig. sphenomandibulare</td>
+                  <td class="p-3 muted"><span class="latin">Spina ossis sphenoidalis</span></td>
+                  <td class="p-3 muted"><span class="latin">Lingula mandibulae</span> (medijalno uz <span class="latin">for. mandibulae</span>)</td>
+                  <td class="p-3 muted">Pasivna potpora i ograničavanje pretjeranih pomaka; u bliskom odnosu s neurovaskularnim strukturama infratemporalne regije (nije njihova izravna „zaštita“).</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold latin">Raphe pterygomandibularis<br><span class="text-[11px] font-normal text-amber-700 dark:text-amber-300">(NIJE čahurni ligament TMZ-a!)</span></td>
+                  <td class="p-3 muted"><span class="latin">Hamulus pterygoideus</span></td>
+                  <td class="p-3 muted">Stražnji kraj <span class="latin">linea mylohyoidea</span> / retromolarno područje</td>
+                  <td class="p-3 muted">Granica između <strong><span class="latin">m. buccinator</span></strong> (sprijeda) i <strong><span class="latin">m. constrictor pharyngis sup.</span></strong> (straga).</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold latin">Lig. hyomandibulare<br><span class="text-[11px] font-normal muted">(varijantna struktura [6])</span></td>
+                  <td class="p-3 muted"><span class="latin">Angulus mandibulae</span></td>
+                  <td class="p-3 muted">Mali rog <span class="latin">os hyoideum</span></td>
+                  <td class="p-3 muted">Rijetka/varijabilna fibrozna sveza — <strong>nije</strong> osnovni standardni ligament TMZ-a; razlikovati od <span class="latin">lig. stylomandibulare</span> i <span class="latin">lig. stylohyoideum</span>!</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs muted">
+            <strong>Zglobna čahura (<span class="latin">capsula articularis</span>):</strong> tanka i labavija (veliki opseg pokreta); gore uz rub zglobnih ploha sljepoočne kosti, dolje na vratu kondila; iznutra obložena sinovijalnom membranom.
+          </p>
+        </div>
+
+        <!-- Topografski odnosi, Inervacija, TMD -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div class="surface rounded-xl p-4 border-l-4 border-l-teal-600 space-y-1">
+            <h4 class="font-extrabold text-teal-700 dark:text-teal-300 uppercase tracking-wide">5.1. Topografski odnosi TMZ-a</h4>
+            <ul class="muted list-disc list-inside space-y-1 leading-relaxed">
+              <li><strong>Straga:</strong> <span class="latin">meatus acusticus externus</span> (<span class="latin">pars tympanica</span>) — blizina objašnjava prenesenu bol u uho!</li>
+              <li><strong>Iznad:</strong> <span class="latin">fossa cranii media</span> (tanka koštana ploča).</li>
+              <li><strong>Posterolateralno:</strong> <span class="latin">glandula parotidea</span>, <span class="latin">a./v. temporalis superficiales</span>, <span class="latin">n. auriculotemporalis</span>.</li>
+              <li><strong>Medijalno:</strong> <span class="latin">fossa infratemporalis</span> (<span class="latin">a. maxillaris</span>, grane <strong>V3</strong>).</li>
+            </ul>
+          </div>
+          <div class="surface rounded-xl p-4 border-l-4 border-l-sky-600 space-y-1">
+            <h4 class="font-extrabold text-sky-700 dark:text-sky-300 uppercase tracking-wide">Inervacija &amp; krvna opskrba</h4>
+            <p class="muted leading-relaxed"><strong>Osjetna inervacija čahure:</strong> prvenstveno <strong><span class="latin">n. auriculotemporalis</span> (V3)</strong>; dodatno <span class="latin">n. massetericus</span> i <span class="latin">nn. temporales profundi</span>.</p>
+            <p class="muted leading-relaxed"><strong>Motorna inervacija žvačnih mišića:</strong> sva 4 glavna mišića inervira <strong><span class="latin">n. mandibularis</span> (V3)</strong> — jedina motorna grana trigeminusa!</p>
+            <p class="muted leading-relaxed"><strong>Arterije:</strong> <span class="latin">a. temporalis superficialis</span>, <span class="latin">a. maxillaris</span> (obje iz <span class="latin">a. carotis externa</span>) + <span class="latin">a. masseterica</span>.</p>
+          </div>
+          <div class="surface rounded-xl p-4 border-l-4 border-l-amber-600 space-y-1">
+            <h4 class="font-extrabold text-amber-700 dark:text-amber-300 uppercase tracking-wide">Klinika: TMD &amp; diskus</h4>
+            <p class="muted leading-relaxed"><strong>Pomak diskusa s repozicijom:</strong> očituje se <strong>klikom</strong> pri otvaranju ili zatvaranju usta.</p>
+            <p class="muted leading-relaxed"><strong>Pomak diskusa bez repozicije:</strong> ograničenje otvaranja usta (<strong>„zaglavljivanje“</strong>).</p>
+            <p class="muted leading-relaxed">Sam zvuk (klik) ne znači automatski teško oštećenje; procjena gleda bol, opseg pokreta i funkciju. [1,3]</p>
+          </div>
+        </div>
+
+        <!-- 4 glavna žvačna mišića + pomoćni / punctum fixum -->
+        <div class="space-y-2.5">
+          <h4 class="font-extrabold text-sm flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
+            7. Mišići koji pokreću mandibulu (sva 4 glavna žvačna: motorna inervacija V3) + <span class="latin">punctum fixum</span>
+          </h4>
+          <div class="overflow-x-auto border border-[var(--border)] rounded-xl">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse">
+              <thead class="bg-[#ffedd5] dark:bg-[#3f2614] text-[#9a3412] dark:text-[#fed7aa] uppercase text-xs">
+                <tr><th class="p-3">Mišić</th><th class="p-3">Polazište</th><th class="p-3">Hvatište</th><th class="p-3">Smjer vlakana &amp; djelovanje</th></tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--border)]">
+                <tr>
+                  <td class="p-3 font-bold latin">M. masseter</td>
+                  <td class="p-3 muted"><span class="latin">Arcus zygomaticus</span> (površinski sprijeda, duboki straga)</td>
+                  <td class="p-3 muted">Vanjska strana <span class="latin">ramus</span> &amp; <span class="latin">angulus</span> (<span class="latin">tuberositas masseterica</span>)</td>
+                  <td class="p-3 muted"><strong>Elevacija</strong>; površinska kosa vlakna (dolje-natrag) pomažu protruziji; duboka okomita stabiliziraju kondil / kontrola retruzije. Vanjski dio „omče“.</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold latin">M. temporalis</td>
+                  <td class="p-3 muted"><span class="latin">Fossa temporalis</span> i duboka strana temporalne fascije</td>
+                  <td class="p-3 muted"><span class="latin">Apex</span> i med. ploha <span class="latin">proc. coronoideus</span> + prednji rub <span class="latin">ramus</span></td>
+                  <td class="p-3 muted">Prednja/srednja okomita: <strong>elevacija</strong>; stražnja gotovo vodoravna: <strong>retruzija</strong>!</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold latin">M. pterygoideus medialis</td>
+                  <td class="p-3 muted">Duboka glava: med. ploha <span class="latin">lam. lat.</span> &amp; <span class="latin">fossa pterygoidea</span>; površinska: <span class="latin">tuber maxillae</span> &amp; <span class="latin">proc. pyramidalis</span></td>
+                  <td class="p-3 muted">Unutarnja strana <span class="latin">ramus</span> &amp; <span class="latin">angulus</span> (<span class="latin">tuberositas pterygoidea</span>)</td>
+                  <td class="p-3 muted">Unutarnji dio „mišićne omče“ s maseterom! Obostrano: <strong>elevacija</strong> + pomoć protruziji. Jednostrano: pomak na suprotnu stranu (mljevenje).</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold latin">M. pterygoideus lateralis</td>
+                  <td class="p-3 muted"><strong>Gornja glava:</strong> infratemp. ploha &amp; <span class="latin">crista infratemporalis (ala major)</span>.<br><strong>Donja glava:</strong> lat. ploha <span class="latin">lam. lat. proc. pterygoidei</span>.</td>
+                  <td class="p-3 muted"><strong>Gornja:</strong> prednji dio čahure i <strong>diskusa</strong> (dio na vrat kondila).<br><strong>Donja:</strong> <span class="latin">fovea pterygoidea</span> vrata kondila.</td>
+                  <td class="p-3 muted">Obostrano (osobito donja): <strong>protruzija</strong> i pomoć otvaranju. Jednostrano: brada na suprotnu stranu. Gornja: kontrola diskusa pri zatvaranju i stabilizacija (uz EMG varijacije!). [1,2]</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="surface rounded-xl p-3.5 space-y-1.5">
+              <strong class="block text-[#0f7c8a]">Pomoćni mišići (suprahioidni vs. infrahioidni)</strong>
+              <p class="muted leading-relaxed">
+                <strong><span class="latin">M. digastricus</span></strong> (<span class="latin">fossa digastrica</span> + <span class="latin">incisura mastoidea</span>, međutetiva uz hioid), <strong><span class="latin">m. mylohyoideus</span></strong> (<span class="latin">linea mylohyoidea</span> → <span class="latin">raphe</span>/hioid), <strong><span class="latin">m. geniohyoideus</span></strong> (<strong><span class="latin">spina mentalis inferior</span></strong> → hioid; <em>superior</em> je za <span class="latin">m. genioglossus</span>!).
+              </p>
+              <p class="muted leading-relaxed">
+                <strong>Infrahioidni stabilizatori:</strong> <span class="latin">m. sternohyoideus, omohyoideus, sternothyroideus, thyrohyoideus</span> — ne hvataju se za mandibulu, nego stabiliziraju/fino namještaju hioid.
+              </p>
+            </div>
+            <div class="surface rounded-xl p-3.5 space-y-1.5">
+              <strong class="block text-[#16a34a] dark:text-emerald-400">Uloga <span class="latin">punctum fixum</span> (otvaranje vs. gutanje)</strong>
+              <ul class="muted list-disc list-inside space-y-1 leading-relaxed">
+                <li><strong>Depresija mandibule:</strong> <span class="latin">os hyoideum</span> stabiliziraju infrahioidni mišići → suprahioidni povlače mandibulu prema dolje!</li>
+                <li><strong>Gutanje:</strong> mandibula je relativno stabilna → suprahioidni aktivno <strong>podižu i pomiču hioid i grkljan</strong>, a infrahioidni kontroliraju njihovo gibanje i povratak (hioid nije pasivno „zaključan“!).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Biomehanika svih kretnji -->
+        <div class="overflow-x-auto border border-[var(--border)] rounded-xl">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse">
+            <thead class="bg-[#ede9fe] dark:bg-[#2d234a] text-[#4c1d95] dark:text-[#ddd6fe] uppercase text-xs">
+              <tr>
+                <th class="p-3">Kretnja</th>
+                <th class="p-3">Pretežita komora / mehanika</th>
+                <th class="p-3">Mišići koji ponajprije djeluju</th>
+                <th class="p-3">Što smanjuje aktivnost (ne znači uvijek potpunu tišinu!)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr>
+                <td class="p-3 font-bold">Depresija (mala / govor)</td>
+                <td class="p-3 muted">Pretežito <strong>donja</strong> (diskomandibularna): rotacija kondila u odnosu na diskus.</td>
+                <td class="p-3 muted">Gravitacija + blago suprahioidni (<span class="latin">digastricus, mylohyoideus, geniohyoideus</span> uz stabiliziran hioid).</td>
+                <td class="p-3 muted">Smanjuje se tonus elevatora (<span class="latin">masseter, temporalis, pterygoideus medialis</span>).</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold">Depresija (velika / zijevanje)</td>
+                <td class="p-3 muted"><strong>Obje komore</strong> (djelomično preklapanje): prvo rotacija u donjoj → zatim <strong>translacija diskusa + kondila</strong> naprijed i dolje niz <span class="latin">tuberculum / eminentia articularis</span>.</td>
+                <td class="p-3 muted">Suprahioidni + <strong>donja glava <span class="latin">m. pterygoideus lateralis</span></strong> + gravitacija.</td>
+                <td class="p-3 muted">Smanjuju se elevatori. U pojednostavljenom modelu (Physiopedia) gornja glava <span class="latin">pterygoideus lat.</span> smanjuje aktivnost, ali uz EMG varijacije ne mora biti potpuno neaktivna! [1,2]</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold">Elevacija (zatvaranje usta)</td>
+                <td class="p-3 muted"><strong>Obje komore</strong> (obrnuto): klizanje natrag-gore u gornjoj → završna rotacija u donjoj.</td>
+                <td class="p-3 muted"><span class="latin">M. masseter</span>, prednja/srednja vlakna <span class="latin">m. temporalis</span>, <span class="latin">m. pterygoideus medialis</span>; <strong>gornja glava <span class="latin">pterygoideus lat.</span></strong> kontrolira diskus!</td>
+                <td class="p-3 muted">Suprahioidni mišići koji su pomagali otvaranju smanjuju aktivnost (zatvaranje je aktivno!).</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold">Protruzija / Retruzija</td>
+                <td class="p-3 muted">Pretežito <strong>gornja</strong> (diskotemporalna): translacija naprijed-dolje (protruzija) ili natrag-gore (retruzija) uz malu rotaciju (mali razmak zubi smanjuje sudaranje).</td>
+                <td class="p-3 muted"><strong>Protr.:</strong> obostrano <span class="latin">m. pterygoideus lat.</span> (+ <span class="latin">med.</span> / površinski <span class="latin">masseter</span>).<br><strong>Retr.:</strong> stražnja vlakna <span class="latin">m. temporalis</span> (duboki <span class="latin">masseter</span> stabilizira).</td>
+                <td class="p-3 muted"><strong>Protr.:</strong> smanjuju se stražnja vlakna <span class="latin">temporalis</span>.<br><strong>Retr.:</strong> smanjuje se protruzijski učinak <span class="latin">pterygoideus lateralis</span>.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold">Didukcija (primjer: <strong>udesno</strong>)</td>
+                <td class="p-3 muted"><strong>Asimetrično!</strong> <em>Lijevi TMZ</em> (<strong>balansirajuća / ne-radna</strong>): translacija naprijed, dolje i <strong>medijalno</strong> u gornjoj komori (kontakt zubi ovisi o okluziji — nije apsolutno nemoguć!). <em>Desni TMZ</em> (<strong>radna / žvačna</strong>): rotacija oko <strong>vertikalne osi</strong> u donjoj komori (+ mogući mali <strong>Bennettov pomak</strong>).</td>
+                <td class="p-3 muted"><strong>Lijeva (balansirajuća):</strong> <span class="latin">m. pterygoideus lateralis</span> (osobito donja) i <span class="latin">medialis</span>.<br><strong>Desna (radna):</strong> vlakna <span class="latin">m. temporalis</span> i <span class="latin">m. masseter</span> kontroliraju rotaciju i stabilnost.</td>
+                <td class="p-3 muted">Mišići koji vuku ulijevo smanjuju učinak (aktivnost se ipak precizno dozira obostrano). Kod pomaka <strong>ulijevo</strong> uloge strana se zrcalno zamjenjuju!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs muted">
+          <strong>Važna napomena o <span class="latin">pars tympanica</span>:</strong> stražnji dio <span class="latin">fossa mandibularis</span> iza <span class="latin">fissura petrotympanica</span> nije zglobna površina (nema fibrohrskavice). Iako se u pojedinim nastavnim bilješkama ističe uz rotaciju pri didukciji, asimetrija pokreta proizlazi iz zajedničke mehanike dvaju zglobova, a ne iz posebnog udubljenja stražnjeg zida jame.
+        </p>
+      </div>
+
+      <!-- 6 MEMORIJSKIH PRAVILA -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm pt-2">
+        <div class="surface rounded-xl p-3.5"><strong>1. „ROS“ za trigeminus (V):</strong> <strong>R</strong>otundum = V2 (<span class="latin">maxillaris</span>), <strong>O</strong>vale = V3 (<span class="latin">mandibularis</span>), <strong>S</strong>pinosum = <span class="latin">a. meningea media</span>!</div>
+        <div class="surface rounded-xl p-3.5"><strong>2. <span class="latin">Foramen lacerum</span> zamka:</strong> u živih je <em>zatvoren hrskavicom</em>! <span class="latin">A. carotis interna</span> ulazi kroz <span class="latin">canalis caroticus</span> i ide <em>iznad</em> njega.</div>
+        <div class="surface rounded-xl p-3.5"><strong>3. ATM komore:</strong> <strong>D</strong>onja (<strong>D</strong>iskomandibularna) = pretežito <strong>R</strong>otacija; <strong>G</strong>ornja (diskotemporalna) = pretežito klizanje (<strong>G</strong>lide / translacija)!</div>
+        <div class="surface rounded-xl p-3.5"><strong>4. Didukcija:</strong> Na <strong>radnoj (žvačnoj) strani</strong> = rotacija oko vert. osi (donja komora, mogući Bennettov pomak); na <strong>balansirajućoj</strong> = naprijed-dolje-medijalno (gornja komora)!</div>
+        <div class="surface rounded-xl p-3.5"><strong>5. Nosni hodnici (S-M-I):</strong> Gornji (<strong>S</strong>) ← stražnji etmoid; Srednji (<strong>M</strong>) ← <strong>M</strong>aksilarni + <strong>F</strong>rontalni + prednji etmoid; Donji (<strong>I</strong>) ← <strong>suze</strong> (<span class="latin">canalis nasolacrimalis</span>).</div>
+        <div class="surface rounded-xl p-3.5"><strong>6. <span class="latin">Fossa pterygopalatina</span> (5 izlaza):</strong> Gore → orbita; straga → srednja lubanjska jama (<span class="latin">rotundum</span>); medijalno → nos; dolje → usta; lateralno → <span class="latin">infratemporalis</span>!</div>
+      </div>
+
+      <!-- LITERATURA I IZVORI IZ WORD 002 -->
+      <div class="surface rounded-xl p-4 space-y-2 text-xs">
+        <div class="font-extrabold uppercase tracking-wider text-[#0f7c8a]">Literatura i provjereni izvori (TMZ dopuna [1]–[6])</div>
+        <ol class="list-decimal list-inside space-y-1 muted leading-relaxed">
+          <li>Bordoni B, Brizuela M. <em>Anatomy, Head and Neck, Temporomandibular Joint.</em> StatPearls (updated 2025 Sep 8). <a href="https://www.ncbi.nlm.nih.gov/books/NBK538486/" target="_blank" rel="noopener noreferrer" class="text-[#0f7c8a] underline hover:opacity-80">NBK538486</a></li>
+          <li>Bag AK et al. <em>Imaging of the temporomandibular joint: An update.</em> World J Radiol. 2014;6(8):567–582.</li>
+          <li>Bell J. <em>Physiology and Biomechanics of the Temporomandibular Joint.</em> <a href="https://www.physio-pedia.com/Physiology_and_Biomechanics_of_the_Temporomandibular_Joint" target="_blank" rel="noopener noreferrer" class="text-[#0f7c8a] underline hover:opacity-80">Physiopedia</a> · <a href="https://www.youtube.com/watch?v=mB468Jh9aAY" target="_blank" rel="noopener noreferrer" class="text-[#0f7c8a] underline hover:opacity-80">Video prikaz (YouTube)</a></li>
+          <li>Fukino K et al. <em>Anatomical examination of the relationship between the temporomandibular joint capsule and lateral ligament: a cadaveric study.</em> Int J Oral Maxillofac Surg. 2025;54(10):970–974.</li>
+          <li>Zheng H et al. <em>Influence of edentulism on the structure and function of temporomandibular joint.</em> Heliyon. 2023;9(10):e20307.</li>
+          <li>Neill M, Nation H. <em>Novel Finding: Hyo-mandibular Ligament—A Cadaveric Study.</em> National Journal of Clinical Anatomy. 2023;12(3):131–133.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- SEKCIJA 2B: 20 KOMPLEKSNIH PITANJA ZA PROVJERU ZNANJA (TMZ) -->
+    <section id="tmz-pitanja" class="card rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#5b21b6] dark:text-[#c4b5fd]">Sekcija 2B · Aktivna provjera (Word 002)</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">20 kompleksnih pitanja za provjeru razumijevanja (TMZ)</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="toggleAllTmzQa(true)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0f7c8a] text-white hover:opacity-90 transition">Otkrij sve odgovore</button>
+          <button onclick="toggleAllTmzQa(false)" class="px-3 py-1.5 rounded-lg text-xs font-bold surface hover:border-[#0f7c8a] transition">Sakrij sve odgovore</button>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2 items-center">
+        <input id="tmzQaSearch" type="search" oninput="renderTmzQuestions()" placeholder="Filtriraj pitanja (npr. diskus, Bennett, didukcija, hrskavica, 160°...)" class="flex-1 min-w-[220px] px-4 py-2 rounded-xl text-xs sm:text-sm card focus:outline-none focus:ring-2 focus:ring-[#0f7c8a]">
+        <span id="tmzQaCount" class="text-xs font-bold muted">20 / 20 pitanja</span>
+      </div>
+      <div id="tmzQaList" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm"></div>
+    </section>
+
+    <!-- SEKCIJA 3: INTERAKTIVNA TABLICA + ACTIVE RECALL -->
+    <section id="tablica" class="card rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0f7c8a]">Sekcija 3 · Active Recall</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Interaktivna tablica svih struktura (str. 14–26)</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="shuffleTable()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0f7c8a] text-white hover:opacity-90 transition">Izmiješaj redoslijed</button>
+          <button onclick="restoreTable()" class="px-3 py-1.5 rounded-lg text-xs font-bold surface hover:border-[#0f7c8a] transition">Vrati izvorni redoslijed</button>
+          <button onclick="revealAllCells()" class="px-3 py-1.5 rounded-lg text-xs font-bold surface hover:border-[#16a34a] transition">Otkrij sve</button>
+          <button onclick="blurAllActiveCols()" class="px-3 py-1.5 rounded-lg text-xs font-bold surface hover:border-rose-500 transition">Zamuti sve</button>
+        </div>
+      </div>
+
+      <div class="surface rounded-xl p-3.5 flex flex-wrap items-center gap-4 text-xs sm:text-sm font-semibold">
+        <span class="uppercase tracking-wider text-xs muted">Selektivni ispitni mod:</span>
+        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="exam-cb accent-[#0f7c8a]" value="hr" onchange="updateExamCols()"> Naziv (obrnuti recall)</label>
+        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="exam-cb accent-[#0f7c8a]" value="bone" onchange="updateExamCols()"> Poglavlje</label>
+        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="exam-cb accent-[#0f7c8a]" value="pos" onchange="updateExamCols()"> Položaj / Granice</label>
+        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="exam-cb accent-[#0f7c8a]" value="rel" onchange="updateExamCols()"> Prolazi / Komunikacije</label>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+        <input id="tblSearch" type="search" oninput="renderTable()" placeholder="Pretraži naziv, latinski, otvor, živac..." class="md:col-span-2 px-4 py-2.5 rounded-xl text-sm card focus:outline-none focus:ring-2 focus:ring-[#0f7c8a]">
+        <select id="tblBone" onchange="renderTable()" class="px-3.5 py-2.5 rounded-xl text-sm card focus:outline-none focus:ring-2 focus:ring-[#0f7c8a]"></select>
+        <select id="tblCat" onchange="renderTable()" class="px-3.5 py-2.5 rounded-xl text-sm card focus:outline-none focus:ring-2 focus:ring-[#0f7c8a]">
+          <option value="all">Svi tipovi</option>
+          <option value="bone">Kost / Ploča</option>
+          <option value="process">Nastavak / Greben / Linija</option>
+          <option value="opening">Otvor / Kanal / Pukotina</option>
+          <option value="sinus">Sinus / Komora / Šupljina</option>
+          <option value="joint">Zglob / Šav / Sveza</option>
+          <option value="muscle">Mišić / Hvatište / Zona</option>
+          <option value="fossa">Jama / Polje</option>
+        </select>
+      </div>
+
+      <div id="tblCount" class="text-xs font-bold muted"></div>
+      <div class="overflow-x-auto border border-[var(--border)] rounded-xl">
+        <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-[#e3f1f3] dark:bg-[#1c353d] text-[#0a5560] dark:text-[#bfe6eb] uppercase text-xs select-none">
+              <th class="p-3 cursor-pointer hover:underline" onclick="sortTable('lat')">Struktura ⇅</th>
+              <th class="p-3 cursor-pointer hover:underline" onclick="sortTable('bone')">Poglavlje ⇅</th>
+              <th class="p-3 cursor-pointer hover:underline" onclick="sortTable('catLabel')">Tip ⇅</th>
+              <th class="p-3">Položaj / Granice / Opis</th>
+              <th class="p-3">Prolazi / Komunikacije / Funkcija</th>
+            </tr>
+          </thead>
+          <tbody id="tblBody" class="divide-y divide-[var(--border)]"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SEKCIJA 4: 3D FLASHCARDS -->
+    <section id="kartice" class="card rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0f7c8a]">Sekcija 4 · Aktivno ponavljanje</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">3D Flashcards (<span id="fcMastered">0</span> / <span id="fcTotal">0</span> naučeno)</h2>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="shuffleCards()" class="px-3 py-1.5 rounded-lg text-xs font-bold surface hover:border-[#0f7c8a] transition">Promiješaj</button>
+          <button onclick="resetMastered()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-200 hover:opacity-90 transition">Resetiraj naučeno</button>
+        </div>
+      </div>
+
+      <div class="max-w-2xl mx-auto space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <select id="fcFilter" onchange="applyFcFilter()" class="px-3 py-1.5 rounded-lg card font-semibold"></select>
+          <div class="flex flex-wrap gap-1">
+            <button onclick="setFcMode('all', this)" class="fcmode-btn px-2.5 py-1.5 rounded-lg font-bold bg-[#0f7c8a] text-white">Sve</button>
+            <button onclick="setFcMode('pos', this)" class="fcmode-btn px-2.5 py-1.5 rounded-lg font-bold surface">Samo opis</button>
+            <button onclick="setFcMode('rel', this)" class="fcmode-btn px-2.5 py-1.5 rounded-lg font-bold surface">Samo prolazi</button>
+            <button onclick="setFcMode('rev', this)" class="fcmode-btn px-2.5 py-1.5 rounded-lg font-bold surface">Obrnuto</button>
+          </div>
+        </div>
+
+        <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+          <div id="fcBar" class="h-full bg-[#16a34a] transition-all duration-300" style="width: 0%;"></div>
+        </div>
+
+        <div onclick="flipCard()" class="perspective-1000 cursor-pointer h-64 sm:h-72 select-none">
+          <div id="fcInner" class="relative w-full h-full preserve-3d">
+            <div class="absolute inset-0 backface-hidden bg-gradient-to-br from-[#132229] to-[#0a5560] text-white rounded-2xl p-6 flex flex-col justify-between shadow-md">
+              <div class="flex justify-between text-xs font-bold uppercase tracking-wider text-[#9fdcb7]">
+                <span id="fcBoneTag">Poglavlje</span>
+                <span id="fcCounter">1 / 1</span>
+              </div>
+              <div id="fcFront" class="text-center my-auto text-xl sm:text-2xl font-extrabold px-2"></div>
+              <div class="text-xs text-[#d2e6ea] text-center">Klikni za okretanje ↻</div>
+            </div>
+            <div class="absolute inset-0 backface-hidden rotate-y-180 card border-2 border-[#0f7c8a] rounded-2xl p-5 flex flex-col justify-between shadow-md overflow-y-auto">
+              <div class="flex justify-between items-center gap-2">
+                <span id="fcBackTitle" class="font-extrabold text-[#0f7c8a] text-sm sm:text-base"></span>
+                <span id="fcBackCat" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#e3f1f3] dark:bg-[#1c353d] text-[#0a5560] dark:text-[#bfe6eb] shrink-0"></span>
+              </div>
+              <div id="fcBackBody" class="text-xs sm:text-sm space-y-2 my-2 leading-relaxed"></div>
+              <div class="text-xs muted text-center">Klikni za povratak ↺</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button onclick="prevCard()" class="px-4 py-2 rounded-xl surface text-xs sm:text-sm font-bold hover:border-[#0f7c8a] transition">← Prethodna</button>
+          <div class="flex gap-2">
+            <button onclick="markCard(false)" class="px-4 py-2 rounded-xl bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-200 text-xs sm:text-sm font-bold hover:opacity-90 transition">Ponovi kasnije</button>
+            <button onclick="markCard(true)" class="px-4 py-2 rounded-xl bg-[#16a34a] text-white text-xs sm:text-sm font-bold hover:bg-green-700 transition">Znam ovu strukturu</button>
+          </div>
+          <button onclick="nextCard()" class="px-4 py-2 rounded-xl surface text-xs sm:text-sm font-bold hover:border-[#0f7c8a] transition">Sljedeća →</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center py-6 px-4 text-xs muted border-t border-[var(--border)] mt-6">
+    Skelet glave (<span class="latin">Cranium</span>) — Interaktivni anatomski atlas (str. 14–26) + Word pregled jama, Fig. 8.16 / 8.17 &amp; TMZ (002).
+  </footer>
+
+  <script>
+    const CAT_LABELS = {
+      bone: "Kost / Ploča",
+      process: "Nastavak / Greben / Linija",
+      opening: "Otvor / Kanal / Pukotina",
+      sinus: "Sinus / Komora / Šupljina",
+      joint: "Zglob / Šav / Sveza",
+      muscle: "Mišić / Hvatište / Zona",
+      fossa: "Jama / Polje"
+    };
+
+    // SEKCIJA 0: TOČNO 23 ERRATA STAVKE
+    const ERRATA = [
+      ["PDF str. 14", "TA2 / Spojevi", "Šavovi krova (sutura coronalis, sagittalis, lambdoidea) od 3. desetljeća života postupno prelaze u koštane spojeve — sinostoze."],
+      ["PDF str. 14", "Građa kosti", "Calvaria ima lamina externa, spužvastu diploe (s venskim canales diploici) i tanju, krhkiju lamina interna (lakše puca kod traume!)."],
+      ["PDF str. 15", "Prednja jama", "Dopuna za fossa cranii anterior: foramen caecum (emisarne vene), lamina cribrosa (I), jugum sphenoidale i canalis opticus (II, a. ophthalmica)."],
+      ["PDF str. 15", "Sadržaj pukotine", "Fissura orbitalis superior vodi u orbitu i propušta III, IV, V1 (frontalis, lacrimalis, nasociliaris), VI i v. ophthalmica superior."],
+      ["PDF str. 16", "Komunikacija!", "Foramen rotundum vodi u fossa pterygopalatina (V2 — n. maxillaris), a NE izravno u orbitu!"],
+      ["PDF str. 16", "Sadržaj otvora", "Foramen ovale: V3 (n. mandibularis), a. meningea accessoria, n. petrosus minor. Foramen spinosum: a./v. meningea media i r. meningeus V3."],
+      ["PDF str. 16", "Česta zabluda!", "Foramen lacerum je u živih zatvoren vezivnom hrskavicom! A. carotis interna NE prolazi kroz njega, nego prelazi IZNAD otvora (iz canalis caroticus)."],
+      ["PDF str. 16 / Fig. 8.17", "Dopuna", "N. petrosus major (VII) i profundus (simpatikus) prolaze iznad for. lacerum u canalis pterygoideus; n. petrosus minor leži uz fissura sphenopetrosa."],
+      ["PDF str. 17", "Porus acust. int.", "Prolazi kroz stražnju plohu piramide: VII (n. facialis + n. intermedius), VIII (n. vestibulocochlearis) i a./v. labyrinthi."],
+      ["PDF str. 17", "TA2 / Jugulare", "Foramen jugulare (TA2): anteromedijalno sinus petrosus inf.; središnje IX, X, XI (starije skripte: IX sprijeda, X–XI straga); posterolateralno v. jugularis int. i a. meningea post."],
+      ["PDF str. 17", "TA2", "„canalis hypoglossi“ → standard TA2: canalis n. hypoglossi (iznad condylus occipitalis; prolaz XII)."],
+      ["PDF str. 18", "TA2 ispravak!", "Planum occipitale je glatko polje IZNAD linea nuchalis sup.; hrapavo polje ISPOD (hvatišta mišića šije) je planum nuchale!"],
+      ["PDF str. 19", "Granice polja", "Basis externa: prednje polje (do stražnjeg ruba koštanog nepca), srednje (do prednjeg ruba for. magnum), stražnje (for. magnum i iza)."],
+      ["PDF str. 20", "TA2 / Histologija", "„lig. temporomandibulare laterale“ → TA2: lig. laterale (Fukino et al., 2025 [4]: u dijelu preparata nije odvojen od fascije masetera/temporalisa!). Zglobne plohe prekriva VEZIVNA hrskavica (fibrocartilago), a ne hijalina!"],
+      ["Word (Orbita)", "Anatomska greška!", "Word tablica za medijalnu stijenku orbite navodi „lamina orbitalis sitaste kosti – os palatinum“. Netočan spoj! Ispred etmoida su os lacrimale i proc. frontalis maxillae (os palatinum daje samo sićušni proc. orbitalis u dnu)."],
+      ["PDF str. 23", "Dopuna / TA2", "Fissura orbitalis inferior: uz fossa pterygopalatina vodi i u fossa infratemporalis! Sadržaj (Fig. 8.16): n./a. infraorbitalis, n. zygomaticus, v. ophthalmica inferior."],
+      ["PDF str. 25", "Kritična greška!", "„Prednju stijenku [fosse temporalis] izgrađuje lamina orbitalis zigomatične kosti“ → KRIVO! Lamina orbitalis je na etmoidu u orbiti! Prednju stijenku čini facies temporalis (+ proc. frontalis) ossis zygomatici."],
+      ["PDF str. 26", "TA2", "„foramen alveolare inferius“ → standard TA2: foramen mandibulae (vodi u canalis mandibulae do foramen mentale)."],
+      ["Word (Cavitas oris)", "Tipfeler / TA2", "Word „digasticus“, „geniohiodideus“ → m. digastricus, m. geniohyoideus (glavno dno je m. mylohyoideus = diaphragma oris). Za fossa pterygopalatina dodani TA2 nazivi otvora: for. sphenopalatinum i canalis palatinus major."],
+      ["Word 002 (TMZ)", "Preciziranje", "Umjesto „jedini pokretni zglob glave“, preciznije je: jedini pokretni zglob DONJE ČELJUSTI (slušne koščice također imaju male sinovijalne zglobove!)."],
+      ["Word 002 (pars tymp.)", "Anatomska nijansa", "Stražnji dio fossa mandibularis iza fissura petrotympanica NIJE zglobna ploha (nema fibrohrskavice). Asimetrija didukcije proizlazi iz zajedničke mehanike dvaju TMZ-a, a ne iz posebnog „džepa“ za rotaciju u pars tympanica!"],
+      ["Word 002 (ligamenti)", "Klasifikacija", "Raphe pterygomandibularis NIJE dio zglobne čahure TMZ-a (veže m. buccinator i constrictor pharyngis sup.). Varijabilni lig. hyomandibulare (2023 [6]) nije standardni ligament TMZ-a — ne miješati sa stylomandibulare/stylohyoideum!"],
+      ["Word 002 (EMG)", "Biomehanika", "Kod didukcije kontakt zubi na balansirajućoj strani nije apsolutno nemoguć (ovisi o okluziji); kod otvaranja/zatvaranja rotacija i translacija se preklapaju; obje glave m. pterygoideus lat. pokazuju EMG varijacije."]
+    ];
+
+    // BAZA SVIH STRUKTURA (1.3.1 → 1.6.3)
+    const D = {};
+    const add = (id, bone, hr, lat, cat, pos, desc, rel, grp = "") => {
+      D[id] = { id, bone, hr, lat, cat, catLabel: CAT_LABELS[cat], pos, desc, rel, grp };
+    };
+
+    // 1.3.1 CALVARIA (KROV LUBANJE)
+    add("cv_front", "1.3.1 Calvaria", "Čeona kost (svod)", "Squama frontalis", "bone", "Prednji dio lubanjskog krova", "Gradi čelo i prednji luk kalvarije; sutura coronalis dijeli je od tjemenih kostiju.", "Ispred bregme.");
+    add("cv_par", "1.3.1 Calvaria", "Tjemena kost (svod)", "Os parietale", "bone", "Parna bočno-gornja ploča kalvarije", "Čini najveći dio krova lubanje između sutura coronalis i lambdoidea.", "Medijano spojena sutura sagittalis.");
+    add("cv_occ", "1.3.1 Calvaria", "Zatiljna kost (svod)", "Squama occipitalis", "bone", "Stražnji dio krova lubanje", "Iza sutura lambdoidea nastavlja se prema vanjskoj bazi.", "Lambda je vrh spoja.");
+    add("cv_cor", "1.3.1 Calvaria", "Vjenačni šav", "Sutura coronalis", "joint", "Poprečni šav sprijeda", "Spaja čeonu kost s objema tjemenim kostima (sutura serrata).", "Središte spoja sa sagitalnim = bregma.");
+    add("cv_sag", "1.3.1 Calvaria", "Sagitalni šav", "Sutura sagittalis", "joint", "Medijani šav na vrhu svoda", "Spaja lijevu i desnu tjemenu kost.", "Između bregme i lambde.");
+    add("cv_lam", "1.3.1 Calvaria", "Lambda šav", "Sutura lambdoidea", "joint", "Stražnji šav (oblik slova λ)", "Spaja tjemene kosti s ljuskom zatiljne kosti.", "Središnji vrh = lambda.");
+    add("cv_breg", "1.3.1 Calvaria", "Bregma", "Bregma (mjerna točka)", "joint", "Sjecište coronalis i sagittalis", "U novorođenčadi je na tom mjestu velika (prednja) fontanela.", "Okoštava do ~18.–24. mjeseca.");
+    add("cv_lamb", "1.3.1 Calvaria", "Lambda", "Lambda (mjerna točka)", "joint", "Sjecište sagittalis i lambdoidea", "U novorođenčadi odgovara maloj (stražnjoj) fontaneli.", "Okoštava do ~2.–3. mjeseca.");
+    add("cv_sulc", "1.3.1 Calvaria", "Brazda gornjeg sagitalnog sinusa", "Sulcus sinus sagittalis superioris", "sinus", "Unutarnja medijana linija krova", "Široki žlijeb uzduž svoda za venski sinus tvrde moždane ovojnice.", "Pruža se do protuberantia occ. int.");
+    add("cv_fov", "1.3.1 Calvaria", "Zrnaste jamice", "Foveolae granulares", "fossa", "Unutarnja ploča uz sagitalni žlijeb", "Udubine od Pacchionijevih granulacija arahnoideje.", "Resorpcija likvora u venski sinus.");
+    add("cv_art", "1.3.1 Calvaria", "Arterijske brazde", "Sulci arteriosi (a. meningea media)", "opening", "Unutarnja bočna ploča svoda", "Otisci grananja srednje moždane arterije (rizik epiduralnog hematoma!).", "Ulazi kroz foramen spinosum.");
+    add("cv_dip", "1.3.1 Calvaria", "Diploe i dvije koštane ploče", "Lamina ext. / Diploe / Lamina int.", "bone", "Presjek stijenke kalvarije", "Između vanjske i krhke unutarnje kompaktne ploče nalazi se spužvasta diploe.", "Sadrži venske canales diploici.");
+
+    // 1.3.2 BASIS CRANII INTERNA
+    add("bi_ant", "1.3.2.1 Prednja jama", "Prednja lubanjska jama", "Fossa cranii anterior", "fossa", "Najviša i najprednja stepenica baze", "Dno grade partes orbitales frontalis, lamina cribrosa ethmoidalis i alae minores sphenoidalis.", "Podržava frontalne režnjeve velikog mozga.", "ant");
+    add("bi_crista", "1.3.2.1 Prednja jama", "Pijetlov greben", "Crista galli", "process", "Medijani greben u prednjoj jami", "Koštani nastavak sitaste kosti za hvatište falx cerebri.", "Ispred je foramen caecum.", "ant");
+    add("bi_crib", "1.3.2.1 Prednja jama", "Rešetasta ploča", "Lamina cribrosa", "opening", "Uz obje strane crista galli", "Probušena pločica iznad nosne šupljine.", "Nn. olfactorii (I) → bulbus olfactorius.", "ant");
+    add("bi_caec", "1.3.2.1 Prednja jama", "Slijepi otvor", "Foramen caecum", "opening", "Neposredno ispred crista galli", "Često slijep, ponekad propušta emisarnu venu iz nosa u sagitalni sinus.", "Veza nos ↔ sinus sagittalis sup.", "ant");
+    add("bi_opt", "1.3.2.1 Prednja jama", "Vidni kanal", "Canalis opticus", "opening", "U korijenu malog krila klinaste kosti", "Povezuje lubanjsku šupljinu s vrhom orbite.", "N. opticus (II) i a. ophthalmica.", "ant");
+    add("bi_med", "1.3.2.2 Srednja jama", "Srednja lubanjska jama", "Fossa cranii media", "fossa", "Središnja spuštena stepenica (oblik leptira)", "Između stražnjeg ruba alae minores i gornjeg brida piramida (margo superior pyramidis).", "Temporalni režnjevi mozga i hipofiza.", "med");
+    add("bi_sella", "1.3.2.2 Srednja jama", "Tursko sedlo / hipofizna jama", "Sella turcica (fossa hypophysialis)", "fossa", "Središte trupa klinaste kosti", "Tuberculum + fossa hypophysialis + dorsum sellae; iznad sinus sphenoidalis.", "Ležište žlijezde hipofize.", "med");
+    add("bi_fos", "1.3.2.2 Srednja jama", "Gornja orbitalna pukotina", "Fissura orbitalis superior", "opening", "Između ala minor i ala major", "Velika pukotina koja iz srednje jame vodi izravno u orbitu.", "III, IV, V1 (n. ophthalmicus), VI, v. ophthalmica sup.", "med");
+    add("bi_rot", "1.3.2.2 Srednja jama", "Okrugli otvor", "Foramen rotundum", "opening", "Korijen ala major (najsprijeda)", "Vodi naprijed u fossa pterygopalatina (NE izravno u orbitu!).", "V2 (n. maxillaris).", "med");
+    add("bi_oval", "1.3.2.2 Srednja jama", "Ovalni otvor", "Foramen ovale", "opening", "Lateralno-straga od rotundum", "Povezuje srednju jamu s fossa infratemporalis.", "V3 (n. mandibularis), a. meningea accessoria, n. petrosus minor.", "med");
+    add("bi_spin", "1.3.2.2 Srednja jama", "Trnasti otvor", "Foramen spinosum", "opening", "Lateralno-straga od foramen ovale", "Mali okrugli otvor uz spina ossis sphenoidalis.", "A./v. meningea media, r. meningeus V3.", "med");
+    add("bi_lacer", "1.3.2.2 Srednja jama", "Razderani otvor (Fig. 8.17)", "Foramen lacerum / Fissura sphenopetrosa", "opening", "Između vrha piramide i trupa klinaste kosti", "U živih zatvoren vezivnom hrskavicom!", "N. petrosus major (VII) i profundus (uz fiss. sphenopetrosa: n. petrosus minor); a. carotis interna ide IZNAD njega.", "med");
+    add("bi_car", "1.3.2.2 Srednja jama", "Unutarnji karotični otvor", "Apertura interna canalis carotidis", "opening", "Vrh piramide sljepoočne kosti", "Izlaz karotičnog kanala uz foramen lacerum.", "A. carotis interna i simpatički splet.", "med");
+    add("bi_post", "1.3.2.3 Stražnja jama", "Stražnja lubanjska jama", "Fossa cranii posterior", "fossa", "Najdublja i najveća stepenica baze", "Iza margo superior pyramidis i dorsum sellae do zatiljne ljuske.", "Mali mozak (cerebellum) i moždano deblo.", "post");
+    add("bi_cliv", "1.3.2.3 Stražnja jama", "Kosina", "Clivus", "bone", "Između dorsum sellae i foramen magnum", "Spoj dorsum sellae i pars basilaris zatiljne kosti.", "Podupire pons i medulla oblongata.", "post");
+    add("bi_pai", "1.3.2.3 Stražnja jama", "Unutarnji slušni otvor", "Porus acusticus internus", "opening", "Stražnja ploha piramide", "Udubljeni kanal unutar pars petrosa.", "VII (n. facialis), VIII (n. vestibulocochlearis), a./v. labyrinthi.", "post");
+    add("bi_jug", "1.3.2.3 Stražnja jama", "Jugularni otvor", "Foramen jugulare", "opening", "Lateralno i naprijed od foramen magnum", "Između piramide i zatiljne kosti.", "TA2: anteromed. sinus petrosus inf.; središnje IX, X, XI (starije skripte: IX sprijeda, X–XI straga); straga-lat. v. jugularis int., a. meningea post.", "post");
+    add("bi_hyp", "1.3.2.3 Stražnja jama", "Kanal podjezičnog živca", "Canalis n. hypoglossi", "opening", "Bočno uz prednji rub foramen magnum", "Smješten iznad zatiljnog kondila (TA2: n. hypoglossi).", "XII (n. hypoglossus).", "post");
+    add("bi_mag", "1.3.2.3 Stražnja jama", "Veliki otvor", "Foramen magnum", "opening", "Središte stražnje lubanjske jame", "Spoj lubanjske šupljine i kralježničnog kanala.", "Medulla oblongata/spinalis, aa. vertebrales, XI (spinalni korijeni).", "post");
+    add("bi_sin_t", "1.3.2.3 Stražnja jama", "Poprečna i sigmoidna brazda", "Sulcus sinus transversi et sigmoidei", "sinus", "Stražnji zid jame → jugularni otvor", "S-oblikovani žlijeb odvodi vensku krv u jugularnu venu.", "Sinus sigmoideus → v. jugularis interna.", "post");
+    add("bi_poi", "1.3.2.3 Stražnja jama", "Unutarnja zatiljna izbočina", "Protuberantia occipitalis interna", "process", "Središte križa na unutarnjoj ljusci", "Mjesto spajanja venskih sinusa (confluens sinuum).", "Tvrda moždana ovojnica (tentorium/falx).", "post");
+
+    // 1.3.3 BASIS CRANII EXTERNA
+    add("be_pal", "1.3.3.1 Prednje polje", "Koštano nepce", "Palatum durum", "bone", "Prednje polje vanjske baze", "2/3 processus palatinus maxillae + 1/3 lamina horizontalis ossis palatini.", "Krov usta, dno nosa.", "ant");
+    add("be_inc", "1.3.3.1 Prednje polje", "Sjekutićni otvor", "Foramen / fossa incisiva", "opening", "Prednja medijana linija nepca", "Iza gornjih sjekutića.", "N. nasopalatinus (V2) i grane a. sphenopalatina.", "ant");
+    add("be_pmaj", "1.3.3.1 Prednje polje", "Veliki i mali nepčani otvori", "For. palatinum majus et minora", "opening", "Stražnji rub tvrdog nepca", "Vode iz fossa pterygopalatina na nepce.", "Nn./aa. palatini major et minores (V2).", "ant");
+    add("be_choan", "1.3.3.2 Srednje polje", "Stražnji nosni otvori (hoane)", "Choanae", "opening", "Granica prednjeg i srednjeg polja", "Omeđeni vomerom medijalno i lamina medialis proc. pterygoidei lateralno.", "Veza nosne šupljine i nazofarinksa.", "med");
+    add("be_vom", "1.3.3.2 Srednje polje", "Raonik (stražnji rub)", "Vomer", "bone", "Između lijeve i desne hoane", "Tvori stražnji dio nosne pregrade na bazi.", "Središnja pregrada hoana.", "med");
+    add("be_pt", "1.3.3.2 Srednje polje", "Krilašni nastavak", "Processus pterygoideus", "process", "Lateralno uz hoane", "Lamina medialis (hamulus) i lamina lateralis.", "Polazište pterigoidnih mišića.", "med");
+    add("be_arc", "1.3.3.2 Srednje polje", "Jagodični luk", "Arcus zygomaticus", "process", "Bočni okvir srednjeg polja", "Spoj proc. temporalis (zyg.) i proc. zygomaticus (temp.).", "Polazište m. masseter.", "med");
+    add("be_fmand", "1.3.3.2 Srednje polje", "Čeljusna jama i kvržica", "Fossa mandibularis & tub. articulare", "joint", "Ispred vanjskog slušnog otvora", "Zglobna udubina za kondil mandibule (prednji dio s fibrohrskavicom).", "TMZ / ATM.", "med");
+    add("be_oval", "1.3.3.2 Srednje polje", "Ovalni i trnasti otvor (vanjski)", "Foramen ovale & spinosum", "opening", "Sredina vanjske baze (ala major)", "Otvori s donje strane velikog krila klinaste kosti.", "V3 i a. meningea media.", "med");
+    add("be_lac", "1.3.3.2 Srednje polje", "Razderani otvor (vanjski)", "Foramen lacerum", "opening", "Ispred vrha piramide", "Zatvoren vezivnom hrskavicom u živih!", "Iznad njega prolazi a. carotis interna.", "med");
+    add("be_car", "1.3.3.2 Srednje polje", "Vanjski karotični otvor", "Apertura externa canalis carotidis", "opening", "Donja ploha piramide", "Ulaz velike unutarnje vratne arterije u kost.", "A. carotis interna.", "med");
+    add("be_styl", "1.3.3.2 Srednje polje", "Šiljasti nastavak", "Processus styloideus", "process", "Bočno od karotičnog otvora", "Dugi šiljasti trn za mišiće i sveze (stylomandibulare, stylohyoideum).", "Ispred foramen stylomastoideum.", "med");
+    add("be_stym", "1.3.3.2 Srednje polje", "Stilomastoidni otvor", "Foramen stylomastoideum", "opening", "Između proc. styloideus i mastoideus", "Završni vanjski izlaz facijalnog kanala.", "Motorno stablo VII (n. facialis) za lice!", "med");
+    add("be_mast", "1.3.3.2 Srednje polje", "Sisasti nastavak i urez", "Proc. mastoideus & incisura mastoidea", "process", "Straga lateralno uz temporalnu kost", "Hvatište SCM (nastavak) i stražnjeg trbuha m. digastricus (urez).", "Sadrži cellulae mastoideae.", "med");
+    add("be_jug", "1.3.3.2 Srednje polje", "Jugularni otvor (vanjski)", "Foramen jugulare", "opening", "Medijalno-straga od karotičnog otvora", "Velika jama za bulbus v. jugularis internae.", "IX, X, XI i v. jugularis interna.", "med");
+    add("be_cond", "1.3.3.3 Stražnje polje", "Zatiljni kondil", "Condylus occipitalis", "joint", "Bočno uz prednji dio foramen magnum", "Elipsoidna zglobna ploha za atlas (C1).", "Art. atlantooccipitalis.", "post");
+    add("be_pl_occ", "1.3.3.3 Stražnje polje", "Zatiljno i šijno polje (TA2 ispravak)", "Planum occipitale & planum nuchale", "fossa", "Iza foramen magnum na vanjskoj ljusci", "Planum occipitale = glatko IZNAD linea nuchalis sup. Planum nuchale = hrapavo ISPOD (mišići šije!).", "Protuberantia occ. ext., crista occ. ext., lineae nuchales sup./inf.", "post");
+    add("be_mag", "1.3.3.3 Stražnje polje", "Veliki otvor (vanjska baza)", "Foramen magnum", "opening", "Središte granice srednjeg i stražnjeg polja", "Najveća komunikacija baze lubanje s kralježničnim kanalom (prednji rub čini granicu polja!).", "Medulla oblongata/spinalis, aa. vertebrales, XI (spinalni korijeni), meninges.", "post");
+    add("be_poe", "1.3.3.3 Stražnje polje", "Vanjska zatiljna izbočina i greben", "Protuberantia & crista occ. ext. / lineae", "process", "Sredina vanjske zatiljne ljuske", "Od protuberancije bočno linea nuchalis sup., dolje crista occ. ext.; sa sredine grebena linea nuchalis inf.", "Hvatišta mišića šije (trapezius, semispinalis, subokcipitalni).", "post");
+
+    // 1.4.1 SUTURAE & 1.4.2 ATM / TMZ (USKLAĐENO S WORD 002)
+    add("at_tub", "1.4.2 ATM", "Zglobna kvržica / kosina", "Tuberculum / Eminentia articularis", "joint", "Sprijeda na donjoj strani ljuske temporalne kosti (korijen proc. zyg.)", "Prekrivena vezivnom hrskavicom (fibrocartilago); s jamom čini konkavno zglobno tijelo. Preoblikuje se s dobi i bezubošću [5].", "Pri većem otvaranju i protruziji diskus i kondil kližu niz njezinu kosinu.");
+    add("at_fov", "1.4.2 ATM", "Prednji zglobni dio jame", "Fovea articularis (fossa mandibularis)", "joint", "Prednji dio mandibularne jame (ispred fiss. petrotymp.)", "Pokrivena vlaknastom hrskavicom (fibrocartilago).", "Mjesto kontakta kondila preko diskusa u fiziološkom mirovanju.");
+    add("at_tymp", "1.4.2 ATM", "Stražnji nezglobni dio jame", "Pars tympanica (iza fissura petrotympanica)", "bone", "Stražnji dio fossa mandibularis", "NIJE opterećena zglobna ploha i NIJE pokrivena fibrohrskavicom! (Blizu meatus acusticus externus → prenesena bol u uho.)", "Nije posebno udubljenje nužno za rotaciju: asimetrija didukcije proizlazi iz zajedničke mehanike dvaju TMZ-a (Word 002).");
+    add("at_disc", "1.4.2 ATM", "Zglobni diskus", "Discus articularis", "joint", "Između sljepoočne kosti i kondila", "Bikonkavna fibrohrskavica: prednja traka, tanka avaskularna/aneuralna srednja zona i stražnja traka. Prilagođava nesukladne plohe i raspodjeljuje opterećenje.", "Srastao sa čahurom; kolateralni ligamenti vežu ga za polove kondila. Sprijeda: caput sup. m. pteryg. lat. Straga: bilaminarna zona.");
+    add("at_bilam", "1.4.2 ATM", "Bilaminarna zona (retroartikularno tkivo)", "Zona bilaminaris", "muscle", "Iza stražnje trake diskusa", "Gornja fibroelastična lamina (→ sljepoočna kost/pars tympanica), donja čvršća kolagena lamina (→ vrat kondila), između njih rahlo tkivo s venskim spletom.", "Pri pomaku kondila naprijed prostor se prilagođava i omogućuje praćenje položaja diskusa [1,2].");
+    add("at_kom_g", "1.4.2 ATM", "Gornja komora", "Diskotemporalna komora", "sinus", "Između diskusa i sljepoočne kosti", "Odvojena od donje (normalno ne komuniciraju!). Omogućava PRETEŽITO translaciju (klizanje) kondilo-diskalnog kompleksa.", "Veliko otvaranje, protruzija, retruzija i balansirajuća strana didukcije.");
+    add("at_kom_d", "1.4.2 ATM", "Donja komora", "Diskomandibularna komora", "sinus", "Između diskusa i condylus mandibulae", "Omogućava PRETEŽITO rotaciju kondila u odnosu na diskus (poprečna i vertikalna os).", "Malo otvaranje/zatvaranje; radna (žvačna) strana didukcije (+ mogući mali Bennettov pomak).");
+    add("at_cond", "1.4.2 ATM", "Kondil / glava mandibule", "Condylus (caput) mandibulae", "joint", "Vrh processus condylaris", "Ovalno-elipsoidno tijelo prekriveno fibrohrskavicom; os koso anterolat. → posteromed.", "Produžene osi obaju kondila sijeku se neposredno ISPRED foramen magnum pod kutom ~160°!");
+    add("at_caps", "1.4.2 ATM", "Zglobna čahura", "Capsula articularis", "joint", "Gore uz rub zglobnih ploha; dolje na vratu kondila", "Tanka i labavija (dopušta rotaciju i translaciju); iznutra sinovijalna membrana.", "Obuhvaća obje komore; inervacija prvenstveno n. auriculotemporalis (V3).");
+    add("at_lig_lat", "1.4.2 ATM", "Lateralni ligament", "Lig. laterale (temporomandibulare)", "joint", "Od tub. articulare / korijena arcus zyg. → lat. vrat kondila", "Kosija površinska vlakna ograničavaju otvaranje i prednji pomak; dublja vodoravna stražnji i lateralni.", "Studija 2025. [4]: morfološka samostalnost propituje se (kontinuitet fascije masetera/temporalisa sa čahurom).");
+    add("at_lig_styl", "1.4.2 ATM", "Stilomandibularni ligament", "Lig. stylomandibulare", "joint", "Proc. styloideus → stražnji rub ramusa i angulus", "Pomoćna (akcesorna) sveza — zadebljanje duboke vratne/parotidne fascije.", "Napinje se i ograničava pretjeranu protruziju mandibule.");
+    add("at_lig_sphen", "1.4.2 ATM", "Sfenomandibularni ligament", "Lig. sphenomandibulare", "joint", "Spina ossis sphenoidalis → lingula mandibulae", "Pomoćna sveza medijalno uz foramen mandibulae (nije dio čahure).", "Pasivna potpora; blizina neurovaskularnih struktura infratemporalne regije.");
+    add("at_raphe", "1.4.2 ATM", "Pterigomandibularna rafa", "Raphe pterygomandibularis", "joint", "Hamulus pterygoideus → stražnja linea mylohyoidea / retromolarno", "Fibrozna sveza u susjedstvu — NIJE čahurni ligament TMZ-a!", "Granica/hvatište: m. buccinator (sprijeda) i m. constrictor pharyngis superior (straga).");
+    add("at_pt_lat", "1.4.2 ATM", "Lateralni krilasti mišić (obje glave)", "M. pterygoideus lateralis", "muscle", "Ala major / lat. ploha lam. lat. → diskus & fovea pter.", "Caput superius: čahura + prednja traka diskusa (kontrola diskusa). Caput inferius: fovea pterygoidea vrata kondila (vuče kondil naprijed).", "Motorno: V3. Obostrano: protruzija / pomoć otvaranju. Jednostrano: brada na suprotnu stranu (uz EMG varijacije [1,2]).");
+    add("at_sut", "1.4.1 Sinartroze", "Šavovi lubanje", "Sutura serrata (coronalis, sagittalis, lambdoidea)", "joint", "Spojevi kostiju neurokranija", "Čvrsto vežu kosti i daju elastičnost pri porodu i rastu.", "Od 3. desetljeća života postupno prelaze u SINOSTOZE!");
+
+    // 1.5.1 ORBITA
+    add("or_sup", "1.5.1 Orbita", "Gornja stijenka (krov)", "Paries superior", "bone", "Krov očne šupljine", "Pars orbitalis ossis frontalis (sprijeda) + ala minor ossis sphenoidalis (straga).", "Odjeljuje orbitu od prednje lubanjske jame.");
+    add("or_inf", "1.5.1 Orbita", "Donja stijenka (pod)", "Paries inferior", "bone", "Dno očne šupljine", "Facies orbitalis maxillae + os zygomaticum + sićušni proc. orbitalis ossis palatini.", "Tanak krov maksilarnog sinusa (blow-out fraktura!).");
+    add("or_med", "1.5.1 Orbita", "Medijalna stijenka (ISPRAVLJENO!)", "Paries medialis", "bone", "Između orbite i nosa", "Redom sprijeda prema straga: proc. frontalis maxillae → os lacrimale → lamina orbitalis ossis ethmoidalis → corpus ossis sphenoidalis (NE etmoid-palatinum!).", "Tanka lamina papyracea lako prenosi upalu sinusa.");
+    add("or_lat", "1.5.1 Orbita", "Lateralna stijenka", "Paries lateralis", "bone", "Čvrsta vanjska stijenka orbite", "Facies orbitalis ossis zygomatici + ala major ossis sphenoidalis.", "Štiti oko s boka; iza je fossa temporalis.");
+    add("or_opt", "1.5.1 Orbita", "Vidni kanal", "Canalis opticus", "opening", "Vrh orbite (ala minor)", "Komunikacija s prednjom/srednjom lubanjskom jamom.", "N. opticus (II) i a. ophthalmica.");
+    add("or_fos", "1.5.1 Orbita", "Gornja orbitalna pukotina", "Fissura orbitalis superior", "opening", "Između krova i lateralne stijenke", "Komunikacija sa srednjom lubanjskom jamom.", "III, IV, V1, VI i v. ophthalmica sup.");
+    add("or_foi", "1.5.1 Orbita", "Donja orbitalna pukotina", "Fissura orbitalis inferior", "opening", "Između dna i lateralne stijenke", "Komunicira s fossa pterygopalatina I fossa infratemporalis!", "Fig. 8.16: n./a. infraorbitalis, n. zygomaticus, v. ophthalmica inf.");
+    add("or_inf_c", "1.5.1 Orbita", "Podorbitalni kanal i otvor", "Canalis / foramen infraorbitale", "opening", "Duž poda orbite prema obrazu", "Nastavak sulci infraorbitalis.", "N., a. i v. infraorbitalis (iz V2).");
+    add("or_ethm", "1.5.1 Orbita", "Prednji i stražnji etmoidni otvori", "Foramina ethmoidalia ant. et post.", "opening", "Spoj krova i medijalne stijenke", "Vode u prednju lubanjsku jamu / etmoidne ćelije.", "Aa., vv. i nn. ethmoidales ant./post.");
+    add("or_lac", "1.5.1 Orbita", "Suzna jamica i kanal", "Fossa sacci lacrimalis / canalis nasolacrimalis", "opening", "Prednje-donji dio medijalne stijenke", "Omeđuju proc. frontalis maxillae i os lacrimale.", "Odvodi suze u meatus nasalis inferior!");
+
+    // 1.5.2 CAVITAS NASI
+    add("na_krov", "1.5.2 Cavitas nasi", "Krov nosne šupljine", "Paries superior", "bone", "Uspravno gore", "Os nasale, os frontale, lamina cribrosa (ethmoidale) i corpus sphenoidalis.", "Lamina cribrosa propušta nn. olfactorii (I).");
+    add("na_dno", "1.5.2 Cavitas nasi", "Dno nosne šupljine", "Paries inferior (palatum durum)", "bone", "Vodoravna pregrada od usta", "Proc. palatinus maxillae (2/3) + lamina horizontalis ossis palatini (1/3).", "Komunikacija s usnom šupljinom: canalis incisivus.");
+    add("na_rec", "1.5.2 Cavitas nasi", "Sfenoetmoidni zatvor", "Recessus sphenoethmoidalis", "sinus", "Iznad i iza gornje školjke", "Slijepi prostor uz prednju stijenku klinaste kosti.", "Ušće: sinus sphenoidalis!");
+    add("na_cs", "1.5.2 Cavitas nasi", "Gornja školjka i hodnik", "Concha & meatus nasalis superior", "sinus", "Gornji dio lateralne stijenke (ethmoidale)", "Hodnik ispod gornje nosne školjke.", "Ušće: stražnje cellulae ethmoidales.");
+    add("na_cm", "1.5.2 Cavitas nasi", "Srednja školjka i hodnik", "Concha & meatus nasalis medius", "sinus", "Srednji dio lateralne stijenke (ethmoidale)", "Glavni drenažni hodnik paranazalnih sinusa!", "Ušće: sinus frontalis, maxillaris, prednje/srednje cell. ethmoidales.");
+    add("na_ci", "1.5.2 Cavitas nasi", "Donja školjka i hodnik", "Concha & meatus nasalis inferior", "sinus", "Zasebna parna kost (viscerokranij)", "Donji hodnik ispod donje školjke.", "Ušće: canalis nasolacrimalis (suze!).");
+    add("na_sph", "1.5.2 Cavitas nasi", "Sfenopalatinski otvor", "Foramen sphenopalatinum", "opening", "Stražnji dio lateralne stijenke", "Glavna veza nosne šupljine s fossa pterygopalatina!", "A. sphenopalatina i nosne grane V2.");
+    add("na_hiat", "1.5.2 Cavitas nasi", "Otvor maksilarnog sinusa", "Hiatus maxillaris", "opening", "Visoko u srednjem nosnom hodniku", "Visoki položaj otežava gravitacijsku drenažu!", "Sinus maxillaris → meatus medius.");
+    add("na_sep_e", "1.5.2 Cavitas nasi", "Okomita ploča (pregrada)", "Lamina perpendicularis (ethmoidale)", "bone", "Gornji koštani dio septum nasi", "Nastavlja se prema dolje iz lamina cribrosa.", "Dio nosne pregrade.");
+    add("na_sep_v", "1.5.2 Cavitas nasi", "Raonik (pregrada)", "Vomer", "bone", "Stražnje-donji koštani dio septum nasi", "Leži na koštanom nepcu u medijanoj ravnini.", "Gradi medijalni rub hoana.");
+    add("na_sep_c", "1.5.2 Cavitas nasi", "Hrskavica pregrade", "Cartilago septi nasi", "joint", "Prednji dio nosne pregrade", "Daje elastičnost vanjskom nosu.", "Spaja se s etmoidom i vomerom.");
+
+    // 1.5.3 CAVITAS ORIS
+    add("or2_max", "1.5.3 Cavitas oris", "Nepčani nastavak maksile", "Processus palatinus maxillae (2/3)", "bone", "Prednje 2/3 tvrdog nepca", "Spaja se s parnim nastavkom suprotne strane (sutura palatina mediana).", "Sutura palatina transversa dijeli od nepčane kosti.");
+    add("or2_pal", "1.5.3 Cavitas oris", "Vodoravna pločica nepčane kosti", "Lamina horizontalis ossis palatini (1/3)", "bone", "Stražnja 1/3 tvrdog nepca", "Na stražnjem rubu nalazi se spina nasalis posterior.", "Hvatište mekog nepca (aponeurosis palatina).");
+    add("or2_inc", "1.5.3 Cavitas oris", "Sjekutićni otvor", "Foramen incisivum", "opening", "Sprijeda iza gornjih sjekutića", "Vodi u canalis incisivus prema nosu.", "N. nasopalatinus (V2).");
+    add("or2_pmaj", "1.5.3 Cavitas oris", "Veliki i mali nepčani otvori", "For. palatinum majus et minora", "opening", "Posterolateralno na tvrdom nepcu", "Komunikacija s fossa pterygopalatina.", "Aa./nn. palatini major et minores.");
+    add("or2_alv", "1.5.3 Cavitas oris", "Zubni lukovi i predvorje", "Arcus alveolares & vestibulum oris", "joint", "Prednji/bočni okvir usta", "Dijele cavitas oris na vestibulum (izvana) i cavitas oris propria (iznutra).", "Maxilla i mandibula.");
+    add("or2_mylo", "1.5.3 Cavitas oris", "Milohioidni mišić (dno usta)", "M. mylohyoideus (diaphragma oris)", "muscle", "Od linea mylohyoidea do hioida/raphe", "Čini glavnu mišićnu podlogu dna usne šupljine!", "Inervacija: V3 (n. mylohyoideus).");
+    add("or2_genio", "1.5.3 Cavitas oris", "Geniohioidni mišić", "M. geniohyoideus (ispravljeno!)", "muscle", "Spina mentalis INFERIOR → os hyoideum", "Leži iznad m. mylohyoideus (superior spina je za m. genioglossus!).", "Inervacija: C1 putem n. hypoglossus (XII).");
+    add("or2_dig", "1.5.3 Cavitas oris", "Prednji trbuh digastrika", "M. digastricus (venter anterior)", "muscle", "Fossa digastrica mandibulae → međutetiva", "Ispod m. mylohyoideus; pomaže otvaranju usta i podizanju hioida.", "Inervacija: V3 (n. mylohyoideus).");
+
+    // 1.6 BOČNE JAME LICA (TEMPORALIS, INFRATEMPORALIS, PTERYGOPALATINA)
+    add("lj_ft", "1.6.1 Fossa temporalis", "Sljepoočna jama", "Fossa temporalis", "fossa", "Lateralno iznad arcus zygomaticus", "Omeđena s linea temporalis sup., dolje komunicira s infratemporalnom jamom.", "Sadrži m. temporalis, duboke temporalne žile i živce.");
+    add("lj_ft_ant", "1.6.1 Fossa temporalis", "Prednja stijenka (ISPRAVLJENO!)", "Facies temporalis ossis zygomatici", "bone", "Prednja granica fosse temporalis", "NE „lamina orbitalis“ (to je na etmoidu u orbiti!) nego facies temporalis + proc. frontalis zigomatične kosti.", "Odvaja sljepoočnu jamu od orbite.");
+    add("lj_ft_med", "1.6.1 Fossa temporalis", "Medijalna stijenka (pterion!)", "Planum temporale (4 kosti)", "bone", "Dno sljepoočne jame", "Frontale, parietale, temporale i ala major sphenoidalis (spoje se u krhkoj točki pterion — a. meningea media!).", "Polazište m. temporalis.");
+    add("lj_fi", "1.6.2 Fossa infratemporalis", "Podsljepoočna jama", "Fossa infratemporalis", "fossa", "Medijalno od ramus mandibulae, ispod arcusa", "Sprijeda: tuber maxillae; gore: crista infratemporalis; medijalno: lam. lat. proc. pterygoidei.", "Sadrži V3, chorda tympani, a. maxillaris, plexus pterygoideus, mm. pterygoidei.");
+    add("lj_fi_ov", "1.6.2 Fossa infratemporalis", "Veza sa srednjom lubanjskom jamom", "Foramen ovale & spinosum", "opening", "Krov infratemporalne jame", "Ulaz V3 (ovale) i a. meningea media (spinosum).", "Ala major ossis sphenoidalis.");
+    add("lj_fi_fm", "1.6.2 Fossa infratemporalis", "Mandibularni otvor (TA2)", "Foramen mandibulae", "opening", "Lateralno u stijenci ramusa", "TA2 umjesto starog „for. alveolare inf.“ → canalis mandibulae → foramen mentale.", "N., a. i v. alveolaris inferior (V3).");
+    add("lj_fp", "1.6.3 Fossa pterygopalatina", "Krilasto-nepčana jama", "Fossa pterygopalatina", "fossa", "Duboka raskrsnica iza maksile", "Omeđena s tuber maxillae, proc. pterygoideus i lam. perp. ossis palatini.", "Sadrži V2 (n. maxillaris), ganglion pterygopalatinum, završnu a. maxillaris.");
+    add("lj_fp_ptm", "1.6.3 Fossa pterygopalatina", "Pterigomaksilarna pukotina", "Fissura pterygomaxillaris", "opening", "Lateralni ulaz iz infratemporalne jame", "Prolaz za a. maxillaris i stražnje gornje alveolarne grane.", "Infratemporalis ↔ pterygopalatina.");
+    add("lj_fp_rot", "1.6.3 Fossa pterygopalatina", "Straga: okrugli otvor i Vidijev kanal", "Foramen rotundum & canalis pterygoideus", "opening", "Stražnja stijenka jame", "Rotundum vodi u srednju lubanjsku jamu (V2); canalis pterygoideus (n. canalis pterygoidei = major + profundus).", "Baza lubanje ↔ jama.");
+    add("lj_fp_foi", "1.6.3 Fossa pterygopalatina", "Gore: donja orbitalna pukotina", "Fissura orbitalis inferior", "opening", "Gornji izlaz prema orbiti", "Vodi u orbitu (i bočno u infratemporalnu jamu).", "N./a. infraorbitalis, n. zygomaticus.");
+    add("lj_fp_sph", "1.6.3 Fossa pterygopalatina", "Medijalno: sfenopalatinski otvor", "Foramen sphenopalatinum", "opening", "Medijalni izlaz prema nosu", "Vodi u cavitas nasi (stražnji dio).", "A. sphenopalatina i nosne grane V2.");
+    add("lj_fp_pal", "1.6.3 Fossa pterygopalatina", "Dolje: veliki nepčani kanal", "Canalis palatinus major", "opening", "Donji izlaz prema ustima", "Završava s for. palatinum majus et minora na tvrdom nepcu.", "Nn./aa. palatini major et minores.");
+
+    // Helper za izradu SVG elemenata
+    const L = (x1, y1, x2, y2, tx, ty, txt, anchor = "start", cls = "") =>
+      `<line class="svg-leader ${cls}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><text class="svg-label ${cls}" x="${tx}" y="${ty}" text-anchor="${anchor}">${txt}</text>`;
+    const P = (id, cat, d, fill = "var(--bone-fill)", stroke = "var(--bone-stroke)", sw = 1.8, cls = "", grp = "") =>
+      `<path class="svg-part ${cls}" data-id="${id}" data-cat="${cat}" ${grp ? `data-grp="${grp}"` : ""} d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+
+    // 8 INTERAKTIVNIH SVG PRIKAZA
+    const TABS = [
+      // 0: 1.3.1 CALVARIA
+      () => `<svg viewBox="0 0 920 430" class="w-full h-auto" aria-label="1.3.1 Calvaria">
+        <text class="svg-label" x="235" y="26" text-anchor="middle">VANJSKI POGLED (odozgo · šavovi)</text>
+        <text class="svg-label" x="690" y="26" text-anchor="middle">UNUTRAŠNJI POGLED &amp; PRESJEK STIJENKE</text>
+        <!-- External Calvaria -->
+        ${P("cv_front","bone","M 140 165 C 145 78, 325 78, 330 165 Z","#e9dcc2")}
+        ${P("cv_par","bone","M 140 167 L 234 167 L 234 295 L 155 292 C 132 250, 132 210, 140 167 Z","#e1d5ba")}
+        ${P("cv_par","bone","M 236 167 L 330 167 C 338 210, 338 250, 315 292 L 236 295 Z","#e1d5ba")}
+        ${P("cv_occ","bone","M 155 294 L 235 296 L 315 294 C 292 342, 178 342, 155 294 Z","#d6c9a5")}
+        ${P("cv_cor","joint","M 140 166 Q 235 154 330 166","none","#5b21b6",4.5)}
+        ${P("cv_sag","joint","M 235 160 L 235 295","none","#5b21b6",4.5)}
+        ${P("cv_lam","joint","M 155 294 Q 235 268 315 294","none","#5b21b6",4.5)}
+        <circle class="svg-part" data-id="cv_breg" data-cat="joint" cx="235" cy="160" r="8" fill="#c4b5fd" stroke="#5b21b6" stroke-width="1.8"/>
+        <circle class="svg-part" data-id="cv_lamb" data-cat="joint" cx="235" cy="282" r="8" fill="#c4b5fd" stroke="#5b21b6" stroke-width="1.8"/>
+        ${L(235,160,360,124,364,127,"Bregma (prednja fontanela)")}
+        ${L(300,164,370,164,374,167,"Sutura coronalis")}
+        ${L(235,222,370,222,374,225,"Sutura sagittalis")}
+        ${L(235,282,360,295,364,298,"Lambda (stražnja fontanela)")}
+        ${L(175,292,72,300,68,303,"Sutura lambdoidea","end")}
+        ${L(235,108,82,102,78,105,"Squama frontalis","end")}
+        <!-- Internal Calvaria -->
+        <ellipse cx="690" cy="200" rx="115" ry="132" fill="#dcd0b4" stroke="var(--bone-stroke)" stroke-width="2.2"/>
+        ${P("cv_sulc","sinus","M 681 74 L 699 74 L 699 326 L 681 326 Z","#5eead4","#0f766e",1.5,"deep-el")}
+        ${[138,162,188,214].map(y =>
+          `<circle class="svg-part deep-el" data-id="cv_fov" data-cat="fossa" cx="662" cy="${y}" r="6" fill="#fde68a" stroke="#b45309" stroke-width="1.3"/>
+           <circle class="svg-part deep-el" data-id="cv_fov" data-cat="fossa" cx="718" cy="${y}" r="6" fill="#fde68a" stroke="#b45309" stroke-width="1.3"/>`
+        ).join("")}
+        ${P("cv_art","opening","M 602 228 Q 625 186 608 136 M 620 198 Q 645 182 652 150 M 778 228 Q 755 186 772 136 M 760 198 Q 735 182 728 150","none","#dc2626",2.6,"deep-el")}
+        ${L(690,94,552,82,548,85,"Sulcus sin. sag. sup.","end","deep-el")}
+        ${L(662,162,552,158,548,161,"Foveolae granulares","end","deep-el")}
+        ${L(766,184,830,178,834,181,"Sulci arteriosi","start","deep-el")}
+        <text class="svg-sub" x="780" y="194" text-anchor="start">(a. meningea media)</text>
+        <!-- Bottom bone section bar -->
+        <rect x="65" y="362" width="790" height="50" rx="12" fill="var(--card)" stroke="var(--border)" stroke-width="1.4"/>
+        ${P("cv_dip","bone","M 95 375 L 345 375 L 345 381 L 95 381 Z","#d6c9a5","#6e5f3e",1.2)}
+        ${P("cv_dip","bone","M 95 381 L 345 381 L 345 393 L 95 393 Z","#fca5a5","#991b1b",1.2)}
+        ${P("cv_dip","bone","M 95 393 L 345 393 L 345 398 L 95 398 Z","#c4b5fd","#5b21b6",1.2)}
+        <text class="svg-label" x="370" y="384">Presjek kalvarije: lamina externa · diploe (venski kanali) · lamina interna (tanja, krhka!)</text>
+        <text class="svg-sub" x="370" y="400">Kod udarca u glavu unutarnja ploča često puca jače od vanjske (opasnost ozljede a. meningea media).</text>
+      </svg>`,
+
+      // 1: 1.3.2 BASIS CRANII INTERNA
+      () => `<svg viewBox="0 0 920 500" class="w-full h-auto" aria-label="1.3.2 Basis cranii interna">
+        <text class="svg-label" x="460" y="24" text-anchor="middle">UNUTRAŠNJA BAZA LUBANJE (Basis cranii interna · 3 jame)</text>
+        <!-- Cranial outer ring -->
+        <ellipse cx="460" cy="260" rx="225" ry="205" fill="var(--bone-fill)" stroke="var(--bone-stroke)" stroke-width="2.5"/>
+        <!-- 3 fossae zones -->
+        ${P("bi_ant","fossa","M 278 188 C 280 96, 640 96, 642 188 L 545 198 L 460 185 L 375 198 Z","#fef3c7","#d97706",1.6,"","ant")}
+        ${P("bi_med","fossa","M 252 200 L 375 204 L 460 190 L 545 204 L 668 200 L 650 288 L 520 264 L 460 278 L 400 264 L 270 288 Z","#e0f2fe","#0284c7",1.6,"","med")}
+        ${P("bi_post","fossa","M 276 296 L 400 270 L 460 284 L 520 270 L 644 296 C 625 445, 295 445, 276 296 Z","#ede9fe","#6d28d9",1.6,"","post")}
+        <!-- Anterior fossa structures -->
+        <ellipse class="svg-part" data-id="bi_crib" data-cat="opening" data-grp="ant" cx="460" cy="128" rx="24" ry="30" fill="#fca5a5" stroke="#991b1b" stroke-width="1.5"/>
+        ${P("bi_crista","process","M 456 106 L 464 106 L 464 148 L 456 148 Z","#93c5fd","#1e40af",1.4,"","ant")}
+        <circle class="svg-part" data-id="bi_caec" data-cat="opening" data-grp="ant" cx="460" cy="96" r="5" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.2"/>
+        <circle class="svg-part" data-id="bi_opt" data-cat="opening" data-grp="ant" cx="426" cy="182" r="7" fill="#fca5a5" stroke="#991b1b" stroke-width="1.5"/>
+        <circle class="svg-part" data-id="bi_opt" data-cat="opening" data-grp="ant" cx="494" cy="182" r="7" fill="#fca5a5" stroke="#991b1b" stroke-width="1.5"/>
+        <!-- Middle fossa structures -->
+        <rect class="svg-part" data-id="bi_sella" data-cat="fossa" data-grp="med" x="428" y="200" width="64" height="44" rx="10" fill="#fde68a" stroke="#b45309" stroke-width="1.7"/>
+        ${P("bi_fos","opening","M 342 192 L 398 186 L 398 197 L 342 204 Z","#fca5a5","#991b1b",1.4,"","med")}
+        ${P("bi_fos","opening","M 578 192 L 522 186 L 522 197 L 578 204 Z","#fca5a5","#991b1b",1.4,"","med")}
+        <circle class="svg-part" data-id="bi_rot" data-cat="opening" data-grp="med" cx="388" cy="214" r="6" fill="#f87171" stroke="#991b1b" stroke-width="1.4"/>
+        <circle class="svg-part" data-id="bi_rot" data-cat="opening" data-grp="med" cx="532" cy="214" r="6" fill="#f87171" stroke="#991b1b" stroke-width="1.4"/>
+        <ellipse class="svg-part" data-id="bi_oval" data-cat="opening" data-grp="med" cx="364" cy="238" rx="9" ry="6" transform="rotate(-22 364 238)" fill="#f87171" stroke="#991b1b" stroke-width="1.4"/>
+        <ellipse class="svg-part" data-id="bi_oval" data-cat="opening" data-grp="med" cx="556" cy="238" rx="9" ry="6" transform="rotate(22 556 238)" fill="#f87171" stroke="#991b1b" stroke-width="1.4"/>
+        <circle class="svg-part" data-id="bi_spin" data-cat="opening" data-grp="med" cx="338" cy="252" r="5" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.2"/>
+        <circle class="svg-part" data-id="bi_spin" data-cat="opening" data-grp="med" cx="582" cy="252" r="5" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.2"/>
+        <path class="svg-part" data-id="bi_lacer" data-cat="opening" data-grp="med" d="M 412 246 L 428 242 L 426 260 L 408 258 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+        <path class="svg-part" data-id="bi_lacer" data-cat="opening" data-grp="med" d="M 508 246 L 492 242 L 494 260 L 512 258 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+        <circle class="svg-part" data-id="bi_car" data-cat="opening" data-grp="med" cx="394" cy="254" r="5" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.2"/>
+        <circle class="svg-part" data-id="bi_car" data-cat="opening" data-grp="med" cx="526" cy="254" r="5" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.2"/>
+        <!-- Posterior fossa structures -->
+        ${P("bi_cliv","bone","M 436 258 L 484 258 L 480 318 L 440 318 Z","#dcd0b4","var(--bone-stroke)",1.5,"","post")}
+        <ellipse class="svg-part" data-id="bi_mag" data-cat="opening" data-grp="post" cx="460" cy="356" rx="34" ry="29" fill="#f8fafc" stroke="#991b1b" stroke-width="2.2"/>
+        <ellipse class="svg-part" data-id="bi_pai" data-cat="opening" data-grp="post" cx="370" cy="306" rx="8" ry="5" transform="rotate(-24 370 306)" fill="#fca5a5" stroke="#991b1b" stroke-width="1.4"/>
+        <ellipse class="svg-part" data-id="bi_pai" data-cat="opening" data-grp="post" cx="550" cy="306" rx="8" ry="5" transform="rotate(24 550 306)" fill="#fca5a5" stroke="#991b1b" stroke-width="1.4"/>
+        <ellipse class="svg-part" data-id="bi_jug" data-cat="opening" data-grp="post" cx="394" cy="336" rx="11" ry="7" transform="rotate(28 394 336)" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.4"/>
+        <ellipse class="svg-part" data-id="bi_jug" data-cat="opening" data-grp="post" cx="526" cy="336" rx="11" ry="7" transform="rotate(-28 526 336)" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.4"/>
+        <circle class="svg-part" data-id="bi_hyp" data-cat="opening" data-grp="post" cx="424" cy="350" r="5" fill="#fca5a5" stroke="#991b1b" stroke-width="1.2"/>
+        <circle class="svg-part" data-id="bi_hyp" data-cat="opening" data-grp="post" cx="496" cy="350" r="5" fill="#fca5a5" stroke="#991b1b" stroke-width="1.2"/>
+        ${P("bi_sin_t","sinus","M 304 342 Q 332 420 454 432 M 616 342 Q 588 420 466 432","none","#0f766e",5,"deep-el","post")}
+        <circle class="svg-part" data-id="bi_poi" data-cat="process" data-grp="post" cx="460" cy="432" r="8" fill="#93c5fd" stroke="#1e40af" stroke-width="1.6"/>
+        <!-- Labels -->
+        ${L(460,96,240,68,236,71,"For. caecum","end")}
+        ${L(460,126,220,108,216,111,"Crista galli / Lam. cribrosa","end")}
+        ${L(426,182,216,144,212,147,"Canalis opticus (II)","end")}
+        ${L(366,196,216,180,212,183,"Fissura orbitalis sup. (III,IV,V1,VI)","end")}
+        ${L(388,214,216,216,212,219,"For. rotundum (V2)","end")}
+        ${L(364,238,216,250,212,253,"For. ovale (V3)","end")}
+        ${L(338,252,216,284,212,287,"For. spinosum (a. men. media)","end")}
+        ${L(526,254,705,232,709,235,"Ap. int. can. carotidis")}
+        ${L(502,252,705,264,709,267,"For. lacerum (hrskavica!)")}
+        ${L(550,306,705,302,709,305,"Porus acusticus int. (VII,VIII)")}
+        ${L(526,336,705,336,709,339,"For. jugulare (IX,X,XI, v. jug. int.)")}
+        ${L(496,350,705,370,709,373,"Canalis n. hypoglossi (XII)")}
+        ${L(460,432,705,432,709,435,"Protuberantia occ. int.")}
+        ${L(494,368,216,388,212,391,"Foramen magnum","end")}
+      </svg>`,
+
+      // 2: 1.3.3 BASIS CRANII EXTERNA
+      () => `<svg viewBox="0 0 920 510" class="w-full h-auto" aria-label="1.3.3 Basis cranii externa">
+        <text class="svg-label" x="460" y="24" text-anchor="middle">VANJSKA BAZA LUBANJE (Basis cranii externa · 3 polja)</text>
+        <ellipse cx="460" cy="264" rx="220" ry="214" fill="var(--bone-fill)" stroke="var(--bone-stroke)" stroke-width="2.5"/>
+        <!-- Horizontal boundary lines between 3 fields -->
+        <line x1="250" y1="218" x2="670" y2="218" stroke="#0f7c8a" stroke-width="1.6" stroke-dasharray="6,4" pointer-events="none"/>
+        <line x1="248" y1="358" x2="672" y2="358" stroke="#0f7c8a" stroke-width="1.6" stroke-dasharray="6,4" pointer-events="none"/>
+        <text class="svg-sub" x="218" y="156" text-anchor="end">1. PREDNJE POLJE</text>
+        <text class="svg-sub" x="218" y="294" text-anchor="end">2. SREDNJE POLJE</text>
+        <text class="svg-sub" x="218" y="424" text-anchor="end">3. STRAŽNJE POLJE</text>
+        <!-- Anterior field: hard palate -->
+        ${P("be_pal","bone","M 378 214 L 378 132 Q 460 72 542 132 L 542 214 Z","#f5e6c8","#8c7b56",2,"","ant")}
+        <circle class="svg-part" data-id="be_inc" data-cat="opening" data-grp="ant" cx="460" cy="116" r="6" fill="#fca5a5" stroke="#991b1b" stroke-width="1.4"/>
+        <circle class="svg-part" data-id="be_pmaj" data-cat="opening" data-grp="ant" cx="404" cy="198" r="6" fill="#fca5a5" stroke="#991b1b" stroke-width="1.4"/>
+        <circle class="svg-part" data-id="be_pmaj" data-cat="opening" data-grp="ant" cx="516" cy="198" r="6" fill="#fca5a5" stroke="#991b1b" stroke-width="1.4"/>
+        <!-- Middle field -->
+        ${P("be_arc","process","M 284 186 C 242 216, 240 280, 272 308 L 288 300 C 262 276, 264 224, 298 198 Z","#93c5fd","#1e40af",1.5,"","med")}
+        ${P("be_arc","process","M 636 186 C 678 216, 680 280, 648 308 L 632 300 C 658 276, 656 224, 622 198 Z","#93c5fd","#1e40af",1.5,"","med")}
+        ${P("be_choan","opening","M 412 222 L 456 222 L 456 254 L 412 254 Z","#f1f5f9","#475569",1.6,"","med")}
+        ${P("be_choan","opening","M 464 222 L 508 222 L 508 254 L 464 254 Z","#f1f5f9","#475569",1.6,"","med")}
+        ${P("be_vom","bone","M 456 220 L 464 220 L 464 256 L 456 256 Z","#cbd5e1","#334155",1.4,"","med")}
+        ${P("be_pt","process","M 388 222 L 412 222 L 404 268 L 380 264 Z","#93c5fd","#1e40af",1.4,"","med")}
+        ${P("be_pt","process","M 508 222 L 532 222 L 540 264 L 516 268 Z","#93c5fd","#1e40af",1.4,"","med")}
+        <ellipse class="svg-part" data-id="be_fmand" data-cat="joint" data-grp="med" cx="308" cy="276" rx="22" ry="12" fill="#c4b5fd" stroke="#5b21b6" stroke-width="1.6"/>
+        <ellipse class="svg-part" data-id="be_fmand" data-cat="joint" data-grp="med" cx="612" cy="276" rx="22" ry="12" fill="#c4b5fd" stroke="#5b21b6" stroke-width="1.6"/>
+        <ellipse class="svg-part" data-id="be_oval" data-cat="opening" data-grp="med" cx="378" cy="284" rx="9" ry="5.5" fill="#f87171" stroke="#991b1b" stroke-width="1.3"/>
+        <ellipse class="svg-part" data-id="be_oval" data-cat="opening" data-grp="med" cx="542" cy="284" rx="9" ry="5.5" fill="#f87171" stroke="#991b1b" stroke-width="1.3"/>
+        <path class="svg-part" data-id="be_lac" data-cat="opening" data-grp="med" d="M 418 286 L 434 282 L 432 300 L 414 298 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.4"/>
+        <path class="svg-part" data-id="be_lac" data-cat="opening" data-grp="med" d="M 502 286 L 486 282 L 488 300 L 506 298 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.4"/>
+        <circle class="svg-part" data-id="be_car" data-cat="opening" data-grp="med" cx="386" cy="314" r="8" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.4"/>
+        <circle class="svg-part" data-id="be_car" data-cat="opening" data-grp="med" cx="534" cy="314" r="8" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.4"/>
+        <circle class="svg-part" data-id="be_styl" data-cat="process" data-grp="med" cx="348" cy="316" r="6" fill="#60a5fa" stroke="#1e3a8a" stroke-width="1.4"/>
+        <circle class="svg-part" data-id="be_styl" data-cat="process" data-grp="med" cx="572" cy="316" r="6" fill="#60a5fa" stroke="#1e3a8a" stroke-width="1.4"/>
+        <circle class="svg-part" data-id="be_stym" data-cat="opening" data-grp="med" cx="328" cy="328" r="5" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.2"/>
+        <circle class="svg-part" data-id="be_stym" data-cat="opening" data-grp="med" cx="592" cy="328" r="5" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.2"/>
+        <ellipse class="svg-part" data-id="be_mast" data-cat="process" data-grp="med" cx="300" cy="340" rx="16" ry="22" transform="rotate(-18 300 340)" fill="#93c5fd" stroke="#1e40af" stroke-width="1.5"/>
+        <ellipse class="svg-part" data-id="be_mast" data-cat="process" data-grp="med" cx="620" cy="340" rx="16" ry="22" transform="rotate(18 620 340)" fill="#93c5fd" stroke="#1e40af" stroke-width="1.5"/>
+        <ellipse class="svg-part" data-id="be_jug" data-cat="opening" data-grp="med" cx="398" cy="340" rx="12" ry="8" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4"/>
+        <ellipse class="svg-part" data-id="be_jug" data-cat="opening" data-grp="med" cx="522" cy="340" rx="12" ry="8" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4"/>
+        <!-- Posterior field -->
+        ${P("be_pl_occ","fossa","M 310 416 C 350 478, 570 478, 610 416 L 560 402 L 460 426 L 360 402 Z","#fde68a","#b45309",1.5,"","post")}
+        <ellipse class="svg-part" data-id="be_mag" data-cat="opening" data-grp="post" cx="460" cy="390" rx="34" ry="28" fill="#f8fafc" stroke="#991b1b" stroke-width="2.2"/>
+        <ellipse class="svg-part" data-id="be_cond" data-cat="joint" data-grp="post" cx="416" cy="378" rx="11" ry="18" transform="rotate(24 416 378)" fill="#c4b5fd" stroke="#5b21b6" stroke-width="1.6"/>
+        <ellipse class="svg-part" data-id="be_cond" data-cat="joint" data-grp="post" cx="504" cy="378" rx="11" ry="18" transform="rotate(-24 504 378)" fill="#c4b5fd" stroke="#5b21b6" stroke-width="1.6"/>
+        ${P("be_poe","process","M 318 480 Q 460 458 602 480 M 355 446 Q 460 432 565 446 M 460 426 L 460 472","none","#1e40af",3.2,"","post")}
+        <circle class="svg-part" data-id="be_poe" data-cat="process" data-grp="post" cx="460" cy="472" r="7" fill="#60a5fa" stroke="#1e3a8a" stroke-width="1.4"/>
+        <!-- Labels -->
+        ${L(460,116,705,98,709,101,"For. incisivum")}
+        ${L(516,198,705,176,709,179,"For. palatinum majus")}
+        ${L(508,238,705,228,709,231,"Choanae / Vomer")}
+        ${L(542,284,705,264,709,267,"For. ovale & spinosum")}
+        ${L(612,276,705,296,709,299,"Fossa mandibularis (ATM)")}
+        ${L(572,316,705,328,709,331,"Proc. styloideus / stylomast.")}
+        ${L(620,340,705,360,709,363,"Proc. mastoideus")}
+        ${L(522,340,705,392,709,395,"For. jugulare / Can. caroticus")}
+        ${L(504,378,705,424,709,427,"Condylus occipitalis")}
+        ${L(460,472,705,468,709,471,"Protuberantia / Planum nuchale")}
+      </svg>`,
+
+      // 3: 1.4.1 SUTURAE & 1.4.2 ATM / TMZ (DINAMIČNI SIMULATOR!)
+      () => `<svg id="atmSvg" viewBox="0 0 940 560" class="w-full h-auto" aria-label="ATM simulator">
+        <text class="svg-label" x="315" y="24" text-anchor="middle" style="font-size:11.5px;">SAGITALNI PRESJEK TMZ-a (klikni gumbe iznad za animaciju!)</text>
+        <text class="svg-label" x="775" y="24" text-anchor="middle" style="font-size:11px;">BILATERALNI PRIKAZ (odozgo · ~160° kut osi)</text>
+        <!-- Temporal bone static -->
+        <path d="M 110 85 L 495 85 L 495 162 C 470 162, 452 178, 434 176 L 418 148 C 392 108, 326 108, 294 148 Q 252 186 205 148 L 110 148 Z" fill="var(--bone-fill)" stroke="var(--bone-stroke)" stroke-width="2.2"/>
+        <circle cx="468" cy="148" r="14" fill="#fca5a5" stroke="#991b1b" stroke-width="1.5" opacity="0.5"/>
+        <text class="svg-sub" x="468" y="128" text-anchor="middle">Porus ext.</text>
+        <!-- Articular surfaces on temporal -->
+        ${P("at_tub","joint","M 205 148 Q 252 186 294 148 L 294 156 Q 252 195 205 156 Z","#93c5fd","#1e40af",1.4)}
+        ${P("at_fov","joint","M 294 148 C 326 108, 382 108, 404 134 L 398 140 C 378 117, 328 117, 298 154 Z","#38bdf8","#0c4a6e",1.4)}
+        ${P("at_tymp","bone","M 404 134 L 424 164 L 418 168 L 398 140 Z","#cbd5e1","#475569",1.4)}
+        <!-- Upper Teeth (static maxilla) -->
+        <path d="M 60 228 L 178 228 L 178 260 L 60 260 Z" fill="#e8dfcc" stroke="var(--bone-stroke)" stroke-width="1.8"/>
+        ${[76,102,128,152].map(x => `<rect x="${x}" y="260" width="18" height="16" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>`).join("")}
+        <text class="svg-sub" x="118" y="247" text-anchor="middle">Maxilla</text>
+        <!-- M. pterygoideus lateralis (caput sup. -> disc, caput inf. -> fovea pterygoidea) -->
+        ${P("at_pt_lat","muscle","M 162 152 L 294 150 L 294 162 L 162 172 Z","#fdba74","#9a3412",1.3,"deep-el")}
+        ${P("at_pt_lat","muscle","M 162 178 L 326 196 L 322 212 L 162 198 Z","#fb923c","#9a3412",1.3,"deep-el")}
+        <!-- Bilaminar retroarticular zone behind disc -->
+        ${P("at_bilam","muscle","M 394 139 Q 418 145 436 158 L 416 178 Q 402 168 394 160 Z","#fecdd3","#be123c",1.4,"deep-el")}
+        <!-- Discus articularis + upper chamber -->
+        <g id="atmDiscGroup" class="atm-anim">
+          ${P("at_kom_g","sinus","M 304 139 Q 348 119 390 135 Q 348 148 304 139 Z","#5eead4","#0f766e",1.2,"deep-el")}
+          ${P("at_disc","joint","M 298 148 Q 348 162 394 140 Q 403 149 396 160 Q 348 158 296 168 Q 289 157 298 148 Z","#8b5cf6","#4c1d95",1.8)}
+        </g>
+        <!-- Mandible group (translates + rotates around condyle) -->
+        <g id="atmMandWrap" class="atm-anim">
+          <g id="atmMandRot" class="atm-anim" style="transform-origin: 348px 186px;">
+            ${P("at_kom_d","sinus","M 314 168 Q 348 161 382 168 Q 348 175 314 168 Z","#99f6e4","#0f766e",1.1,"deep-el")}
+            <path d="M 326 176 L 370 176 L 368 232 L 382 325 L 106 325 L 102 282 L 318 282 L 318 235 L 270 232 L 266 196 L 318 214 Z" fill="var(--bone-fill)" stroke="var(--bone-stroke)" stroke-width="2.2"/>
+            ${[112,138,164,188].map(x => `<rect x="${x}" y="266" width="18" height="16" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>`).join("")}
+            <ellipse class="svg-part" data-id="at_cond" data-cat="joint" cx="348" cy="186" rx="22" ry="14" fill="#c4b5fd" stroke="#5b21b6" stroke-width="2"/>
+          </g>
+        </g>
+        <!-- Capsule & Ligaments -->
+        ${P("at_caps","joint","M 282 152 L 302 204 M 412 146 L 388 206","none","#7c3aed",2,"deep-el")}
+        ${P("at_lig_lat","joint","M 244 162 L 336 226","none","#4338ca",4,"deep-el")}
+        ${P("at_lig_styl","joint","M 444 182 L 384 306","none","#6366f1",3,"deep-el")}
+        ${P("at_lig_sphen","joint","M 218 166 L 328 242","none","#0891b2",2.6,"deep-el")}
+        ${P("at_raphe","joint","M 186 198 L 246 276","none","#d97706",2.4,"deep-el")}
+        <!-- Labels -->
+        ${L(246,168,148,108,144,111,"Tuberculum articulare","end")}
+        ${L(346,120,346,66,346,58,"Fovea articularis (fibrohrsk.)","middle")}
+        ${L(412,146,522,118,526,121,"Pars tympanica (nezglobna)")}
+        ${L(416,158,522,148,526,151,"Bilaminarna zona","start","deep-el")}
+        ${L(346,152,522,178,526,181,"Discus (bikonkavan)")}
+        ${L(348,186,522,208,526,211,"Condylus mandibulae")}
+        ${L(418,242,522,238,526,241,"Lig. stylomandibulare","start","deep-el")}
+        ${L(176,172,58,172,54,175,"M. pteryg. lat. (sup./inf.)","end","deep-el")}
+        ${L(290,192,150,206,146,209,"Lig. laterale / sphen.","end","deep-el")}
+        ${L(214,236,150,362,146,365,"Raphe (ne-čahurna!)","end","deep-el")}
+        <text id="atmStatusText" class="svg-label" x="315" y="438" text-anchor="middle" style="font-size:11.5px; fill:var(--primary);">Ishodišni položaj: kondil na fovea articularis, mali slobodni razmak zubi</text>
+
+        <!-- RIGHT: Bilateral Diduction View + ~160° Condylar Axis Angle -->
+        <rect x="650" y="45" width="250" height="352" rx="16" fill="var(--card)" stroke="var(--border)" stroke-width="1.5"/>
+        <text class="svg-sub" x="775" y="64" text-anchor="middle">NATRAG (foramen magnum ↓)</text>
+        <ellipse cx="775" cy="96" rx="16" ry="12" fill="var(--surface)" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="3,2"/>
+        <!-- Oblique condylar axes (~160°) -->
+        <line x1="684" y1="130" x2="775" y2="115" stroke="#0f7c8a" stroke-width="1.3" stroke-dasharray="4,3" pointer-events="none"/>
+        <line x1="866" y1="130" x2="775" y2="115" stroke="#0f7c8a" stroke-width="1.3" stroke-dasharray="4,3" pointer-events="none"/>
+        <text class="svg-sub" x="775" y="138" text-anchor="middle" style="fill:#0f7c8a;font-weight:700;">~160°</text>
+        <text class="svg-sub" x="706" y="158" text-anchor="middle">DESNI (R)</text>
+        <text class="svg-sub" x="844" y="158" text-anchor="middle">LIJEVI (L)</text>
+        <ellipse cx="710" cy="126" rx="22" ry="10" transform="rotate(-10 710 126)" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4"/>
+        <ellipse cx="840" cy="126" rx="22" ry="10" transform="rotate(10 840 126)" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4"/>
+        <g id="bilatBar" class="atm-anim" style="transform-origin: 710px 126px;">
+          <path d="M 710 126 L 775 295 L 840 126" fill="none" stroke="var(--bone-stroke)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle id="bilatR" cx="710" cy="126" r="8.5" fill="#16a34a" stroke="#14532d" stroke-width="1.5"/>
+          <circle id="bilatL" cx="840" cy="126" r="8.5" fill="#0f7c8a" stroke="#0a5560" stroke-width="1.5"/>
+        </g>
+        <text class="svg-sub" x="775" y="344" text-anchor="middle">NAPRIJED (brada)</text>
+        <text id="bilatStatusText" class="svg-sub" x="775" y="372" text-anchor="middle" style="font-weight:700; fill:var(--ink);">Simetrični položaj mirovanja</text>
+
+        <!-- BOTTOM: 1.4.1 Suturae summary bar -->
+        <rect x="40" y="464" width="860" height="80" rx="14" fill="var(--card)" stroke="var(--border)" stroke-width="1.5"/>
+        ${P("at_sut","joint","M 75 504 L 135 504 L 145 494 L 155 514 L 165 494 L 175 514 L 185 504 L 245 504","none","#5b21b6",3.5)}
+        <text class="svg-label" x="275" y="494">1.4.1. Šavovi lubanje (sutura serrata):</text>
+        <text class="svg-sub" x="275" y="512">Sutura coronalis (frontale ↔ parietalia) · Sutura sagittalis (medijano) · Sutura lambdoidea (parietalia ↔ occipitale)</text>
+        <text class="svg-sub" x="275" y="528">Elastičnost kod poroda i rasta lubanje → od 3. desetljeća postupna zamjena SINOSTOZAMA!</text>
+      </svg>`,
+
+      // 4: 1.5.1 ORBITA
+      () => `<svg viewBox="0 0 920 430" class="w-full h-auto" aria-label="1.5.1 Orbita">
+        <text class="svg-label" x="255" y="26" text-anchor="middle">PREDNJI POGLED U DESNU ORBITU (4 stijenke &amp; otvori)</text>
+        <text class="svg-label" x="690" y="26" text-anchor="middle">MEDIJALNA STIJENKA (ISPRAVLJENI SPOJ!)</text>
+        <!-- Orbit pyramid front view -->
+        ${P("or_sup","bone","M 105 90 Q 255 54 405 90 L 325 186 L 185 186 Z","#e9dcc2")}
+        ${P("or_inf","bone","M 105 330 Q 255 362 405 330 L 325 256 L 185 256 Z","#e2d6bc")}
+        ${P("or_med","bone","M 105 90 L 185 186 L 185 256 L 105 330 Z","#cbe5e0","#0f766e",1.8)}
+        ${P("or_lat","bone","M 405 90 L 325 186 L 325 256 L 405 330 Z","#d8e2e8","#475569",1.8)}
+        <!-- Apex and fissures -->
+        <rect x="185" y="186" width="140" height="70" rx="14" fill="var(--svg-bg)" stroke="var(--bone-stroke)" stroke-width="1.2" pointer-events="none"/>
+        <circle class="svg-part" data-id="or_opt" data-cat="opening" cx="218" cy="212" r="11" fill="#fca5a5" stroke="#991b1b" stroke-width="1.8"/>
+        ${P("or_fos","opening","M 238 214 L 336 140 L 348 152 L 246 226 Z","#f87171","#991b1b",1.6)}
+        ${P("or_foi","opening","M 244 236 L 352 294 L 340 306 L 236 246 Z","#f87171","#991b1b",1.6)}
+        <circle class="svg-part" data-id="or_inf_c" data-cat="opening" cx="242" cy="364" r="7" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4"/>
+        <circle class="svg-part" data-id="or_ethm" data-cat="opening" cx="152" cy="144" r="5" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.2"/>
+        <circle class="svg-part" data-id="or_ethm" data-cat="opening" cx="174" cy="170" r="5" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.2"/>
+        <ellipse class="svg-part" data-id="or_lac" data-cat="opening" cx="128" cy="286" rx="10" ry="15" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.4"/>
+        ${L(255,96,255,54,255,48,"Krov: frontale + ala minor","middle")}
+        ${L(218,212,218,212,218,215,"II","middle")}
+        ${L(332,146,422,124,426,127,"Fiss. orb. sup. (III,IV,V1,VI)")}
+        ${L(346,300,422,296,426,299,"Fiss. orb. inf. (V2, v. ophth. inf.)")}
+        ${L(128,286,52,298,48,301,"Saccus lacrimalis","end")}
+        ${L(242,364,242,396,242,408,"For. infraorbitale","middle")}
+        ${L(162,156,52,142,48,145,"For. ethmoidalia","end")}
+        <!-- Right panel: Medial wall sequence -->
+        <rect x="520" y="64" width="365" height="310" rx="16" fill="var(--card)" stroke="var(--border)" stroke-width="1.4"/>
+        <text class="svg-sub" x="702" y="90" text-anchor="middle">NAPRIJED → NATRAG (4 kosti u nizu!)</text>
+        ${P("or_med","bone","M 548 118 L 622 118 L 622 308 L 548 308 Z","#93c5fd","#1e40af",1.5)}
+        ${P("or_med","bone","M 626 118 L 678 118 L 678 308 L 626 308 Z","#fde68a","#b45309",1.5)}
+        ${P("or_med","bone","M 682 118 L 788 118 L 788 308 L 682 308 Z","#5eead4","#0f766e",1.5)}
+        ${P("or_med","bone","M 792 118 L 856 118 L 856 308 L 792 308 Z","#c4b5fd","#5b21b6",1.5)}
+        <text class="svg-label" x="585" y="210" text-anchor="middle">1.</text>
+        <text class="svg-sub" x="585" y="228" text-anchor="middle">Maxilla</text>
+        <text class="svg-sub" x="585" y="242" text-anchor="middle">(p. front.)</text>
+        <text class="svg-label" x="652" y="210" text-anchor="middle">2.</text>
+        <text class="svg-sub" x="652" y="228" text-anchor="middle">Os</text>
+        <text class="svg-sub" x="652" y="242" text-anchor="middle">lacrimale</text>
+        <text class="svg-label" x="735" y="210" text-anchor="middle">3.</text>
+        <text class="svg-sub" x="735" y="228" text-anchor="middle">Lamina orb.</text>
+        <text class="svg-sub" x="735" y="242" text-anchor="middle">(ethmoidale)</text>
+        <text class="svg-label" x="824" y="210" text-anchor="middle">4.</text>
+        <text class="svg-sub" x="824" y="228" text-anchor="middle">Corpus</text>
+        <text class="svg-sub" x="824" y="242" text-anchor="middle">(sphen.)</text>
+        <text class="svg-sub" x="702" y="344" text-anchor="middle">Word ispravak: os palatinum daje samo sićušni proc. orbitalis u dnu!</text>
+      </svg>`,
+
+      // 5: 1.5.2 CAVITAS NASI
+      () => `<svg viewBox="0 0 920 430" class="w-full h-auto" aria-label="1.5.2 Cavitas nasi">
+        <text class="svg-label" x="245" y="26" text-anchor="middle">LATERALNA STIJENKA NOSA (3 školjke i ušća)</text>
+        <text class="svg-label" x="695" y="26" text-anchor="middle">NOSNA PREGRADA (Septum nasi)</text>
+        <!-- Lateral wall -->
+        ${P("na_krov","bone","M 88 122 Q 210 74 398 118 L 398 134 Q 210 92 88 138 Z","#e9dcc2")}
+        ${P("na_dno","bone","M 88 324 L 398 324 L 398 346 L 88 346 Z","#d6c9a5")}
+        ${P("na_rec","sinus","M 326 126 L 388 126 L 388 164 L 326 164 Z","#99f6e4","#0f766e",1.4,"deep-el")}
+        ${P("na_cs","sinus","M 184 150 Q 260 142 326 168 L 318 192 Q 260 168 184 176 Z","#5eead4","#0f766e",1.6)}
+        ${P("na_cm","sinus","M 134 202 Q 238 188 348 220 L 338 250 Q 238 220 134 232 Z","#5eead4","#0f766e",1.6)}
+        ${P("na_ci","sinus","M 118 268 Q 238 254 358 282 L 350 310 Q 238 284 118 296 Z","#2dd4bf","#0f766e",1.8)}
+        <circle class="svg-part deep-el" data-id="na_hiat" data-cat="opening" cx="242" cy="236" r="9" fill="#fca5a5" stroke="#991b1b" stroke-width="1.5"/>
+        <circle class="svg-part" data-id="na_sph" data-cat="opening" cx="372" cy="188" r="9" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.6"/>
+        ${L(366,138,424,108,428,111,"Recessus sphenoethmoidalis","start","deep-el")}
+        <text class="svg-sub" x="428" y="124">(ušće sinus sphenoidalis)</text>
+        ${L(312,174,424,164,428,167,"Meatus sup. ← stražnji etmoid")}
+        ${L(372,188,424,196,428,199,"For. sphenopalatinum")}
+        ${L(242,236,424,236,428,239,"Meatus med. ← max. + front. + pred. etm.")}
+        ${L(344,296,424,296,428,299,"Meatus inf. ← can. nasolacrimalis (suze)")}
+        ${L(245,346,245,382,245,392,"Dno: Palatum durum (2/3 + 1/3)","middle")}
+        <!-- Septum nasi -->
+        ${P("na_krov","bone","M 595 112 L 818 112 L 818 128 L 595 128 Z","#e9dcc2")}
+        ${P("na_sep_e","bone","M 622 128 L 784 128 L 784 222 L 622 196 Z","#cbe5e0","#0f766e",1.8)}
+        ${P("na_sep_v","bone","M 622 198 L 784 222 L 818 320 L 622 320 Z","#d6c9a5","#6e5f3e",1.8)}
+        ${P("na_sep_c","joint","M 548 188 L 622 128 L 622 320 L 570 320 Z","#e2e8f0","#475569",1.6,"deep-el")}
+        ${P("na_dno","bone","M 570 320 L 818 320 L 818 342 L 570 342 Z","#e8dfcc")}
+        <text class="svg-label" x="708" y="168" text-anchor="middle">Lamina perp.</text>
+        <text class="svg-sub" x="708" y="182" text-anchor="middle">(os ethmoidale)</text>
+        <text class="svg-label" x="708" y="272" text-anchor="middle">Vomer</text>
+        <text class="svg-label" x="590" y="264" text-anchor="middle" style="font-size:9px;">Hrskavica</text>
+      </svg>`,
+
+      // 6: 1.5.3 CAVITAS ORIS
+      () => `<svg viewBox="0 0 920 420" class="w-full h-auto" aria-label="1.5.3 Cavitas oris">
+        <text class="svg-label" x="235" y="26" text-anchor="middle">KROV: KOŠTANO NEPCE (odozdo)</text>
+        <text class="svg-label" x="685" y="26" text-anchor="middle">DNO USNE ŠUPLJINE (sagitalno / mišići)</text>
+        <!-- Hard palate -->
+        ${P("or2_alv","joint","M 95 298 L 95 162 Q 235 48 375 162 L 375 298 L 342 298 L 342 172 Q 235 84 128 172 L 128 298 Z","#c4b5fd","#5b21b6",1.6)}
+        ${P("or2_max","bone","M 128 232 L 128 172 Q 235 84 342 172 L 342 232 Z","#e9dcc2")}
+        ${P("or2_pal","bone","M 128 232 L 342 232 L 342 292 L 246 292 L 235 308 L 224 292 L 128 292 Z","#d8c3d8","#6b21a8",1.7)}
+        <line x1="235" y1="100" x2="235" y2="306" stroke="#5b21b6" stroke-width="2" pointer-events="none"/>
+        <circle class="svg-part" data-id="or2_inc" data-cat="opening" cx="235" cy="134" r="9" fill="#fca5a5" stroke="#991b1b" stroke-width="1.6"/>
+        <circle class="svg-part" data-id="or2_pmaj" data-cat="opening" cx="152" cy="272" r="8" fill="#fca5a5" stroke="#991b1b" stroke-width="1.6"/>
+        <circle class="svg-part" data-id="or2_pmaj" data-cat="opening" cx="318" cy="272" r="8" fill="#fca5a5" stroke="#991b1b" stroke-width="1.6"/>
+        ${L(235,134,398,108,402,111,"For. incisivum")}
+        ${L(285,186,398,176,402,179,"Proc. palatinus (2/3)")}
+        ${L(318,272,398,268,402,271,"For. palatinum majus")}
+        ${L(235,308,235,358,235,368,"Spina nasalis posterior (lam. horiz. 1/3)","middle")}
+        <!-- Floor of mouth sagittal -->
+        <rect x="522" y="68" width="356" height="292" rx="16" fill="var(--card)" stroke="var(--border)" stroke-width="1.4"/>
+        <!-- Mandible cross section -->
+        <path d="M 568 152 Q 568 118 594 118 Q 612 118 612 156 L 606 238 Q 588 264 568 238 Z" fill="var(--bone-fill)" stroke="var(--bone-stroke)" stroke-width="2"/>
+        <!-- Hyoid bone cross section -->
+        <rect x="782" y="256" width="36" height="28" rx="8" fill="var(--bone-fill)" stroke="var(--bone-stroke)" stroke-width="2"/>
+        <!-- 3 floor muscles -->
+        ${P("or2_genio","muscle","M 612 198 L 784 260 L 782 272 L 610 214 Z","#fdba74","#9a3412",1.5,"deep-el")}
+        ${P("or2_mylo","muscle","M 610 220 L 782 274 L 780 288 L 606 238 Z","#fb923c","#9a3412",1.6)}
+        ${P("or2_dig","muscle","M 596 244 L 780 292 L 776 310 L 586 258 Z","#f97316","#7c2d12",1.5,"deep-el")}
+        <text class="svg-sub" x="590" y="182" text-anchor="middle">Mandib.</text>
+        <text class="svg-sub" x="800" y="274" text-anchor="middle">Hioid</text>
+        ${L(696,228,742,146,746,149,"M. geniohyoideus","start","deep-el")}
+        <text class="svg-sub" x="746" y="162">(spina mentalis INF.!)</text>
+        ${L(696,256,742,202,746,205,"M. mylohyoideus")}
+        <text class="svg-sub" x="746" y="218">(diaphragma oris · V3)</text>
+        ${L(666,280,680,336,684,339,"M. digastricus (v. ant.)","start","deep-el")}
+      </svg>`,
+
+      // 7: 1.6 BOČNE JAME LICA (TEMPORALIS, INFRATEMPORALIS, PTERYGOPALATINA)
+      () => `<svg viewBox="0 0 940 460" class="w-full h-auto" aria-label="1.6 Bočne jame lica">
+        <text class="svg-label" x="235" y="26" text-anchor="middle">BOČNI POGLED (komunikacija 3 jame)</text>
+        <text class="svg-label" x="695" y="26" text-anchor="middle">SHEMA 5 IZLAZA: FOSSA PTERYGOPALATINA</text>
+        <!-- Fossa temporalis -->
+        ${P("lj_ft","fossa","M 122 162 C 130 68, 338 68, 352 178 L 238 190 L 146 184 Z","#fef3c7","#b45309",1.8)}
+        ${P("lj_ft_med","bone","M 178 134 C 218 92, 290 92, 316 144 L 288 178 L 194 178 Z","#e9dcc2","#8c7b56",1.4,"deep-el")}
+        ${P("lj_ft_ant","bone","M 118 140 L 148 140 L 146 196 L 116 196 Z","#93c5fd","#1e40af",1.6)}
+        <!-- Zygomatic arch divider -->
+        <rect x="116" y="196" width="236" height="18" rx="6" fill="var(--bone-fill)" stroke="var(--bone-stroke)" stroke-width="1.8" pointer-events="none"/>
+        <text class="svg-sub" x="234" y="208" text-anchor="middle">Arcus zygomaticus</text>
+        <!-- Fossa infratemporalis -->
+        ${P("lj_fi","fossa","M 146 218 L 328 218 L 328 346 L 146 346 Z","#e0f2fe","#0369a1",1.8)}
+        <circle class="svg-part deep-el" data-id="lj_fi_ov" data-cat="opening" cx="272" cy="236" r="10" fill="#fca5a5" stroke="#991b1b" stroke-width="1.5"/>
+        <circle class="svg-part deep-el" data-id="lj_fi_fm" data-cat="opening" cx="272" cy="316" r="10" fill="#fca5a5" stroke="#991b1b" stroke-width="1.5"/>
+        <!-- Pterygomaxillary fissure + fossa pterygopalatina -->
+        ${P("lj_fp_ptm","opening","M 134 226 L 154 226 L 154 318 L 134 318 Z","#f87171","#991b1b",1.5)}
+        ${P("lj_fp","fossa","M 76 226 L 134 226 L 134 318 L 76 318 Z","#ede9fe","#6d28d9",1.8)}
+        ${L(246,120,382,110,386,113,"Fossa temporalis (m. temporalis)")}
+        ${L(130,162,48,144,44,147,"Facies temp. (zyg.)","end")}
+        ${L(272,236,382,236,386,239,"For. ovale & spinosum (V3)","start","deep-el")}
+        ${L(272,316,382,316,386,319,"For. mandibulae (TA2)","start","deep-el")}
+        ${L(144,274,144,390,144,402,"Fissura pterygomaxillaris","middle")}
+        <!-- Right panel: 5 exits diagram -->
+        <rect x="502" y="54" width="406" height="366" rx="16" fill="var(--card)" stroke="var(--border)" stroke-width="1.5"/>
+        <rect class="svg-part" data-id="lj_fp" data-cat="fossa" x="646" y="182" width="118" height="94" rx="14" fill="#ede9fe" stroke="#5b21b6" stroke-width="2.2"/>
+        <text class="svg-label" x="705" y="226" text-anchor="middle">FOSSA</text>
+        <text class="svg-label" x="705" y="242" text-anchor="middle">PTERYGOPALATINA</text>
+        <!-- Top exit: Fiss. orb. inf. -->
+        ${P("lj_fp_foi","opening","M 676 92 L 734 92 L 734 152 L 676 152 Z","#fca5a5","#991b1b",1.6)}
+        <line x1="705" y1="152" x2="705" y2="182" stroke="#991b1b" stroke-width="2.5" pointer-events="none"/>
+        <text class="svg-label" x="705" y="118" text-anchor="middle">GORE → Orbita</text>
+        <text class="svg-sub" x="705" y="134" text-anchor="middle">Fiss. orb. inf.</text>
+        <!-- Right exit: For. rotundum & can. pteryg. -->
+        ${P("lj_fp_rot","opening","M 792 188 L 892 188 L 892 270 L 792 270 Z","#fca5a5","#991b1b",1.6)}
+        <line x1="764" y1="229" x2="792" y2="229" stroke="#991b1b" stroke-width="2.5" pointer-events="none"/>
+        <text class="svg-label" x="842" y="218" text-anchor="middle">STRAGA</text>
+        <text class="svg-sub" x="842" y="234" text-anchor="middle">For. rotundum</text>
+        <text class="svg-sub" x="842" y="248" text-anchor="middle">(V2) + Vidijev</text>
+        <!-- Bottom exit: Can. palatinus major -->
+        ${P("lj_fp_pal","opening","M 648 312 L 762 312 L 762 384 L 648 384 Z","#fca5a5","#991b1b",1.6)}
+        <line x1="705" y1="276" x2="705" y2="312" stroke="#991b1b" stroke-width="2.5" pointer-events="none"/>
+        <text class="svg-label" x="705" y="344" text-anchor="middle">DOLJE → Usta</text>
+        <text class="svg-sub" x="705" y="360" text-anchor="middle">Can. palatinus major</text>
+        <!-- Left exit: For. sphenopalatinum -->
+        ${P("lj_fp_sph","opening","M 520 188 L 620 188 L 620 270 L 520 270 Z","#fca5a5","#991b1b",1.6)}
+        <line x1="620" y1="229" x2="646" y2="229" stroke="#991b1b" stroke-width="2.5" pointer-events="none"/>
+        <text class="svg-label" x="570" y="218" text-anchor="middle">MEDIJALNO</text>
+        <text class="svg-sub" x="570" y="234" text-anchor="middle">→ Nos (For.</text>
+        <text class="svg-sub" x="570" y="248" text-anchor="middle">sphenopalat.)</text>
+        <text class="svg-sub" x="705" y="408" text-anchor="middle">Lateralno (izvan ravnine): fissura pterygomaxillaris ↔ fossa infratemporalis!</text>
+      </svg>`
+    ];
+
+    // GLOBALNO STANJE
+    let curTab = 0;
+    let labelsOn = true;
+    let deepOn = true;
+    let catMode = false;
+    let selectedId = null;
+
+    function toggleTheme() {
+      const r = document.documentElement;
+      const isDark = r.getAttribute("data-theme") === "dark";
+      if (isDark) {
+        r.removeAttribute("data-theme");
+        r.classList.remove("dark");
+        document.getElementById("themeBtn").textContent = "Tamni prikaz";
+      } else {
+        r.setAttribute("data-theme", "dark");
+        r.classList.add("dark");
+        document.getElementById("themeBtn").textContent = "Svijetli prikaz";
+      }
+    }
+
+    function renderErrata() {
+      document.getElementById("errataGrid").innerHTML = ERRATA.map(([pg, cat, txt]) =>
+        `<div class="surface rounded-xl p-3">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <strong class="text-amber-700 dark:text-amber-400">${pg}</strong>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">${cat}</span>
+          </div>
+          <p class="muted leading-relaxed">${txt}</p>
+        </div>`
+      ).join("");
+    }
+
+    function selectTab(idx) {
+      curTab = idx;
+      selectedId = null;
+      document.querySelectorAll(".bone-tab").forEach(b => {
+        const active = Number(b.dataset.tab) === idx;
+        b.className = `bone-tab px-2.5 py-1.5 rounded-lg font-bold transition ${active ? "bg-[#0f7c8a] text-white" : "surface hover:border-[#0f7c8a]"}`;
+      });
+      const stage = document.getElementById("svgStage");
+      stage.innerHTML = TABS[idx]();
+      stage.classList.toggle("labels-hidden", !labelsOn);
+      stage.classList.toggle("cat-mode", catMode);
+      stage.classList.remove("svg-has-selection");
+      stage.querySelectorAll(".deep-el").forEach(el => el.classList.toggle("svg-deep-hidden", !deepOn));
+
+      // Kontrole specifične za prikaz
+      const sc = document.getElementById("tabSpecialControls");
+      sc.innerHTML = "";
+      if (idx === 1 || idx === 2) {
+        [
+          ["all", "Sve jame / polja"],
+          ["ant", "Prednja / -e"],
+          ["med", "Srednja / -e"],
+          ["post", "Stražnja / -e"]
+        ].forEach(([grp, lbl]) => {
+          const btn = document.createElement("button");
+          btn.className = `grp-btn px-2.5 py-1.5 rounded-lg font-bold transition ${grp === "all" ? "bg-[#0f7c8a] text-white" : "card hover:border-[#0f7c8a]"}`;
+          btn.textContent = lbl;
+          btn.onclick = () => filterSvgGrp(grp, btn);
+          sc.appendChild(btn);
+        });
+      } else if (idx === 3) {
+        [
+          ["rest", "Mirovanje"],
+          ["small", "Otvaranje (malo)"],
+          ["large", "Otvaranje (veliko)"],
+          ["elev", "Zatvaranje"],
+          ["pro", "Protruzija"],
+          ["ret", "Retruzija"],
+          ["did", "Didukcija → R"],
+          ["didL", "Didukcija → L"]
+        ].forEach(([mode, lbl]) => {
+          const btn = document.createElement("button");
+          btn.className = `atm-btn px-2.5 py-1.5 rounded-lg font-bold transition ${mode === "rest" ? "bg-[#0f7c8a] text-white" : "card hover:border-[#0f7c8a]"}`;
+          btn.textContent = lbl;
+          btn.onclick = () => setAtmState(mode, btn);
+          sc.appendChild(btn);
+        });
+      }
+
+      // Klik na SVG strukture
+      stage.querySelectorAll(".svg-part").forEach(el => {
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const id = el.getAttribute("data-id");
+          if (selectedId === id) clearSelection();
+          else showPartInfo(id);
+        });
+      });
+      stage.onclick = (e) => {
+        if (e.target.tagName && e.target.tagName.toLowerCase() === "svg") clearSelection();
+      };
+
+      // Izrada brzih chip-gumba
+      const ids = [];
+      stage.querySelectorAll(".svg-part").forEach(el => {
+        const id = el.getAttribute("data-id");
+        if (id && !ids.includes(id)) ids.push(id);
+      });
+      document.getElementById("chipCount").textContent = `${ids.length}/${ids.length}`;
+      document.getElementById("chipContainer").innerHTML = ids.map(id => {
+        const item = D[id];
+        return `<button data-chip="${id}" onclick="showPartInfo('${id}')" class="chip-btn px-2.5 py-1 rounded-lg text-xs font-semibold card hover:border-[#0f7c8a] transition">${item ? item.hr : id}</button>`;
+      }).join("");
+
+      resetInfoPanel();
+    }
+
+    function filterSvgGrp(grp, btn) {
+      document.querySelectorAll(".grp-btn").forEach(b => b.className = "grp-btn px-2.5 py-1.5 rounded-lg font-bold card hover:border-[#0f7c8a] transition");
+      btn.className = "grp-btn px-2.5 py-1.5 rounded-lg font-bold bg-[#0f7c8a] text-white transition";
+      const stage = document.getElementById("svgStage");
+      stage.querySelectorAll(".svg-part").forEach(el => {
+        const eg = el.getAttribute("data-grp");
+        if (grp === "all" || !eg || eg === grp) el.style.opacity = "";
+        else el.style.opacity = "0.14";
+      });
+    }
+
+    function setAtmState(mode, btn) {
+      document.querySelectorAll(".atm-btn").forEach(b => b.className = "atm-btn px-2.5 py-1.5 rounded-lg font-bold card hover:border-[#0f7c8a] transition");
+      btn.className = "atm-btn px-2.5 py-1.5 rounded-lg font-bold bg-[#0f7c8a] text-white transition";
+      const d = document.getElementById("atmDiscGroup");
+      const mw = document.getElementById("atmMandWrap");
+      const mr = document.getElementById("atmMandRot");
+      const txt = document.getElementById("atmStatusText");
+      const bilat = document.getElementById("bilatBar");
+      const bTxt = document.getElementById("bilatStatusText");
+      if (!d || !mw || !mr) return;
+      d.style.transform = "translate(0px, 0px)";
+      mw.style.transform = "translate(0px, 0px)";
+      mr.style.transform = "rotate(0deg)";
+      if (bilat) {
+        bilat.style.transformOrigin = "710px 126px";
+        bilat.style.transform = "translate(0px, 0px) rotate(0deg)";
+      }
+      if (bTxt) bTxt.textContent = "Simetrični pokret obaju zglobova";
+
+      if (mode === "rest") {
+        txt.textContent = "Ishodišni položaj: kondil na fovea articularis, mali slobodni razmak zubi";
+        if (bTxt) bTxt.textContent = "Simetrični položaj mirovanja";
+      } else if (mode === "small") {
+        mr.style.transform = "rotate(-10deg)";
+        txt.textContent = "Malo otvaranje (govor): pretežito ROTACIJA u donjoj komori (suprahioidni + gravitacija)";
+      } else if (mode === "large") {
+        d.style.transform = "translate(-92px, 28px)";
+        mw.style.transform = "translate(-92px, 28px)";
+        mr.style.transform = "rotate(-22deg)";
+        if (bilat) bilat.style.transform = "translate(0px, 20px)";
+        txt.textContent = "Veliko otvaranje: rotacija (donja) + klizanje na tuberculum (gornja komora) · donja glava pteryg. lat. + suprahioidni!";
+        if (bTxt) bTxt.textContent = "Oba kondila klize NAPRIJED (dolje na shemi)";
+      } else if (mode === "elev") {
+        d.style.transform = "translate(-12px, 2px)";
+        mw.style.transform = "translate(-12px, 2px)";
+        mr.style.transform = "rotate(-2deg)";
+        txt.textContent = "Zatvaranje: obrnuto — klizanje natrag-gore pa rotacija · elevatori + gornja glava pteryg. lat. kontrolira diskus!";
+      } else if (mode === "pro") {
+        d.style.transform = "translate(-78px, 22px)";
+        mw.style.transform = "translate(-78px, 26px)";
+        if (bilat) bilat.style.transform = "translate(0px, 22px)";
+        txt.textContent = "Protruzija: blagi razmak zubi + klizanje naprijed u gornjoj komori (obostrano pteryg. lat.!)";
+        if (bTxt) bTxt.textContent = "Oba kondila transliraju simetrično NAPRIJED";
+      } else if (mode === "ret") {
+        d.style.transform = "translate(14px, 0px)";
+        mw.style.transform = "translate(14px, 0px)";
+        if (bilat) bilat.style.transform = "translate(0px, -10px)";
+        txt.textContent = "Retruzija: stražnje klizanje u gornjoj komori (stražnja vlakna m. temporalis!)";
+        if (bTxt) bTxt.textContent = "Oba kondila vraćaju se NATRAG";
+      } else if (mode === "did") {
+        if (bilat) {
+          bilat.style.transformOrigin = "710px 126px";
+          bilat.style.transform = "translate(-4px, 0px) rotate(12deg)";
+        }
+        txt.textContent = "Didukcija → DESNO: R (radna) = rotacija oko vert. osi (+ mali Bennettov pomak); L (balansirajuća) = naprijed-dolje-medijalno!";
+        if (bTxt) bTxt.textContent = "R = rotacija · L = translacija (naprijed-med.)";
+      } else if (mode === "didL") {
+        if (bilat) {
+          bilat.style.transformOrigin = "840px 126px";
+          bilat.style.transform = "translate(4px, 0px) rotate(-12deg)";
+        }
+        txt.textContent = "Didukcija → LIJEVO: L (radna) = rotacija oko vert. osi (+ mali Bennettov pomak); R (balansirajuća) = naprijed-dolje-medijalno!";
+        if (bTxt) bTxt.textContent = "L = rotacija · R = translacija (naprijed-med.)";
+      }
+    }
+
+    function stepTab(dir) {
+      selectTab((curTab + dir + TABS.length) % TABS.length);
+    }
+
+    function showPartInfo(id) {
+      const item = D[id];
+      if (!item) return;
+      selectedId = id;
+      const stage = document.getElementById("svgStage");
+      stage.classList.add("svg-has-selection");
+      stage.querySelectorAll(".svg-part").forEach(el => {
+        el.classList.toggle("active-part", el.getAttribute("data-id") === id);
+      });
+      document.querySelectorAll(".chip-btn").forEach(b => {
+        const active = b.dataset.chip === id;
+        b.className = `chip-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition ${active ? "bg-[#0f7c8a] text-white" : "card hover:border-[#0f7c8a]"}`;
+      });
+      document.getElementById("infoBone").textContent = item.bone;
+      document.getElementById("infoCat").textContent = item.catLabel;
+      document.getElementById("infoHr").textContent = item.hr;
+      document.getElementById("infoLat").textContent = item.lat;
+      document.getElementById("infoPos").textContent = item.pos;
+      document.getElementById("infoDesc").textContent = item.desc;
+      document.getElementById("infoRel").textContent = item.rel;
+    }
+
+    function clearSelection() {
+      selectedId = null;
+      const stage = document.getElementById("svgStage");
+      stage.classList.remove("svg-has-selection");
+      stage.querySelectorAll(".svg-part").forEach(el => {
+        el.classList.remove("active-part");
+        el.style.opacity = "";
+      });
+      document.querySelectorAll(".chip-btn").forEach(b => {
+        b.className = "chip-btn px-2.5 py-1 rounded-lg text-xs font-semibold card hover:border-[#0f7c8a] transition";
+      });
+      resetInfoPanel();
+    }
+
+    function resetInfoPanel() {
+      document.getElementById("infoBone").textContent = "Odaberi strukturu";
+      document.getElementById("infoCat").textContent = "Atlas";
+      document.getElementById("infoHr").textContent = "Klikni na dio na slici";
+      document.getElementById("infoLat").textContent = "Cranium (1.3.1 → 1.6.3)";
+      document.getElementById("infoPos").textContent = "Odaberi bilo koji dio na SVG prikazu ili klikni chip-gumb ispod slike.";
+      document.getElementById("infoDesc").textContent = "—";
+      document.getElementById("infoRel").textContent = "—";
+    }
+
+    function toggleLabels() {
+      labelsOn = !labelsOn;
+      document.getElementById("btnLabels").textContent = labelsOn ? "Sakrij oznake (Ispitni mod)" : "Prikaži oznake";
+      document.getElementById("svgStage").classList.toggle("labels-hidden", !labelsOn);
+    }
+
+    function toggleDeep() {
+      deepOn = !deepOn;
+      document.getElementById("btnDeep").textContent = deepOn ? "Sakrij dublje / žive strukture" : "Prikaži dublje / žive strukture";
+      document.querySelectorAll(".deep-el").forEach(el => el.classList.toggle("svg-deep-hidden", !deepOn));
+    }
+
+    function toggleCatMode() {
+      catMode = !catMode;
+      document.getElementById("btnCat").textContent = catMode ? "Ukloni boje tipova" : "Bojaj po tipu dijela";
+      document.getElementById("svgStage").classList.toggle("cat-mode", catMode);
+      const leg = document.getElementById("catLegend");
+      leg.classList.toggle("hidden", !catMode);
+      leg.classList.toggle("flex", catMode);
+    }
+
+    function resetEverything() {
+      labelsOn = true; deepOn = true; catMode = false;
+      document.getElementById("btnLabels").textContent = "Sakrij oznake (Ispitni mod)";
+      document.getElementById("btnDeep").textContent = "Sakrij dublje / žive strukture";
+      document.getElementById("btnCat").textContent = "Bojaj po tipu dijela";
+      document.getElementById("catLegend").classList.add("hidden");
+      document.getElementById("catLegend").classList.remove("flex");
+      document.querySelectorAll(".exam-cb").forEach(c => { c.checked = false; });
+      hiddenCols.clear();
+      document.getElementById("tblSearch").value = "";
+      document.getElementById("tblBone").value = "all";
+      document.getElementById("tblCat").value = "all";
+      const qaSearch = document.getElementById("tmzQaSearch");
+      if (qaSearch) qaSearch.value = "";
+      renderTmzQuestions();
+      selectTab(curTab);
+      restoreTable();
+    }
+
+    // 20 KOMPLEKSNIH PITANJA ZA PROVJERU RAZUMIJEVANJA (WORD 002)
+    const TMZ_QA = [
+      ["Zašto se TMZ naziva parnim, kombiniranim zglobom i što to znači za pokrete mandibule?", "Postoje desni i lijevi TMZ, a oba su povezana istom mandibulom pa djeluju kao jedinstven funkcionalni sustav. Pri simetričnim pokretima kreću se približno jednako, dok kod lateralnih kretnji jedna strana pretežno rotira, a druga translira."],
+      ["Koje su dvije komore TMZ-a i čime su razdvojene?", "Gornja (diskotemporalna) i donja (diskomandibularna) komora, razdvojene discus articularis. Njegov rub povezan je s čahurom, a medijalno i lateralno diskus je dodatno vezan za kondil kolateralnim ligamentima."],
+      ["Koja se vrsta kretnje pretežno odvija u kojoj komori?", "U donjoj, diskomandibularnoj komori preteže rotacija kondila u odnosu na diskus; u gornjoj, diskotemporalnoj komori preteže translacija diskusa i kondila u odnosu na sljepoočnu kost. Kombinacija omogućuje širok opseg pokreta."],
+      ["Objasni razliku između manjeg i velikog otvaranja usta.", "Kod manjeg otvaranja prevladava rotacija kondila u donjoj komori. Kod većeg otvaranja toj se rotaciji pridružuje translacija kondilo-diskalnog kompleksa naprijed i dolje po zglobnoj kosini u gornjoj komori. U stvarnom pokretu te se komponente djelomično preklapaju."],
+      ["Zašto se protruzija često izvodi uz malo spuštanje mandibule?", "Mali razmak zubi olakšava pomicanje donjeg zubnog luka naprijed i smanjuje mogućnost sudaranja zubnih ploha. To nije jednako izraženo kod svih osoba niti se mora izvesti kao zaseban velik pokret."],
+      ["Opiši što se događa u lijevom i desnom TMZ-u pri pomaku mandibule udesno.", "Lijevi kondil na balansirajućoj strani translira naprijed, dolje i medijalno. Desni kondil na radnoj strani pretežno rotira oko vertikalne osi, uz mogući mali lateralni pomak (Bennettov pomak)."],
+      ["Što omogućuje različito gibanje kondila na radnoj i balansirajućoj strani?", "Mandibula je jedna kost povezana s oba TMZ-a. Zbog različitog položaja i smjera djelovanja obostranih mišićnih sila, jedan kondil može pretežno rotirati, dok drugi istodobno translira naprijed, dolje i medijalno."],
+      ["Što su radna i balansirajuća strana?", "Radna strana je strana prema kojoj se mandibula pomiče i na kojoj se obično odvija glavni kontakt zubi pri mljevenju hrane. Suprotna je balansirajuća strana; ondje kondil klizi naprijed, dolje i medijalno. Kontakt zubi na toj strani ovisi o okluziji i nije apsolutno isključen."],
+      ["Zašto sljepoočna zglobna površina uključuje i fossu mandibularis i tuberculum articulare?", "Fossa mandibularis prima kondil u početnom položaju, a tuberculum/eminentia articularis čini prednju kosinu preko koje kondil i diskus klize pri većem otvaranju i protruziji."],
+      ["Koji dio fosse mandibularis nije zglobna površina?", "Stražnji dio, iza fissura petrotympanica, nije opterećena zglobna ploha i nije prekriven fibrohrskavicom. Ne treba ga objašnjavati kao posebno udubljenje koje samo po sebi omogućuje rotaciju oko vertikalne osi."],
+      ["Opiši oblik i orijentaciju condylus mandibulae.", "Kondil je približno valjkast/ovalno-elipsoidni i izdužen poprečno. Uzdužna os pruža se od naprijed-lateralno prema natrag-medijalno; osi desnog i lijevog kondila približno zatvaraju kut od 160° i sastaju se neposredno ispred foramen magnum."],
+      ["Koja je građa i uloga discus articularis?", "Diskus je bikonkavna fibrohrskavična pločica s debljom prednjom i stražnjom trakom te tankom srednjom zonom. Prilagođava nesukladne zglobne plohe i raspodjeljuje opterećenje. Straga se nastavlja u dvoslojnu retroartikularnu (bilaminarnu) zonu s fibroelastičnom gornjom laminom, čvršćom donjom laminom i venskim spletom između njih."],
+      ["Što znači da su zglobne plohe nesukladne i kako diskus pomaže?", "Oblik kondila ne podudara se savršeno s oblikom fosse mandibularis i zglobne kvržice. Bikonkavni diskus popunjava prostor između njih, povećava funkcionalnu sukladnost i raspodjeljuje pritisak."],
+      ["Koje su glavne sveze TMZ-a i gdje se uklapa raphe pterygomandibularis?", "Klasično se opisuje lateralni/temporomandibularni ligament kao lateralno pojačanje čahure te akcesorne sveze lig. sphenomandibulare i lig. stylomandibulare. Raphe pterygomandibularis pruža se od hamulusa do retromolarnog područja i služi kao hvatište za m. buccinator i m. constrictor pharyngis superior; nije dio zglobne čahure."],
+      ["Opiši fiziološki položaj mirovanja mandibule.", "Mandibula je opuštena, zubi obično nisu u kontaktu i između njih postoji mali slobodni prostor. Kondil je u području fosse mandibularis, a diskus je pravilno smješten između kondila i temporalne zglobne površine."],
+      ["Kakva je zglobna čahura i zašto?", "Čahura je relativno tanka i labavija kako bi dopustila kombinaciju rotacije i translacije. Gore se hvata oko zglobnih površina temporalne kosti, a dolje oko vrata kondila. Lateralno je tradicionalno opisano pojačanje ligamentom, premda se njegova samostalna morfološka građa u novijim istraživanjima (2025. [4]) dovodi u pitanje."],
+      ["Opiši redoslijed zbivanja pri zatvaranju usta nakon širokog otvaranja.", "Kondil i diskus klize natrag i gore u gornjoj komori, zatim se završni dio zatvaranja dovršava rotacijom kondila u donjoj komori. Mišićno se aktiviraju masseter, prednja i srednja vlakna temporalis-a te pterygoideus medialis (uz kontrolu diskusa gornjom glavom pterygoideus lat.)."],
+      ["Zašto se rotacija i translacija pripisuju različitim komorama?", "Donja komora omogućuje pretežito rotaciju kondila u odnosu na diskus, a gornja pretežito klizanje kondilo-diskalnog kompleksa u odnosu na sljepoočnu kost. To je funkcionalna podjela, a ne tvrdnja da u stvarnom pokretu postoji samo jedna izolirana komponenta."],
+      ["Kojom su hrskavicom prekrivene zglobne plohe TMZ-a?", "Zglobne plohe kondila i temporalne kosti prekrivene su vlaknastom hrskavicom (fibrohrskavicom), a ne tipičnom hijalinom hrskavicom kakva prekriva mnoge druge sinovijalne zglobove. Sam diskus također je građen od fibrohrskavičnog tkiva."],
+      ["Objasni mehanizam velikog otvaranja usta.", "Najprije prevladava rotacija kondila u donjoj, diskomandibularnoj komori. Zatim se kondil i diskus zajedno pomiču naprijed i dolje po zglobnoj kosini u gornjoj, diskotemporalnoj komori. Donja glava m. pterygoideus lateralis i suprahioidni mišići sudjeluju u otvaranju, dok se aktivnost glavnih elevatora smanjuje."]
+    ];
+
+    function renderTmzQuestions() {
+      const q = (document.getElementById("tmzQaSearch")?.value || "").toLowerCase();
+      const filtered = TMZ_QA.map((item, idx) => ({ q: item[0], a: item[1], n: idx + 1 }))
+        .filter(x => `${x.q} ${x.a}`.toLowerCase().includes(q));
+      const cnt = document.getElementById("tmzQaCount");
+      if (cnt) cnt.textContent = `${filtered.length} / ${TMZ_QA.length} pitanja`;
+      const box = document.getElementById("tmzQaList");
+      if (!box) return;
+      box.innerHTML = filtered.map(x =>
+        `<details class="tmz-qa surface rounded-xl p-3.5 border border-[var(--border)] open:border-[#0f7c8a] transition-colors">
+          <summary class="cursor-pointer font-bold list-none flex items-start gap-2 select-none">
+            <span class="shrink-0 w-6 h-6 rounded-md bg-[#ede9fe] dark:bg-[#2d234a] text-[#4c1d95] dark:text-[#ddd6fe] text-[11px] font-extrabold flex items-center justify-center mt-0.5">${x.n}</span>
+            <span class="flex-1 leading-snug">${x.q}</span>
+            <span class="qa-chevron shrink-0 text-xs muted transition-transform mt-1">▾</span>
+          </summary>
+          <p class="muted mt-2.5 pt-2.5 border-t border-[var(--border)] leading-relaxed pl-8"><strong class="text-[#16a34a] dark:text-emerald-400">Odgovor:</strong> ${x.a}</p>
+        </details>`
+      ).join("");
+    }
+
+    function toggleAllTmzQa(open) {
+      document.querySelectorAll(".tmz-qa").forEach(el => { el.open = open; });
+    }
+
+    // INTERAKTIVNA TABLICA + ACTIVE RECALL
+    const ALL_ITEMS = Object.values(D);
+    let tblOrder = ALL_ITEMS.map((_, i) => i);
+    let sortKey = null, sortAsc = true;
+    const hiddenCols = new Set();
+
+    function initFilters() {
+      const bones = [...new Set(ALL_ITEMS.map(x => x.bone))];
+      const sel1 = document.getElementById("tblBone");
+      const sel2 = document.getElementById("fcFilter");
+      sel1.innerHTML = `<option value="all">Sva poglavlja (${ALL_ITEMS.length})</option>` + bones.map(b => `<option value="${b}">${b}</option>`).join("");
+      sel2.innerHTML = `<option value="all">Sve strukture (${ALL_ITEMS.length})</option><option value="review">Samo za ponavljanje</option>` + bones.map(b => `<option value="${b}">${b}</option>`).join("");
+    }
+
+    function updateExamCols() {
+      hiddenCols.clear();
+      document.querySelectorAll(".exam-cb:checked").forEach(c => hiddenCols.add(c.value));
+      renderTable();
+    }
+
+    function revealAllCells() {
+      document.querySelectorAll(".recall-cell").forEach(c => {
+        c.classList.remove("is-hidden");
+        c.classList.add("is-revealed");
+      });
+    }
+
+    function blurAllActiveCols() { renderTable(); }
+
+    function shuffleTable() {
+      for (let i = tblOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [tblOrder[i], tblOrder[j]] = [tblOrder[j], tblOrder[i]];
+      }
+      sortKey = null;
+      renderTable();
+    }
+
+    function restoreTable() {
+      tblOrder = ALL_ITEMS.map((_, i) => i);
+      sortKey = null;
+      renderTable();
+    }
+
+    function sortTable(k) {
+      if (sortKey === k) sortAsc = !sortAsc;
+      else { sortKey = k; sortAsc = true; }
+      renderTable();
+    }
+
+    function renderTable() {
+      const q = (document.getElementById("tblSearch").value || "").toLowerCase();
+      const b = document.getElementById("tblBone").value;
+      const c = document.getElementById("tblCat").value;
+      let list = tblOrder.map(i => ALL_ITEMS[i]).filter(x =>
+        (b === "all" || x.bone === b) &&
+        (c === "all" || x.cat === c) &&
+        `${x.hr} ${x.lat} ${x.bone} ${x.pos} ${x.desc} ${x.rel}`.toLowerCase().includes(q)
+      );
+      if (sortKey) {
+        list = list.slice().sort((a, z) => {
+          const r = (a[sortKey] || "").localeCompare(z[sortKey] || "", "hr");
+          return sortAsc ? r : -r;
+        });
+      }
+      document.getElementById("tblCount").textContent = `Prikazano: ${list.length} / ${ALL_ITEMS.length} struktura`;
+      const cell = (col, html) => {
+        const h = hiddenCols.has(col);
+        return `<td class="p-3 align-top recall-cell ${h ? "is-hidden" : ""}" onclick="if(this.classList.contains('is-hidden')||this.classList.contains('is-revealed')){this.classList.toggle('is-hidden');this.classList.toggle('is-revealed');}"><div class="recall-inner">${html}</div></td>`;
+      };
+      document.getElementById("tblBody").innerHTML = list.map(x =>
+        `<tr class="hover:bg-[#0f7c8a]/5">
+          ${cell("hr", `<div class="font-bold">${x.hr}</div><div class="text-xs latin text-[#0f7c8a]">${x.lat}</div>`)}
+          ${cell("bone", `<span class="text-xs font-semibold">${x.bone}</span>`)}
+          <td class="p-3 align-top"><span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#e3f1f3] dark:bg-[#1c353d] text-[#0a5560] dark:text-[#bfe6eb] whitespace-nowrap">${x.catLabel}</span></td>
+          ${cell("pos", `<strong>${x.pos}</strong> — ${x.desc}`)}
+          ${cell("rel", x.rel)}
+        </tr>`
+      ).join("");
+    }
+
+    // 3D FLASHCARDS
+    let fcDeck = ALL_ITEMS.map((_, i) => i);
+    let fcPos = 0, fcFlipped = false, fcMode = "all";
+    let fcMastered = new Set(), fcReview = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem("cranium_14_26_v2_fc_mastered") || "[]");
+      if (Array.isArray(saved)) fcMastered = new Set(saved);
+    } catch (e) {}
+
+    function saveFc() {
+      try { localStorage.setItem("cranium_14_26_v2_fc_mastered", JSON.stringify([...fcMastered])); } catch (e) {}
+    }
+
+    function setFcMode(m, btn) {
+      fcMode = m;
+      document.querySelectorAll(".fcmode-btn").forEach(b => b.className = "fcmode-btn px-2.5 py-1.5 rounded-lg font-bold surface");
+      btn.className = "fcmode-btn px-2.5 py-1.5 rounded-lg font-bold bg-[#0f7c8a] text-white";
+      renderCard();
+    }
+
+    function applyFcFilter() {
+      const f = document.getElementById("fcFilter").value;
+      fcDeck = [];
+      ALL_ITEMS.forEach((x, i) => {
+        if (f === "all") fcDeck.push(i);
+        else if (f === "review" && fcReview.has(i)) fcDeck.push(i);
+        else if (x.bone === f) fcDeck.push(i);
+      });
+      fcPos = 0;
+      renderCard();
+    }
+
+    function renderCard() {
+      document.getElementById("fcTotal").textContent = ALL_ITEMS.length;
+      document.getElementById("fcMastered").textContent = fcMastered.size;
+      document.getElementById("fcBar").style.width = `${Math.round((fcMastered.size / ALL_ITEMS.length) * 100)}%`;
+      if (!fcDeck.length) {
+        document.getElementById("fcBoneTag").textContent = "Prazno";
+        document.getElementById("fcCounter").textContent = "0 / 0";
+        document.getElementById("fcFront").textContent = "Nema kartica u ovom filtru";
+        document.getElementById("fcBackBody").innerHTML = "";
+        return;
+      }
+      if (fcPos >= fcDeck.length) fcPos = 0;
+      const x = ALL_ITEMS[fcDeck[fcPos]];
+      document.getElementById("fcBoneTag").textContent = x.bone;
+      document.getElementById("fcCounter").textContent = `${fcPos + 1} / ${fcDeck.length}`;
+      document.getElementById("fcFront").innerHTML = fcMode === "rev"
+        ? `<div class="text-base font-semibold">${x.pos}<br><span class="text-sm opacity-90">${x.desc}</span></div>`
+        : `<div>${x.hr}</div><div class="latin text-lg text-[#9fdcb7] mt-1">${x.lat}</div>`;
+      document.getElementById("fcBackTitle").textContent = `${x.hr} (${x.lat})`;
+      document.getElementById("fcBackCat").textContent = x.catLabel;
+      const body = document.getElementById("fcBackBody");
+      if (fcMode === "pos") body.innerHTML = `<div><strong>Položaj / Granice:</strong> ${x.pos}</div><div><strong>Opis:</strong> ${x.desc}</div>`;
+      else if (fcMode === "rel") body.innerHTML = `<div><strong>Prolazi / Komunikacije:</strong> ${x.rel}</div>`;
+      else body.innerHTML = `<div><strong class="text-[#0f7c8a]">Položaj:</strong> ${x.pos}</div><div><strong class="text-[#16a34a] dark:text-emerald-400">Opis:</strong> ${x.desc}</div><div><strong class="text-[#b86e00] dark:text-amber-300">Prolazi / Funkcija:</strong> ${x.rel}</div>`;
+      fcFlipped = false;
+      document.getElementById("fcInner").classList.remove("rotate-y-180");
+    }
+
+    function flipCard() {
+      if (!fcDeck.length) return;
+      fcFlipped = !fcFlipped;
+      document.getElementById("fcInner").classList.toggle("rotate-y-180", fcFlipped);
+    }
+
+    function nextCard() {
+      if (fcDeck.length) {
+        fcPos = (fcPos + 1) % fcDeck.length;
+        renderCard();
+      }
+    }
+
+    function prevCard() {
+      if (fcDeck.length) {
+        fcPos = (fcPos - 1 + fcDeck.length) % fcDeck.length;
+        renderCard();
+      }
+    }
+
+    function markCard(ok) {
+      if (!fcDeck.length) return;
+      const idx = fcDeck[fcPos];
+      if (ok) { fcMastered.add(idx); fcReview.delete(idx); }
+      else { fcReview.add(idx); fcMastered.delete(idx); }
+      saveFc();
+      nextCard();
+    }
+
+    function shuffleCards() {
+      for (let i = fcDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+      }
+      fcPos = 0;
+      renderCard();
+    }
+
+    function resetMastered() {
+      fcMastered.clear();
+      fcReview.clear();
+      saveFc();
+      renderCard();
+    }
+
+    // INICIJALIZACIJA
+    window.addEventListener("DOMContentLoaded", () => {
+      try {
+        renderErrata();
+        renderTmzQuestions();
+        initFilters();
+        selectTab(0);
+        renderTable();
+        renderCard();
+      } catch (err) {
+        console.error("Greška pri inicijalizaciji atlasa:", err);
+      }
+    });
+  </script>
+</body>
+</html>

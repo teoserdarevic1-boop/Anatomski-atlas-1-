@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="hr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mišići leđa (Musculi dorsi) — Interaktivni anatomski vodič</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --amber-bg: #fffbeb;
+      --amber-border: #f59e0b;
+      --sel-stroke: #0f172a;
+      --shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.08);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.14);
+      --amber-bg: rgba(245, 158, 11, 0.11);
+      --amber-border: #f59e0b;
+      --sel-stroke: #f8fafc;
+      --shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 1rem;
+    }
+
+    .surface-2 {
+      background-color: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .latin { font-style: italic; font-weight: 600; }
+
+    .nav-link {
+      padding: 0.38rem 0.68rem;
+      border-radius: 0.5rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .nav-link:hover {
+      color: var(--text);
+      background-color: var(--surface-2);
+    }
+
+    .pill {
+      padding: 0.35rem 0.78rem;
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .pill.active, .pill:hover {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    html[data-theme="dark"] .pill.active,
+    html[data-theme="dark"] .pill:hover {
+      color: #0f172a;
+    }
+
+    .svg-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background-color: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+    }
+
+    /* SVG interaktivnost: BEZ žute boje i glowa! Čisti kontrastni obrub */
+    svg .svg-item {
+      cursor: pointer;
+      transition: opacity 0.2s ease, stroke-width 0.15s ease;
+    }
+    svg.has-selection .svg-item:not(.selected) {
+      opacity: 0.4;
+    }
+    svg .svg-item.selected path,
+    svg .svg-item.selected rect,
+    svg .svg-item.selected circle,
+    svg .svg-item.selected ellipse {
+      stroke: var(--sel-stroke) !important;
+      stroke-width: 3px !important;
+    }
+    .svg-dimmed { opacity: 0.12 !important; }
+    .svg-deep-hidden { display: none !important; }
+
+    /* Active Recall zamućivanje ćelija */
+    .blur-cell {
+      filter: blur(6px);
+      user-select: none;
+      cursor: pointer;
+      background-color: rgba(148, 163, 184, 0.14);
+      border-radius: 4px;
+      padding: 2px 4px;
+      transition: filter 0.16s ease, background-color 0.16s ease;
+    }
+    .blur-cell:hover { filter: blur(3.5px); }
+    .blur-cell.revealed {
+      filter: none;
+      user-select: text;
+      background-color: transparent;
+    }
+
+    /* 3D Flashcards */
+    .perspective-1000 { perspective: 1000px; }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      min-height: 290px;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .flip-inner.is-flipped { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      justify-content: flex-start;
+      overflow-y: auto;
+    }
+
+    table thead th {
+      position: sticky;
+      top: 0;
+      background-color: var(--surface-2);
+      z-index: 5;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- LJEPLJIVA GORNJA NAVIGACIJA -->
+  <header class="sticky top-0 z-50 border-b backdrop-blur-md" style="background-color: color-mix(in srgb, var(--surface) 90%, transparent); border-color: var(--border);">
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3 flex-wrap">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center font-extrabold text-sm text-white shrink-0" style="background:#0f766e;">ML</div>
+        <div>
+          <h1 class="text-sm sm:text-base font-extrabold leading-tight">Mišići leđa (<span class="latin">Musculi dorsi</span>)</h1>
+          <p class="text-[11px] leading-tight" style="color:var(--muted);">Interaktivni anatomski vodič • 31 mišić + <span class="latin">n. accessorius</span></p>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1 overflow-x-auto py-0.5">
+        <a href="#errata" class="nav-link">Errata</a>
+        <a href="#prikazi" class="nav-link">Prikazi</a>
+        <a href="#accessorius" class="nav-link">N. accessorius (XI)</a>
+        <a href="#algoritmi" class="nav-link">Algoritmi</a>
+        <a href="#koncepti" class="nav-link">Koncepti</a>
+        <a href="#tablica" class="nav-link">Tablica</a>
+        <a href="#flashcards" class="nav-link">Flashcards</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="btnResetAll" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border hover:opacity-80 transition" style="border-color:var(--border); background-color:var(--surface-2);">Resetiraj sve</button>
+        <button id="btnTheme" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border hover:opacity-80 transition" style="border-color:var(--border); background-color:var(--surface-2);">Tamni prikaz</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 space-y-8">
+
+    <!-- SEKCIJA 0: ERRATA -->
+    <section id="errata" class="card p-5 border-l-4" style="background-color: var(--amber-bg); border-left-color: var(--amber-border);">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 class="text-lg font-extrabold flex items-center gap-2">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+          Sekcija 0 · Ispravljene greške i tipfeleri iz PDF skripte (Errata)
+        </h2>
+        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-300">Provjereno prema Terminologia Anatomica</span>
+      </div>
+      <ul class="grid md:grid-cols-2 gap-x-6 gap-y-2 text-xs sm:text-sm leading-relaxed">
+        <li>• <strong>Str. 48 (<span class="latin">m. trapezius</span> — polazište):</strong> PDF piše <em>linea nuchalis inferior</em> → anatomski točno <strong><span class="latin">linea nuchalis superior</span></strong> (medijalna 1/3), <span class="latin">protuberantia occipitalis externa</span>, <span class="latin">lig. nuchae</span>.</li>
+        <li>• <strong>Str. 48 (<span class="latin">m. latissimus dorsi</span>):</strong> <em>labium extemum</em> → <strong><span class="latin">labium externum cristae iliacae</span></strong>; odrezano slovo u tablici → <strong><span class="latin">n. thoracodorsalis</span></strong> (<span class="latin">plexus brachialis</span>).</li>
+        <li>• <strong>Str. 49 (<span class="latin">m. serratus posterior superior</span>):</strong> inervacija <strong><span class="latin">nn. intercostales II–V</span></strong> (skripta navodi II–IV).</li>
+        <li>• <strong>Str. 50 &amp; 54 (tipfeleri):</strong> <em>m. errector spinae</em> → <strong><span class="latin">m. erector spinae</span></strong>; <em>criste illiace</em> → <strong><span class="latin">cristae iliacae</span></strong>; <em>ligg. sacroilliaca</em> → <strong><span class="latin">ligg. sacroiliaca</span></strong>; <em>m. illiocostalis</em> → <strong><span class="latin">m. iliocostalis</span></strong>.</li>
+        <li>• <strong>Str. 51 (<span class="latin">m. obliquus capitis inferior</span>):</strong> ne hvata se na lubanju (spaja C2 i C1), primarna funkcija je <strong>ipsilateralna rotacija atlasa (i glave) na aksisu u <span class="latin">art. atlantoaxialis</span></strong>.</li>
+        <li>• <strong>Str. 51 (<span class="latin">m. rectus capitis posterior minor</span>):</strong> vertikalni smjer vlakana → <strong>ekstenzija i fina propriocepcija glave</strong>.</li>
+        <li>• <strong>Str. 53–54 (<span class="latin">mm. multifidi</span>):</strong> u uvodu 2–3 segmenta, u tablici 2–4 intervertebralna spoja; tipfeler „dugog vratnog kralješka“ → <strong>„drugog vratnog kralješka (C2, <span class="latin">axis</span>)“</strong>.</li>
+        <li>• <strong>Str. 55 (<span class="latin">mm. intertransversarii</span>):</strong> tipfeleri <em>intetransversarii / intertrasversarii</em> → <strong><span class="latin">mm. intertransversarii</span></strong>; sinonim <em>colli</em> = <em>cervicis</em>.</li>
+      </ul>
+    </section>
+
+    <!-- SEKCIJA 1: INTERAKTIVNI SLOJEVITI SVG PRIKAZI -->
+    <section id="prikazi" class="card p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold">Sekcija 1 · Interaktivni slojeviti SVG prikazi</h2>
+          <p class="text-xs sm:text-sm" style="color:var(--muted);">Klikni bilo koji mišić ili živčanu strukturu za detalje. Klik na praznu pozadinu SVG-a, ponovni klik na isti mišić ili „Poništi odabir“ vraća puni prikaz.</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5" id="diagTabs">
+          <button class="pill active" data-diag="hypaxial">1. Površinski (Hypaxiales)</button>
+          <button class="pill" data-diag="erector">2. Duboki (Erector spinae — 9)</button>
+          <button class="pill" data-diag="sustavi">3. Spino., Transv. &amp; Segment.</button>
+          <button class="pill" data-diag="suboccipital">4. Subokcipitalni (C0–C2)</button>
+          <button class="pill" data-diag="accessorius_svg">5. N. accessorius &amp; Plexus cerv.</button>
+        </div>
+      </div>
+
+      <!-- Kontrole iznad SVG-ova -->
+      <div class="flex flex-wrap items-center gap-2 surface-2 rounded-xl p-2.5">
+        <span class="text-xs font-bold mr-1" style="color:var(--muted);">Izolacija:</span>
+        <button class="pill active" data-iso="all">Sve</button>
+        <button class="pill" data-iso="povrsinski">Hypaxiales</button>
+        <button class="pill" data-iso="erector">Erector spinae</button>
+        <button class="pill" data-iso="spino">Spinotransversales</button>
+        <button class="pill" data-iso="transverso">Transversospinales</button>
+        <button class="pill" data-iso="subocc">Suboccipitales</button>
+        <button class="pill" data-iso="segm">Segmentalni</button>
+        <div class="ml-auto flex flex-wrap gap-1.5">
+          <button id="btnClearSelection" class="px-3 py-1 rounded-full text-xs font-semibold border hover:opacity-80" style="border-color:var(--border); background-color:var(--surface);">Poništi odabir</button>
+          <button id="btnToggleDeep" class="px-3 py-1 rounded-full text-xs font-semibold border hover:opacity-80" style="border-color:var(--border); background-color:var(--surface);">Sakrij duboki sloj</button>
+          <button id="btnNerveMode" class="px-3 py-1 rounded-full text-xs font-semibold border hover:opacity-80" style="border-color:var(--border); background-color:var(--surface);">Bojaj prema inervaciji</button>
+        </div>
+      </div>
+
+      <!-- Legenda inervacije -->
+      <div id="nerveLegend" class="hidden flex-wrap items-center gap-3 text-xs p-2.5 rounded-xl surface-2">
+        <span class="font-bold">Legenda inervacije:</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:#ef4444;"></span><span class="latin">n. accessorius</span> + C3–C4</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:#f97316;"></span><span class="latin">n. thoracodorsalis</span></span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:#eab308;"></span><span class="latin">n. dorsalis scapulae</span></span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:#8b5cf6;"></span><span class="latin">nn. intercostales</span></span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:#0ea5e9;"></span><span class="latin">rr. posteriores nn. spinalium</span></span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:#10b981;"></span><span class="latin">n. suboccipitalis (C1)</span></span>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-4 items-start">
+        <!-- SVG KONTEJNER -->
+        <div class="lg:col-span-8">
+
+          <!-- TAB 1: POVRŠINSKI (HYPAXIALES) -->
+          <div id="diag-hypaxial" class="svg-scroll p-3">
+            <svg viewBox="0 0 680 490" class="w-full h-auto max-w-[700px] mx-auto block" role="img" aria-label="Površinski mišići leđa">
+              <rect x="331" y="25" width="18" height="435" rx="6" fill="#cbd5e1" opacity="0.55" pointer-events="none" />
+              <text x="340" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#475569" pointer-events="none">Kralježnica (C1–L5 / Sacrum)</text>
+              <text x="155" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b" pointer-events="none">LIJEVO: Površinski sloj</text>
+              <text x="520" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b" pointer-events="none">DESNO: Dublji hypaxiales sloj</text>
+
+              <!-- Kontura lopatice desno -->
+              <path d="M 435 120 L 545 145 L 485 265 Z" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,3" pointer-events="none" />
+              <text x="488" y="205" text-anchor="middle" font-size="9" fill="#64748b" pointer-events="none">Scapula</text>
+
+              <!-- M. trapezius (3 zasebna dijela) -->
+              <g class="svg-item" data-id="trapezius_desc" data-group="povrsinski" data-nerve="accessorius">
+                <path d="M 335 45 L 335 130 L 160 125 L 250 75 L 310 45 Z" fill="#dc2626" fill-opacity="0.82" stroke="#991b1b" stroke-width="1.5" />
+                <line x1="322" y1="68" x2="195" y2="120" stroke="#fef2f2" stroke-dasharray="4,3" stroke-width="1.2" opacity="0.8" pointer-events="none" />
+                <text x="260" y="100" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle" pointer-events="none">Trapezius</text>
+                <text x="260" y="113" font-size="8.5" fill="#fee2e2" text-anchor="middle" pointer-events="none">pars descendens</text>
+              </g>
+              <g class="svg-item" data-id="trapezius_trans" data-group="povrsinski" data-nerve="accessorius">
+                <path d="M 335 130 L 335 190 L 175 170 L 160 125 Z" fill="#b91c1c" fill-opacity="0.85" stroke="#7f1d1d" stroke-width="1.5" />
+                <line x1="320" y1="158" x2="185" y2="148" stroke="#fef2f2" stroke-dasharray="4,3" stroke-width="1.2" opacity="0.8" pointer-events="none" />
+                <text x="255" y="160" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle" pointer-events="none">pars transversa</text>
+              </g>
+              <g class="svg-item" data-id="trapezius_asc" data-group="povrsinski" data-nerve="accessorius">
+                <path d="M 335 190 L 335 305 L 195 182 L 175 170 Z" fill="#ef4444" fill-opacity="0.8" stroke="#991b1b" stroke-width="1.5" />
+                <line x1="322" y1="278" x2="210" y2="186" stroke="#fef2f2" stroke-dasharray="4,3" stroke-width="1.2" opacity="0.8" pointer-events="none" />
+                <text x="280" y="228" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle" pointer-events="none">pars ascendens</text>
+              </g>
+
+              <!-- Fascia thoracolumbalis -->
+              <path d="M 335 305 L 250 385 L 285 450 L 335 450 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2" pointer-events="none" />
+              <text x="302" y="420" font-size="8" font-weight="700" fill="#334155" text-anchor="middle" pointer-events="none">Fascia</text>
+              <text x="302" y="431" font-size="7.5" fill="#334155" text-anchor="middle" pointer-events="none">thoracolumb.</text>
+
+              <!-- M. latissimus dorsi -->
+              <g class="svg-item" data-id="latissimus" data-group="povrsinski" data-nerve="thoracodorsalis">
+                <path d="M 335 235 L 335 305 L 250 385 L 210 420 L 145 310 L 115 205 L 178 195 L 235 255 Z" fill="#f97316" fill-opacity="0.82" stroke="#c2410c" stroke-width="1.5" />
+                <line x1="255" y1="360" x2="142" y2="225" stroke="#fff7ed" stroke-dasharray="5,3" stroke-width="1.4" opacity="0.85" pointer-events="none" />
+                <text x="200" y="305" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle" pointer-events="none">M. latissimus</text>
+                <text x="200" y="318" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle" pointer-events="none">dorsi</text>
+              </g>
+
+              <!-- Dublji hypaxiales (desno) -->
+              <g class="svg-item deep-layer" data-id="levator_scapulae" data-group="povrsinski" data-nerve="dorsalis_scapulae">
+                <path d="M 350 62 L 372 62 L 452 128 L 430 138 Z" fill="#eab308" fill-opacity="0.88" stroke="#a16207" stroke-width="1.5" />
+                <text x="415" y="92" font-size="9" font-weight="700" fill="#1e293b" pointer-events="none">Levator scapulae</text>
+              </g>
+              <g class="svg-item deep-layer" data-id="rhomboideus_minor" data-group="povrsinski" data-nerve="dorsalis_scapulae">
+                <path d="M 348 115 L 432 135 L 444 162 L 348 142 Z" fill="#f59e0b" fill-opacity="0.88" stroke="#b45309" stroke-width="1.5" />
+                <text x="462" y="152" font-size="8.5" font-weight="700" fill="#334155" pointer-events="none">Rhomb. minor</text>
+              </g>
+              <g class="svg-item deep-layer" data-id="rhomboideus_major" data-group="povrsinski" data-nerve="dorsalis_scapulae">
+                <path d="M 348 146 L 446 166 L 480 250 L 348 218 Z" fill="#d97706" fill-opacity="0.86" stroke="#92400e" stroke-width="1.5" />
+                <text x="405" y="198" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle" pointer-events="none">Rhomboideus</text>
+                <text x="405" y="210" font-size="8.5" fill="#fef3c7" text-anchor="middle" pointer-events="none">major</text>
+              </g>
+              <g class="svg-item deep-layer" data-id="serratus_sup" data-group="povrsinski" data-nerve="intercostales">
+                <path d="M 348 118 L 520 175 L 525 198 L 348 168 Z" fill="#8b5cf6" fill-opacity="0.52" stroke="#6d28d9" stroke-width="1.5" stroke-dasharray="3,2" />
+                <text x="530" y="189" font-size="8.5" font-weight="700" fill="#5b21b6" pointer-events="none">Serratus post. sup.</text>
+              </g>
+              <g class="svg-item deep-layer" data-id="serratus_inf" data-group="povrsinski" data-nerve="intercostales">
+                <path d="M 348 308 L 525 270 L 535 322 L 348 368 Z" fill="#7c3aed" fill-opacity="0.78" stroke="#5b21b6" stroke-width="1.5" />
+                <text x="448" y="320" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle" pointer-events="none">Serratus post. inf.</text>
+                <text x="448" y="332" font-size="8" fill="#ede9fe" text-anchor="middle" pointer-events="none">(IX–XII rebro)</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- TAB 2: M. ERECTOR SPINAE (3 stupca / 9 mišića) -->
+          <div id="diag-erector" class="svg-scroll p-3 hidden">
+            <svg viewBox="0 0 680 510" class="w-full h-auto max-w-[700px] mx-auto block" role="img" aria-label="M. erector spinae — 3 stupca i 9 mišića">
+              <rect x="331" y="25" width="18" height="450" rx="6" fill="#cbd5e1" opacity="0.55" pointer-events="none" />
+              <text x="340" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#475569" pointer-events="none">M. erector spinae — 3 stupca (lateralno → medijalno: I · L · S)</text>
+
+              <!-- Glavna tetiva -->
+              <path d="M 140 422 L 331 422 L 331 478 L 210 478 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4" pointer-events="none" />
+              <text x="242" y="454" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155" pointer-events="none">Glavna tetiva (sacrum, crista iliaca, L spinosi)</text>
+
+              <!-- 1. M. iliocostalis -->
+              <g class="svg-item" data-id="iliocostalis_lumb" data-group="erector" data-nerve="post_spinal">
+                <rect x="135" y="292" width="52" height="130" rx="10" fill="#0284c7" fill-opacity="0.85" stroke="#0369a1" stroke-width="1.5" />
+                <text x="161" y="357" font-size="9" font-weight="700" fill="#fff" text-anchor="middle" transform="rotate(-90 161 357)" pointer-events="none">Iliocost. lumb.</text>
+              </g>
+              <g class="svg-item" data-id="iliocostalis_thor" data-group="erector" data-nerve="post_spinal">
+                <rect x="135" y="166" width="52" height="122" rx="10" fill="#0369a1" fill-opacity="0.85" stroke="#075985" stroke-width="1.5" />
+                <text x="161" y="227" font-size="9" font-weight="700" fill="#fff" text-anchor="middle" transform="rotate(-90 161 227)" pointer-events="none">Iliocost. thor.</text>
+              </g>
+              <g class="svg-item" data-id="iliocostalis_colli" data-group="erector" data-nerve="post_spinal">
+                <rect x="142" y="94" width="44" height="68" rx="8" fill="#0ea5e9" fill-opacity="0.88" stroke="#0284c7" stroke-width="1.5" />
+                <text x="164" y="128" font-size="8.5" font-weight="700" fill="#fff" text-anchor="middle" transform="rotate(-90 164 128)" pointer-events="none">Ilioc. colli</text>
+              </g>
+
+              <!-- 2. M. longissimus -->
+              <g class="svg-item" data-id="longissimus_thor" data-group="erector" data-nerve="post_spinal">
+                <rect x="204" y="192" width="56" height="230" rx="10" fill="#0d9488" fill-opacity="0.86" stroke="#0f766e" stroke-width="1.5" />
+                <text x="232" y="307" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle" transform="rotate(-90 232 307)" pointer-events="none">Longissimus thoracis</text>
+              </g>
+              <g class="svg-item" data-id="longissimus_colli" data-group="erector" data-nerve="post_spinal">
+                <rect x="210" y="102" width="46" height="86" rx="8" fill="#14b8a6" fill-opacity="0.86" stroke="#0d9488" stroke-width="1.5" />
+                <text x="233" y="145" font-size="8.5" font-weight="700" fill="#fff" text-anchor="middle" transform="rotate(-90 233 145)" pointer-events="none">Long. colli</text>
+              </g>
+              <g class="svg-item" data-id="longissimus_cap" data-group="erector" data-nerve="post_spinal">
+                <rect x="204" y="42" width="48" height="56" rx="8" fill="#0f766e" fill-opacity="0.92" stroke="#115e59" stroke-width="1.5" />
+                <text x="228" y="68" font-size="8.5" font-weight="700" fill="#fff" text-anchor="middle" pointer-events="none">Long.</text>
+                <text x="228" y="80" font-size="8.5" font-weight="700" fill="#ccfbf1" text-anchor="middle" pointer-events="none">capitis</text>
+              </g>
+
+              <!-- 3. M. spinalis -->
+              <g class="svg-item" data-id="spinalis_thor" data-group="erector" data-nerve="post_spinal">
+                <rect x="278" y="210" width="46" height="190" rx="10" fill="#059669" fill-opacity="0.85" stroke="#047857" stroke-width="1.5" />
+                <text x="301" y="305" font-size="9" font-weight="700" fill="#fff" text-anchor="middle" transform="rotate(-90 301 305)" pointer-events="none">Spinalis thoracis</text>
+              </g>
+              <g class="svg-item" data-id="spinalis_colli" data-group="erector" data-nerve="post_spinal">
+                <rect x="282" y="112" width="40" height="92" rx="8" fill="#10b981" fill-opacity="0.85" stroke="#059669" stroke-width="1.5" />
+                <text x="302" y="158" font-size="8.5" font-weight="700" fill="#fff" text-anchor="middle" transform="rotate(-90 302 158)" pointer-events="none">Spinal. colli</text>
+              </g>
+              <g class="svg-item" data-id="spinalis_cap" data-group="erector" data-nerve="post_spinal">
+                <rect x="280" y="46" width="44" height="60" rx="8" fill="#047857" fill-opacity="0.9" stroke="#064e3b" stroke-width="1.5" />
+                <text x="302" y="72" font-size="8" font-weight="700" fill="#fff" text-anchor="middle" pointer-events="none">Spinal.</text>
+                <text x="302" y="84" font-size="8" font-weight="700" fill="#d1fae5" text-anchor="middle" pointer-events="none">capitis</text>
+              </g>
+
+              <!-- Legenda stupaca s desne strane -->
+              <g font-size="11" fill="#475569" pointer-events="none">
+                <text x="380" y="120" font-weight="700" fill="#0369a1">1. M. iliocostalis (lateralno)</text>
+                <text x="380" y="138" font-size="10">lumborum • thoracis • colli</text>
+                <text x="380" y="190" font-weight="700" fill="#0f766e">2. M. longissimus (sredina)</text>
+                <text x="380" y="208" font-size="10">thoracis • colli • capitis (C4–Th4)</text>
+                <text x="380" y="260" font-weight="700" fill="#047857">3. M. spinalis (medijalno)</text>
+                <text x="380" y="278" font-size="10">thoracis • colli • capitis (s semispinalis)</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- TAB 3: SPINOTRANSVERSALES, TRANSVERSOSPINALES & SEGMENTALNI -->
+          <div id="diag-sustavi" class="svg-scroll p-3 hidden">
+            <svg viewBox="0 0 680 490" class="w-full h-auto max-w-[700px] mx-auto block" role="img" aria-label="Spinotransversales, transversospinales i segmentalni mišići">
+              <rect x="331" y="25" width="18" height="440" rx="6" fill="#cbd5e1" opacity="0.55" pointer-events="none" />
+              <text x="165" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca" pointer-events="none">LIJEVO: Spinotransversales (IPSI)</text>
+              <text x="515" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#6b21a8" pointer-events="none">DESNO: Transversosp. (KONTRA) &amp; Segm.</text>
+
+              <!-- Spinotransversales (lijevo) -->
+              <g class="svg-item" data-id="splenius_cap" data-group="spino" data-nerve="post_spinal">
+                <path d="M 328 135 L 222 50 L 188 70 L 328 182 Z" fill="#6366f1" fill-opacity="0.86" stroke="#4338ca" stroke-width="1.5" />
+                <text x="260" y="106" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle" transform="rotate(38 260 106)" pointer-events="none">Splenius capitis</text>
+              </g>
+              <g class="svg-item" data-id="splenius_colli" data-group="spino" data-nerve="post_spinal">
+                <path d="M 328 188 L 198 106 L 178 130 L 328 236 Z" fill="#4f46e5" fill-opacity="0.84" stroke="#3730a3" stroke-width="1.5" />
+                <text x="252" y="164" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle" transform="rotate(33 252 164)" pointer-events="none">Splenius colli</text>
+              </g>
+
+              <!-- Transversospinales (desno) -->
+              <g class="svg-item deep-layer" data-id="semispinalis_cap" data-group="transverso" data-nerve="post_spinal">
+                <rect x="465" y="48" width="56" height="106" rx="10" fill="#9333ea" fill-opacity="0.86" stroke="#6b21a8" stroke-width="1.5" />
+                <text x="493" y="101" font-size="8.5" font-weight="700" fill="#fff" text-anchor="middle" transform="rotate(-90 493 101)" pointer-events="none">Semisp. capitis</text>
+              </g>
+              <g class="svg-item deep-layer" data-id="semispinalis_colli" data-group="transverso" data-nerve="post_spinal">
+                <path d="M 354 115 L 432 205 L 408 224 L 354 150 Z" fill="#7e22ce" fill-opacity="0.84" stroke="#581c87" stroke-width="1.5" />
+                <text x="404" y="176" font-size="8" font-weight="700" fill="#fff" text-anchor="middle" transform="rotate(49 404 176)" pointer-events="none">Semisp. colli</text>
+              </g>
+              <g class="svg-item deep-layer" data-id="semispinalis_thor" data-group="transverso" data-nerve="post_spinal">
+                <path d="M 354 218 L 452 308 L 428 332 L 354 256 Z" fill="#6b21a8" fill-opacity="0.84" stroke="#581c87" stroke-width="1.5" />
+                <text x="408" y="278" font-size="8.5" font-weight="700" fill="#fff" text-anchor="middle" transform="rotate(43 408 278)" pointer-events="none">Semisp. thoracis</text>
+              </g>
+              <g class="svg-item deep-layer" data-id="multifidi" data-group="transverso" data-nerve="post_spinal">
+                <path d="M 354 328 L 436 402 L 412 426 L 354 368 Z" fill="#a855f7" fill-opacity="0.88" stroke="#6b21a8" stroke-width="1.5" />
+                <text x="444" y="395" font-size="9" font-weight="700" fill="#4c1d95" pointer-events="none">Mm. multifidi (2–4 seg.)</text>
+              </g>
+              <g class="svg-item deep-layer" data-id="rotatores" data-group="transverso" data-nerve="post_spinal">
+                <path d="M 354 405 L 414 452 L 396 472 L 354 438 Z" fill="#c084fc" fill-opacity="0.92" stroke="#7e22ce" stroke-width="1.5" />
+                <text x="424" y="458" font-size="9" font-weight="700" fill="#4c1d95" pointer-events="none">Mm. rotatores (1–2 seg.)</text>
+              </g>
+
+              <!-- Segmentalni -->
+              <g class="svg-item deep-layer" data-id="interspinales" data-group="segm" data-nerve="post_spinal">
+                <rect x="292" y="310" width="32" height="44" rx="5" fill="#64748b" stroke="#334155" stroke-width="1.4" />
+                <text x="282" y="336" text-anchor="end" font-size="9.5" font-weight="700" fill="#334155" pointer-events="none">Mm. interspinales</text>
+              </g>
+              <g class="svg-item deep-layer" data-id="intertransversarii" data-group="segm" data-nerve="post_spinal">
+                <rect x="292" y="380" width="32" height="44" rx="5" fill="#475569" stroke="#1e293b" stroke-width="1.4" />
+                <text x="282" y="406" text-anchor="end" font-size="9.5" font-weight="700" fill="#1e293b" pointer-events="none">Mm. intertransversarii</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- TAB 4: SUBOKCIPITALNI TROKUT (C0–C2) -->
+          <div id="diag-suboccipital" class="svg-scroll p-3 hidden">
+            <svg viewBox="0 0 640 380" class="w-full h-auto max-w-[660px] mx-auto block" role="img" aria-label="Subokcipitalni mišići šije">
+              <path d="M 100 95 Q 320 40 540 95 Q 420 125 320 120 Q 220 125 100 95 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5" pointer-events="none" />
+              <text x="320" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#334155" pointer-events="none">Os occipitale — Linea nuchalis inferior</text>
+
+              <rect x="135" y="185" width="370" height="26" rx="12" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5" pointer-events="none" />
+              <circle cx="320" cy="198" r="8" fill="#64748b" pointer-events="none" />
+              <text x="320" y="226" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155" pointer-events="none">C1 Atlas (tuberculum posterius &amp; proc. transversus)</text>
+
+              <path d="M 275 290 L 365 290 L 345 335 L 295 335 Z" fill="#94a3b8" stroke="#475569" stroke-width="1.5" pointer-events="none" />
+              <text x="320" y="355" text-anchor="middle" font-size="10" font-weight="700" fill="#334155" pointer-events="none">C2 Axis (proc. spinosus)</text>
+
+              <circle cx="215" cy="160" r="10" fill="#ef4444" fill-opacity="0.28" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2" pointer-events="none" />
+              <text x="195" y="164" text-anchor="end" font-size="8.5" font-weight="700" fill="#b91c1c" pointer-events="none">A. vertebralis &amp; n. suboccipitalis</text>
+
+              <g class="svg-item" data-id="rectus_cap_minor" data-group="subocc" data-nerve="suboccipitalis">
+                <path d="M 290 112 L 314 112 L 314 190 L 290 190 Z" fill="#10b981" fill-opacity="0.88" stroke="#047857" stroke-width="1.5" />
+                <text x="302" y="152" font-size="7.5" font-weight="700" fill="#fff" text-anchor="middle" transform="rotate(-90 302 152)" pointer-events="none">Rectus minor</text>
+              </g>
+              <g class="svg-item" data-id="rectus_cap_major" data-group="subocc" data-nerve="suboccipitalis">
+                <path d="M 225 106 L 265 108 L 312 292 L 292 296 Z" fill="#059669" fill-opacity="0.86" stroke="#065f46" stroke-width="1.5" />
+                <text x="268" y="218" font-size="8.5" font-weight="700" fill="#fff" text-anchor="middle" transform="rotate(75 268 218)" pointer-events="none">Rectus cap. post. major</text>
+              </g>
+              <g class="svg-item" data-id="obliquus_cap_sup" data-group="subocc" data-nerve="suboccipitalis">
+                <path d="M 185 106 L 218 106 L 175 190 L 148 188 Z" fill="#34d399" fill-opacity="0.86" stroke="#047857" stroke-width="1.5" />
+                <text x="184" y="152" font-size="8" font-weight="700" fill="#064e3b" text-anchor="middle" transform="rotate(-62 184 152)" pointer-events="none">Obliq. sup.</text>
+              </g>
+              <g class="svg-item" data-id="obliquus_cap_inf" data-group="subocc" data-nerve="suboccipitalis">
+                <path d="M 155 204 L 185 204 L 302 296 L 285 314 Z" fill="#047857" fill-opacity="0.88" stroke="#022c22" stroke-width="1.5" />
+                <text x="225" y="272" font-size="8.5" font-weight="700" fill="#fff" text-anchor="middle" transform="rotate(36 225 272)" pointer-events="none">Obliquus cap. inf.</text>
+              </g>
+
+              <g opacity="0.28" pointer-events="none">
+                <path d="M 326 112 L 350 112 L 350 190 L 326 190 Z" fill="#10b981" />
+                <path d="M 415 106 L 375 108 L 328 292 L 348 296 Z" fill="#059669" />
+                <path d="M 455 106 L 422 106 L 465 190 L 492 188 Z" fill="#34d399" />
+                <path d="M 485 204 L 455 204 L 338 296 L 355 314 Z" fill="#047857" />
+              </g>
+              <text x="485" y="152" font-size="9" font-style="italic" fill="#64748b" pointer-events="none">(Simetrija)</text>
+            </svg>
+          </div>
+
+          <!-- TAB 5: NERVUS ACCESSORIUS (XI) & PLEXUS CERVICALIS (C2–C4) -->
+          <div id="diag-accessorius_svg" class="svg-scroll p-3 hidden">
+            <svg viewBox="0 0 680 440" class="w-full h-auto max-w-[700px] mx-auto block" role="img" aria-label="Nervus accessorius i veza s plexus cervicalis">
+              <!-- Medulla oblongata & Spinal cord -->
+              <rect x="42" y="42" width="110" height="320" rx="22" fill="#e2e8f0" stroke="#64748b" stroke-width="1.8" pointer-events="none" />
+              <text x="97" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155" pointer-events="none">Moždano deblo / C1–C6</text>
+
+              <!-- Foramen magnum & Foramen jugulare -->
+              <ellipse class="svg-item" data-id="acc_fm" data-group="povrsinski" data-nerve="accessorius" cx="215" cy="145" rx="26" ry="14" fill="#cbd5e1" stroke="#475569" stroke-width="1.8" />
+              <text x="215" y="172" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569" pointer-events="none">Foramen magnum</text>
+
+              <ellipse class="svg-item" data-id="acc_fj" data-group="povrsinski" data-nerve="accessorius" cx="275" cy="95" rx="28" ry="16" fill="#94a3b8" stroke="#334155" stroke-width="1.8" />
+              <text x="275" y="72" text-anchor="middle" font-size="8.5" font-weight="700" fill="#334155" pointer-events="none">Foramen jugulare</text>
+
+              <!-- Cranijalni korijen (nucleus ambiguus) -->
+              <g class="svg-item" data-id="acc_cran" data-group="povrsinski" data-nerve="accessorius">
+                <circle cx="97" cy="95" r="16" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5" />
+                <text x="97" y="99" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff" pointer-events="none">N. amb.</text>
+                <path d="M 113 95 L 247 95" stroke="#dc2626" stroke-width="3.5" fill="none" />
+              </g>
+
+              <!-- Veza s n. vagus -->
+              <g class="svg-item" data-id="acc_vagus" data-group="povrsinski" data-nerve="accessorius">
+                <path d="M 296 86 Q 365 60 415 86" stroke="#b91c1c" stroke-width="3" stroke-dasharray="5,3" fill="none" />
+                <rect x="405" y="72" width="110" height="28" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5" />
+                <text x="460" y="90" text-anchor="middle" font-size="8.5" font-weight="700" fill="#7f1d1d" pointer-events="none">N. vagus (X) grane</text>
+              </g>
+
+              <!-- Spinalni korijen (C1–C5/C6) -->
+              <g class="svg-item" data-id="acc_spin" data-group="povrsinski" data-nerve="accessorius">
+                <rect x="75" y="185" width="44" height="125" rx="8" fill="#ef4444" stroke="#991b1b" stroke-width="1.5" />
+                <text x="97" y="247" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(-90 97 247)" pointer-events="none">Spinalni C1–C5(C6)</text>
+                <path d="M 119 235 Q 200 225 215 145 L 265 104" stroke="#ef4444" stroke-width="4" fill="none" />
+              </g>
+
+              <!-- Put kroz vrat: SCM -->
+              <g class="svg-item" data-id="acc_scm" data-group="povrsinski" data-nerve="accessorius">
+                <rect x="330" y="145" width="66" height="125" rx="12" fill="#f97316" fill-opacity="0.88" stroke="#c2410c" stroke-width="1.8" />
+                <text x="363" y="206" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" pointer-events="none">SCM</text>
+                <text x="363" y="220" text-anchor="middle" font-size="7.5" fill="#fff7ed" pointer-events="none">(probija 1/3)</text>
+              </g>
+
+              <!-- Trigonum colli posterius + m. levator scapulae -->
+              <g class="svg-item" data-id="acc_trig" data-group="povrsinski" data-nerve="accessorius">
+                <polygon points="396,170 535,170 535,280 396,280" fill="#fef3c7" fill-opacity="0.45" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4,3" />
+                <text x="466" y="190" text-anchor="middle" font-size="8" font-weight="700" fill="#92400e" pointer-events="none">Trigonum colli posterius</text>
+                <rect x="430" y="212" width="76" height="28" rx="6" fill="#eab308" fill-opacity="0.82" stroke="#a16207" stroke-width="1.4" />
+                <text x="468" y="230" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1e293b" pointer-events="none">M. levator scapulae</text>
+              </g>
+
+              <!-- Glavna grana spinalnog XI -->
+              <path d="M 290 105 L 360 185 L 415 245 L 555 245" stroke="#dc2626" stroke-width="4" fill="none" pointer-events="none" />
+
+              <!-- Anastomoze Plexus cervicalis C2-C4 -->
+              <g class="svg-item" data-id="acc_plexus" data-group="povrsinski" data-nerve="post_spinal">
+                <rect x="200" y="315" width="130" height="44" rx="10" fill="#0ea5e9" stroke="#0369a1" stroke-width="1.5" />
+                <text x="265" y="335" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" pointer-events="none">Plexus cervicalis</text>
+                <text x="265" y="348" text-anchor="middle" font-size="7.5" fill="#e0f2fe" pointer-events="none">C2–C4 (propriocept.)</text>
+                <path d="M 330 330 L 398 250" stroke="#0ea5e9" stroke-width="3" fill="none" />
+                <path d="M 330 342 L 515 256" stroke="#0ea5e9" stroke-width="3" stroke-dasharray="4,2" fill="none" />
+              </g>
+
+              <!-- M. trapezius & subtrapezni pleksus -->
+              <g class="svg-item" data-id="acc_trap" data-group="povrsinski" data-nerve="accessorius">
+                <rect x="545" y="155" width="105" height="175" rx="14" fill="#dc2626" fill-opacity="0.86" stroke="#7f1d1d" stroke-width="1.8" />
+                <text x="598" y="232" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff" pointer-events="none">M. trapezius</text>
+                <text x="598" y="248" text-anchor="middle" font-size="8" fill="#fee2e2" pointer-events="none">sva 3 dijela</text>
+                <text x="598" y="264" text-anchor="middle" font-size="7" fill="#fef08a" pointer-events="none">(subtrapezni pleksus)</text>
+              </g>
+
+              <text x="340" y="410" text-anchor="middle" font-size="9.5" fill="#475569" pointer-events="none">Crveno = čisto motorički n. accessorius (XI) • Plavo = proprioceptivne anastomoze C2–C4 iz plexus cervicalis</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- BOČNI INFO PANEL -->
+        <aside id="infoPanel" class="lg:col-span-4 card p-4 space-y-3 surface-2">
+          <div class="flex items-center justify-between gap-2">
+            <span id="infoGroup" class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-teal-600/15 text-teal-700 dark:text-teal-300">Hypaxiales</span>
+            <span id="infoNerveBadge" class="text-[11px] font-semibold" style="color:var(--muted);">n. accessorius</span>
+          </div>
+          <h3 id="infoName" class="text-lg font-extrabold latin">M. trapezius — pars descendens</h3>
+          <div class="space-y-2.5 text-xs sm:text-sm">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wide" style="color:var(--muted);">Polazište (Origo)</p>
+              <p id="infoOrigo" class="mt-0.5 leading-snug"></p>
+            </div>
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wide" style="color:var(--muted);">Hvatište (Insertio)</p>
+              <p id="infoInsertio" class="mt-0.5 leading-snug"></p>
+            </div>
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wide" style="color:var(--muted);">Funkcija &amp; biomehanika</p>
+              <p id="infoFunc" class="mt-0.5 leading-snug"></p>
+            </div>
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wide" style="color:var(--muted);">Inervacija</p>
+              <p id="infoNerve" class="mt-0.5 leading-snug font-semibold"></p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SEKCIJA 2: NERVUS ACCESSORIUS (XI) -->
+    <section id="accessorius" class="card p-5 sm:p-6 space-y-5 border-t-4 border-t-rose-600">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-rose-600">Sekcija 2 · Topografija, inervacija i embriologija</span>
+        <h2 class="text-xl font-extrabold mt-0.5"><span class="latin">Nervus accessorius</span> (XI) i veza s <span class="latin">plexus cervicalis</span></h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm leading-relaxed">
+        <div class="surface-2 rounded-xl p-4 space-y-2">
+          <h3 class="font-bold text-base">1. Topografija i put kroz lubanju i vrat</h3>
+          <ul class="space-y-1.5" style="color:var(--muted);">
+            <li>• <strong>Kranijalni (bulbarni) korijen:</strong> kaudalni dio <span class="latin">nucleus ambiguus</span> u <span class="latin">medulla oblongata</span>.</li>
+            <li>• <strong>Spinalni korijen:</strong> prednji rogovi (<span class="latin">lamina IX</span>) segmenata <strong>C1–C5(C6)</strong>; ulazi u lubanju kroz <strong><span class="latin">foramen magnum</span></strong>.</li>
+            <li>• Kratko se spajaju i izlaze kroz <strong><span class="latin">foramen jugulare</span></strong> (uz IX, X i <span class="latin">v. jugularis interna</span>), gdje se kranijalni dio odmah priključuje vagusu.</li>
+            <li>• <strong>Put kroz vrat:</strong> spinalni dio probija gornju trećinu <strong>SCM-a</strong>, izlazi na stražnjem rubu, prolazi površno kroz <strong><span class="latin">trigonum colli posterius</span></strong> preko <span class="latin">m. levator scapulae</span> i ulazi s duboke strane u <strong><span class="latin">m. trapezius</span></strong> (sva 3 dijela).</li>
+          </ul>
+        </div>
+
+        <div class="surface-2 rounded-xl p-4 space-y-2 overflow-x-auto">
+          <h3 class="font-bold text-base">2. Podjela inervacije po korijenima</h3>
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b" style="border-color:var(--border);">
+                <th class="p-2 font-bold">Korijen</th>
+                <th class="p-2 font-bold">Što inervira</th>
+                <th class="p-2 font-bold">Vrsta vlakana</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y" style="border-color:var(--border);">
+              <tr>
+                <td class="p-2 font-semibold">Spinalni (pravi XI)</td>
+                <td class="p-2"><span class="latin">m. sternocleidomastoideus</span>, <span class="latin">m. trapezius</span> (sva 3 dijela)</td>
+                <td class="p-2">Čisto motorička (somatska eferentna)</td>
+              </tr>
+              <tr>
+                <td class="p-2 font-semibold">Kranijalni (dio vagusa)</td>
+                <td class="p-2">Meko nepce (osim <span class="latin">m. tensor veli palatini</span>), ždrijelo (osim <span class="latin">m. stylopharyngeus</span>), intrinzični mišići larinksa (osim <span class="latin">m. cricothyroideus</span>)</td>
+                <td class="p-2">Motorička (posebna visceralna eferentna putem n. X)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div class="surface-2 rounded-xl p-4 space-y-2 border-l-4 border-l-sky-500">
+          <h3 class="font-bold">3. Veza s <span class="latin">plexus cervicalis</span> (C2–C4)</h3>
+          <p style="color:var(--muted);">
+            Grane iz C2, C3 i C4 šalju komunikantne grane na dva mjesta: uz <strong>stražnji rub SCM-a</strong> i neposredno prije ulaska u trapezius (tvore <strong>subtrapezni pleksus</strong>). To su pretežno <strong>proprioceptivna (senzorička) vlakna</strong>, dok motorika ostaje ovisna o <span class="latin">n. accessoriusu</span>.
+          </p>
+        </div>
+        <div class="surface-2 rounded-xl p-4 space-y-2 border-l-4 border-l-amber-500">
+          <h3 class="font-bold">4. Klinički testovi i ozljeda</h3>
+          <p style="color:var(--muted);">
+            Testira se <strong>slijeganjem ramenima</strong> (<span class="latin">m. trapezius</span>) i <strong>okretanjem glave protiv otpora</strong> (SCM). Ozljeda u stražnjem trokutu vrata (npr. limfadenektomija / biopsija) uzrokuje slabljenje slijeganja ramena i „krilastu lopaticu“.
+          </p>
+        </div>
+      </div>
+
+      <!-- Kauzalna shema -->
+      <div class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div class="rounded-xl p-4 bg-rose-500/10 border border-rose-500/25">
+          <div class="font-bold uppercase tracking-wide text-rose-700 dark:text-rose-300 mb-1">Embrionalno podrijetlo → Motorička inervacija</div>
+          <p style="color:var(--muted);">Okcipitalni somiti / ždrijelni lukovi → motorički živac prati migraciju mišića na leđa/rame → <strong><span class="latin">n. accessorius</span> (XI)</strong>.</p>
+        </div>
+        <div class="rounded-xl p-4 bg-sky-500/10 border border-sky-500/25">
+          <div class="font-bold uppercase tracking-wide text-sky-700 dark:text-sky-300 mb-1">Konačni položaj (vrat/rame) → Propriocepcija</div>
+          <p style="color:var(--muted);">Odrasli anatomski smještaj na vratu i ramenu → osjetna vlakna ulaze u nadležne segmente → <strong>C3–C4 (<span class="latin">plexus cervicalis</span>)</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKCIJA 3: ALGORITMI SLIČNOSTI -->
+    <section id="algoritmi" class="space-y-4">
+      <div>
+        <h2 class="text-xl font-extrabold">Sekcija 3 · Algoritmi sličnosti &amp; obrasci za pamćenje</h2>
+        <p class="text-xs sm:text-sm" style="color:var(--muted);">6 anatomskih pravila koja zamjenjuju učenje desetaka izoliranih raspona.</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs sm:text-sm">
+        <div class="card p-4 border-t-4 border-t-teal-600">
+          <div class="text-xs font-bold uppercase tracking-wider text-teal-600 mb-1">Algoritam 1 • Pravilo „CAPITIS”</div>
+          <h3 class="font-bold text-base mb-1.5">C4–Th4 zona</h3>
+          <ul class="space-y-1" style="color:var(--muted);">
+            <li>• <span class="latin">longissimus capitis</span>: C4–Th4 → <span class="latin">proc. mastoideus</span></li>
+            <li>• <span class="latin">semispinalis capitis</span>: C4–Th4 → između <span class="latin">linea nuchalis sup. et inf.</span></li>
+            <li>• <span class="latin">splenius capitis</span>: C4–Th3 → <span class="latin">proc. mastoideus</span></li>
+          </ul>
+        </div>
+        <div class="card p-4 border-t-4 border-t-indigo-600">
+          <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1">Algoritam 2 • Pravilo „COLLI / CERVICIS”</div>
+          <h3 class="font-bold text-base mb-1.5">Blok Th1–Th6</h3>
+          <ul class="space-y-1" style="color:var(--muted);">
+            <li>• <span class="latin">longissimus colli</span>: Th1–Th6 → C2–C6</li>
+            <li>• <span class="latin">semispinalis colli</span>: Th1–Th6 → C2–C5</li>
+            <li>• <span class="latin">splenius colli</span>: Th3–Th6 → C1–C3</li>
+            <li>• <span class="latin">spinalis colli</span>: C6–Th2 → C2–C4</li>
+          </ul>
+        </div>
+        <div class="card p-4 border-t-4 border-t-purple-600">
+          <div class="text-xs font-bold uppercase tracking-wider text-purple-600 mb-1">Algoritam 3 • Smjer = Rotacija</div>
+          <h3 class="font-bold text-base mb-1.5">IPSI vs. KONTRA</h3>
+          <ul class="space-y-1" style="color:var(--muted);">
+            <li>• <strong>Spinotransversales</strong> (<span class="latin">splenius</span>) → <strong>ipsilateralno</strong></li>
+            <li>• <strong>Transversospinales</strong> (<span class="latin">semispinalis, multifidi, rotatores</span>) → <strong>kontralateralno</strong></li>
+          </ul>
+        </div>
+        <div class="card p-4 border-t-4 border-t-amber-500">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-600 mb-1">Algoritam 4 • Ljestvica segmenata</div>
+          <h3 class="font-bold text-base mb-1.5">Broj preskočenih kralježaka</h3>
+          <ul class="space-y-1" style="color:var(--muted);">
+            <li>• <span class="latin">rotatores breves</span>: <strong>1</strong> • <span class="latin">longi</span>: <strong>2</strong></li>
+            <li>• <span class="latin">multifidi</span>: <strong>2–4</strong> intervertebralna spoja</li>
+            <li>• <span class="latin">semispinalis</span>: <strong>&gt; 4</strong> segmenta</li>
+          </ul>
+        </div>
+        <div class="card p-4 border-t-4 border-t-rose-500">
+          <div class="text-xs font-bold uppercase tracking-wider text-rose-600 mb-1">Algoritam 5 • Inervacijski ključ</div>
+          <h3 class="font-bold text-base mb-1.5">Podrijetlo = grana živca</h3>
+          <ul class="space-y-1" style="color:var(--muted);">
+            <li>• <strong>Hypaxiales:</strong> prednje grane / <span class="latin">plexus brachialis</span> / <span class="latin">n. accessorius</span></li>
+            <li>• <strong>Epaxiales:</strong> <span class="latin">rr. posteriores</span> (iznimka: prednji/stražnji/lat. <span class="latin">mm. intertransversarii</span> → <span class="latin">rr. anteriores</span>)</li>
+            <li>• <strong>Suboccipitales:</strong> <span class="latin">n. suboccipitalis</span> (C1)</li>
+          </ul>
+        </div>
+        <div class="card p-4 border-t-4 border-t-sky-600">
+          <div class="text-xs font-bold uppercase tracking-wider text-sky-600 mb-1">Algoritam 6 • Lopatica i rebra</div>
+          <h3 class="font-bold text-base mb-1.5">Funkcionalni parovi</h3>
+          <ul class="space-y-1" style="color:var(--muted);">
+            <li>• <span class="latin">n. dorsalis scapulae</span> trojac (<span class="latin">rhomb. major/minor, levator</span>) → unutarnja rotacija</li>
+            <li>• <span class="latin">trapezius + serratus ant.</span> → vanjska rotacija</li>
+            <li>• <span class="latin">serratus post. sup.</span> (udisaj) vs. <span class="latin">inf.</span> (fiksira IX–XII)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKCIJA 4: KONCEPTI, FASCIJA, GLAVNA TETIVA I KLINIKA -->
+    <section id="koncepti" class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm">
+      <div class="card p-5 space-y-2.5">
+        <h3 class="text-base font-extrabold">Sekcija 4.1 · Fascija, glavna tetiva i smjer vlakana</h3>
+        <p style="color:var(--muted);" class="leading-relaxed">
+          <span class="latin">Fascia thoracolumbalis</span> (<strong><span class="latin">lamina posterior</span></strong>) daje polazište za <span class="latin">m. latissimus dorsi</span> i zajedničku tetivu <span class="latin">m. erector spinae</span>. Sva polazišta glavne tetive: stražnja površina križne kosti, <span class="latin">crista iliaca</span>, lumbalni <span class="latin">procc. spinosi</span>, <span class="latin">lamina posterior fasciae thoracolumbalis</span>, <span class="latin">lig. supraspinale</span>, <span class="latin">lig. sacrotuberale</span>, <span class="latin">ligg. sacroiliaca</span>, <span class="latin">m. gluteus maximus</span> i <span class="latin">mm. multifidi</span>.
+        </p>
+        <p style="color:var(--muted);" class="leading-relaxed">
+          <strong>Smjer vlakana (<span class="latin">m. erector spinae</span>):</strong> najvertikalniji su <span class="latin">longissimus thoracis</span> i <span class="latin">spinalis</span>; kranijalno i lateralno idu <span class="latin">longissimus capitis</span> i <span class="latin">iliocostalis lumborum</span>; ostali idu kranijalno i medijalno.
+        </p>
+      </div>
+      <div class="card p-5 space-y-2.5">
+        <h3 class="text-base font-extrabold">Sekcija 4.2 · Kliničke napomene &amp; stabilizatori</h3>
+        <ul class="space-y-1.5 leading-relaxed" style="color:var(--muted);">
+          <li>• <strong>Hod na štakama (<span class="latin">m. latissimus dorsi</span>):</strong> kad je <span class="latin">punctum fixum</span> na nadlaktici, privlači trup i odiže zdjelicu.</li>
+          <li>• <strong>Ozljeda <span class="latin">n. accessorius</span>:</strong> spušteno rame, oslabljeno slijeganje i vanjska rotacija lopatice.</li>
+          <li>• <strong>Proprioceptivna stabilizacija:</strong> <span class="latin">mm. multifidi, rotatores, interspinales, intertransversarii</span>.</li>
+          <li>• <strong>Subokcipitalni trokut:</strong> omeđuju ga <span class="latin">m. rectus capitis posterior major</span>, <span class="latin">m. obliquus capitis superior</span> i <span class="latin">inferior</span>; sadrži <span class="latin">a. vertebralis</span> i <span class="latin">n. suboccipitalis</span> (C1).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SEKCIJA 5: KOMPLETNA INTERAKTIVNA TABLICA (31 STAVKA) -->
+    <section id="tablica" class="card p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold">Sekcija 5 · Kompletna tablica svih mišića leđa (<span id="rowCount">31</span>)</h2>
+          <p class="text-xs sm:text-sm" style="color:var(--muted);">Svih 31 stavka iz PDF skripte. Klikni zamućenu ćeliju za Active Recall provjeru.</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button id="btnShuffle" class="px-3 py-1.5 rounded-lg text-xs font-semibold border hover:opacity-80" style="border-color:var(--border); background-color:var(--surface-2);">Izmiješaj redoslijed</button>
+          <button id="btnRestoreOrder" class="px-3 py-1.5 rounded-lg text-xs font-semibold border hover:opacity-80" style="border-color:var(--border); background-color:var(--surface-2);">Vrati izvorni redoslijed</button>
+          <button id="btnRevealAll" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-white" style="background:#0f766e;">Otkrij sve</button>
+          <button id="btnBlurAll" class="px-3 py-1.5 rounded-lg text-xs font-semibold border hover:opacity-80" style="border-color:var(--border); background-color:var(--surface-2);">Zamuti odabrane</button>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-2.5">
+        <input id="searchInput" type="search" placeholder="Pretraži naziv, polazište, hvatište, funkciju ili živac..." class="px-3 py-2 rounded-lg text-sm border outline-none surface-2" />
+        <select id="groupFilter" class="px-3 py-2 rounded-lg text-sm border outline-none surface-2">
+          <option value="all">Sve skupine (31)</option>
+          <option value="povrsinski">Hypaxiales (9)</option>
+          <option value="subocc">Suboccipitales (4)</option>
+          <option value="erector">M. erector spinae (9)</option>
+          <option value="spino">Spinotransversales (2)</option>
+          <option value="transverso">Transversospinales (5)</option>
+          <option value="segm">Segmentalni (2)</option>
+        </select>
+        <select id="nerveFilter" class="px-3 py-2 rounded-lg text-sm border outline-none surface-2">
+          <option value="all">Sve inervacije</option>
+          <option value="accessorius">n. accessorius + C3–C4</option>
+          <option value="thoracodorsalis">n. thoracodorsalis</option>
+          <option value="dorsalis_scapulae">n. dorsalis scapulae</option>
+          <option value="intercostales">nn. intercostales</option>
+          <option value="post_spinal">rr. posteriores nn. spinalium</option>
+          <option value="suboccipitalis">n. suboccipitalis (C1)</option>
+        </select>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 text-xs p-2.5 rounded-xl surface-2">
+        <span class="font-bold">Selektivni ispitni mod (sakrij stupce):</span>
+        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="col-mask accent-[#0f766e]" value="name" /> Ime mišića (obrnuti recall)</label>
+        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="col-mask accent-[#0f766e]" value="origo" /> Polazište</label>
+        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="col-mask accent-[#0f766e]" value="insertio" /> Hvatište</label>
+        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="col-mask accent-[#0f766e]" value="func" /> Funkcija</label>
+        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="col-mask accent-[#0f766e]" value="nerve" /> Inervacija</label>
+      </div>
+
+      <div class="overflow-x-auto max-h-[580px] rounded-xl border" style="border-color:var(--border);">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b" style="border-color:var(--border);">
+              <th class="p-3 cursor-pointer hover:underline" data-sort="name">Mišić (latinski) ↕</th>
+              <th class="p-3 cursor-pointer hover:underline" data-sort="groupLabel">Skupina ↕</th>
+              <th class="p-3">Polazište (Origo)</th>
+              <th class="p-3">Hvatište (Insertio)</th>
+              <th class="p-3">Kretnja / Funkcija</th>
+              <th class="p-3 cursor-pointer hover:underline" data-sort="nerve">Inervacija ↕</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody" class="divide-y" style="border-color:var(--border);"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SEKCIJA 6: 3D FLASHCARDS -->
+    <section id="flashcards" class="card p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold">Sekcija 6 · 3D Flashcards (kartice za ponavljanje)</h2>
+          <p class="text-xs sm:text-sm" style="color:var(--muted);">Klikni karticu za 3D okretanje. Prati napredak ili filtriraj samo kartice za ponavljanje.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="fcGroup" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border surface-2">
+            <option value="all">Sve skupine</option>
+            <option value="povrsinski">Hypaxiales (9)</option>
+            <option value="subocc">Suboccipitales (4)</option>
+            <option value="erector">M. erector spinae (9)</option>
+            <option value="spino">Spinotransversales (2)</option>
+            <option value="transverso">Transversospinales (5)</option>
+            <option value="segm">Segmentalni (2)</option>
+            <option value="acc">N. accessorius (XI)</option>
+            <option value="review">Samo za ponavljanje</option>
+          </select>
+          <select id="fcMode" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border surface-2">
+            <option value="all">Način: Sve</option>
+            <option value="nerve">Samo inervacija</option>
+            <option value="func">Samo funkcija</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="space-y-1">
+        <div class="flex justify-between text-xs font-semibold" style="color:var(--muted);">
+          <span id="fcCounter">Kartica 1 / 1</span>
+          <span id="fcMasteredText">Naučeno: 0</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full overflow-hidden surface-2">
+          <div id="fcProgress" class="h-full transition-all duration-300" style="width:0%; background:#0f766e;"></div>
+        </div>
+      </div>
+
+      <div class="max-w-xl mx-auto perspective-1000">
+        <div id="fcCard" class="flip-inner">
+          <div class="flip-face">
+            <span id="fcFrontBadge" class="text-[11px] font-bold uppercase tracking-wider text-teal-600 mb-2 text-center">Skupina</span>
+            <h3 id="fcFrontTitle" class="text-2xl font-extrabold latin text-center"></h3>
+            <p class="text-xs text-center mt-4" style="color:var(--muted);">Klikni za okretanje ↻</p>
+          </div>
+          <div id="fcBackContent" class="flip-face flip-back space-y-2 text-sm"></div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-2">
+        <button id="fcPrev" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border surface-2">← Prethodna</button>
+        <button id="fcLater" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-amber-500/50 text-amber-700 dark:text-amber-300 bg-amber-500/10">Ponovi kasnije</button>
+        <button id="fcKnow" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white" style="background:#059669;">Znam ovaj mišić ✓</button>
+        <button id="fcShuffle" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border surface-2">Promiješaj</button>
+        <button id="fcNext" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border surface-2">Sljedeća →</button>
+        <button id="fcReset" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-rose-500/40 text-rose-600 bg-rose-500/10">Resetiraj naučeno</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center text-xs py-6" style="color:var(--muted);">
+    Mišići leđa (<span class="latin">Musculi dorsi</span>) • Interaktivni anatomski vodič.
+  </footer>
+
+  <script>
+    // BAZA SVIH 31 MIŠIĆA LEĐA
+    const muscles = [
+      // Hypaxiales (9)
+      {
+        id: 'trapezius_desc', name: 'M. trapezius — pars descendens', group: 'povrsinski', groupLabel: 'Hypaxiales', nerveKey: 'accessorius',
+        origo: 'Lig. nuchae, protuberantia occipitalis externa, medijalna 1/3 linea nuchalis superior (u skripti tipfeler: inferior).',
+        insertio: 'Lateralna trećina klavikule (clavicula).',
+        func: 'Fixum na ramenu: ekstenzija i ipsilateralna laterofleksija glave/vrata. Fixum na glavi: elevacija ramena (nošenje tereta, forsirani udisaj). Zajedničkom kontrakcijom sva 3 dijela: retrakcija ramena, adukcija i vanjska rotacija lopatice s m. serratus anterior.',
+        nerve: 'N. accessorius (motorna) + plexus cervicalis C3–C4 (proprioceptivna).'
+      },
+      {
+        id: 'trapezius_trans', name: 'M. trapezius — pars transversa', group: 'povrsinski', groupLabel: 'Hypaxiales', nerveKey: 'accessorius',
+        origo: 'Procc. spinosi C7–Th3.',
+        insertio: 'Acromion scapulae.',
+        func: 'Retrakcija ramena. Zajedničkom kontrakcijom sva 3 dijela: retrakcija ramena, adukcija lopatice i vanjska rotacija lopatice s m. serratus anterior.',
+        nerve: 'N. accessorius (motorna) + plexus cervicalis C3–C4 (proprioceptivna).'
+      },
+      {
+        id: 'trapezius_asc', name: 'M. trapezius — pars ascendens', group: 'povrsinski', groupLabel: 'Hypaxiales', nerveKey: 'accessorius',
+        origo: 'Procc. spinosi Th4–Th12.',
+        insertio: 'Spina scapulae.',
+        func: 'Depresija ramena. Zajedničkom kontrakcijom sva 3 dijela: retrakcija ramena, adukcija lopatice i vanjska rotacija lopatice s m. serratus anterior.',
+        nerve: 'N. accessorius (motorna) + plexus cervicalis C3–C4 (proprioceptivna).'
+      },
+      {
+        id: 'latissimus', name: 'M. latissimus dorsi', group: 'povrsinski', groupLabel: 'Hypaxiales', nerveKey: 'thoracodorsalis',
+        origo: 'Fascia thoracolumbalis, procc. spinosi Th7–Th12 i L1–L5, dorzalna površina križne kosti, labium externum cristae iliacae, angulus inferior scapulae, IX–XII rebro.',
+        insertio: 'Crista tuberculi minoris humeri.',
+        func: 'Adukcija, retrofleksija i pronacija nadlaktice. Fixum na nadlaktici: privlači trup i odiže zdjelicu (hod na štakama).',
+        nerve: 'N. thoracodorsalis (plexus brachialis).'
+      },
+      {
+        id: 'rhomboideus_major', name: 'M. rhomboideus major', group: 'povrsinski', groupLabel: 'Hypaxiales', nerveKey: 'dorsalis_scapulae',
+        origo: 'Proc. spinosus Th1–Th4.',
+        insertio: 'Margo medialis scapulae — kaudalni dio.',
+        func: 'Retrakcija ramena, unutarnja rotacija i stabilizacija lopatice uz trup.',
+        nerve: 'N. dorsalis scapulae (plexus brachialis).'
+      },
+      {
+        id: 'rhomboideus_minor', name: 'M. rhomboideus minor', group: 'povrsinski', groupLabel: 'Hypaxiales', nerveKey: 'dorsalis_scapulae',
+        origo: 'Lig. nuchae, proc. spinosus C6–C7.',
+        insertio: 'Margo medialis scapulae — kranijalni dio.',
+        func: 'Retrakcija ramena, unutarnja rotacija i stabilizacija lopatice uz prsni koš.',
+        nerve: 'N. dorsalis scapulae (plexus brachialis).'
+      },
+      {
+        id: 'levator_scapulae', name: 'M. levator scapulae', group: 'povrsinski', groupLabel: 'Hypaxiales', nerveKey: 'dorsalis_scapulae',
+        origo: 'Tubercula posteriora procc. transversi C1–C4.',
+        insertio: 'Angulus superior scapulae.',
+        func: 'Elevacija i unutarnja rotacija lopatice.',
+        nerve: 'N. dorsalis scapulae + rr. anteriores C3–C4 (plexus cervicalis).'
+      },
+      {
+        id: 'serratus_sup', name: 'M. serratus posterior superior', group: 'povrsinski', groupLabel: 'Hypaxiales', nerveKey: 'intercostales',
+        origo: 'Lig. nuchae, proc. spinosus C6–Th2.',
+        insertio: 'II–V rebro.',
+        func: 'Podiže rebra i pomaže pri udisaju (inspiriju).',
+        nerve: 'Nn. intercostales II–V (skripta navodi II–IV).'
+      },
+      {
+        id: 'serratus_inf', name: 'M. serratus posterior inferior', group: 'povrsinski', groupLabel: 'Hypaxiales', nerveKey: 'intercostales',
+        origo: 'Proc. spinosus Th11–L2, lig. supraspinale.',
+        insertio: 'Stražnji dio IX–XII rebra.',
+        func: 'Fiksira IX–XII rebro protiv suženja apertura thoracis inferior (dijafragma).',
+        nerve: 'Nn. intercostales IX–XI + n. subcostalis.'
+      },
+      // Suboccipitales (4)
+      {
+        id: 'rectus_cap_minor', name: 'M. rectus capitis posterior minor', group: 'subocc', groupLabel: 'Suboccipitales', nerveKey: 'suboccipitalis',
+        origo: 'Tuberculum posterius na atlasu (C1).',
+        insertio: 'Linea nuchalis inferior.',
+        func: 'Obostrano: ekstenzija zglobova glave i fina propriocepcija (vertikalni smjer vlakana).',
+        nerve: 'N. suboccipitalis (r. posterior C1).'
+      },
+      {
+        id: 'rectus_cap_major', name: 'M. rectus capitis posterior major', group: 'subocc', groupLabel: 'Suboccipitales', nerveKey: 'suboccipitalis',
+        origo: 'Proc. spinosus C2 (axis).',
+        insertio: 'Linea nuchalis inferior.',
+        func: 'Obostrano: ekstenzija glave. Jednostrano: laterofleksija i ipsilateralna rotacija glave.',
+        nerve: 'N. suboccipitalis (r. posterior C1).'
+      },
+      {
+        id: 'obliquus_cap_sup', name: 'M. obliquus capitis superior', group: 'subocc', groupLabel: 'Suboccipitales', nerveKey: 'suboccipitalis',
+        origo: 'Processus transversus C1 (atlas).',
+        insertio: 'Linea nuchalis inferior.',
+        func: 'Obostrano: ekstenzija glave. Jednostrano: ipsilateralna laterofleksija glave.',
+        nerve: 'N. suboccipitalis (r. posterior C1).'
+      },
+      {
+        id: 'obliquus_cap_inf', name: 'M. obliquus capitis inferior', group: 'subocc', groupLabel: 'Suboccipitales', nerveKey: 'suboccipitalis',
+        origo: 'Proc. spinosus C2 (axis).',
+        insertio: 'Proc. transversus C1 (atlas) — ne hvata se na lubanju.',
+        func: 'Primarno ipsilateralna rotacija atlasa (i glave) na aksisu u art. atlantoaxialis.',
+        nerve: 'N. suboccipitalis (r. posterior C1).'
+      },
+      // Erector spinae (9)
+      {
+        id: 'iliocostalis_lumb', name: 'M. iliocostalis lumborum', group: 'erector', groupLabel: 'Erector spinae', nerveKey: 'post_spinal',
+        origo: 'Glavna tetiva m. erector spinae.',
+        insertio: 'Angulus costae VI–XII rebra.',
+        func: 'Obostrano: ekstenzija trupa. Jednostrano: laterofleksija i ipsilateralna rotacija.',
+        nerve: 'Rr. posteriores nn. spinalium.'
+      },
+      {
+        id: 'iliocostalis_thor', name: 'M. iliocostalis thoracis', group: 'erector', groupLabel: 'Erector spinae', nerveKey: 'post_spinal',
+        origo: 'Medijalna strana angulus costae VII–XII rebra.',
+        insertio: 'Angulus costae I–VI rebra.',
+        func: 'Obostrano: ekstenzija prsne kralježnice. Jednostrano: laterofleksija.',
+        nerve: 'Rr. posteriores nn. spinalium.'
+      },
+      {
+        id: 'iliocostalis_colli', name: 'M. iliocostalis colli', group: 'erector', groupLabel: 'Erector spinae', nerveKey: 'post_spinal',
+        origo: 'Medijalna strana angulus costae III–VII rebra.',
+        insertio: 'Tubercula posteriora procc. transversi C4–C6.',
+        func: 'Obostrano: ekstenzija vrata. Jednostrano: laterofleksija.',
+        nerve: 'Rr. posteriores nn. spinalium.'
+      },
+      {
+        id: 'longissimus_thor', name: 'M. longissimus thoracis', group: 'erector', groupLabel: 'Erector spinae', nerveKey: 'post_spinal',
+        origo: 'Glavna tetiva m. erector spinae.',
+        insertio: 'Tuberculum costae III–XII, proc. transversus Th1–Th12, proc. accessorius L1–L5.',
+        func: 'Obostrano: ekstenzija trupa. Jednostrano: laterofleksija i ipsilateralna rotacija.',
+        nerve: 'Rr. posteriores nn. spinalium.'
+      },
+      {
+        id: 'longissimus_colli', name: 'M. longissimus colli', group: 'erector', groupLabel: 'Erector spinae', nerveKey: 'post_spinal',
+        origo: 'Proc. transversus Th1–Th6.',
+        insertio: 'Tubercula posteriora procc. transversi C2–C6.',
+        func: 'Obostrano: ekstenzija vrata. Jednostrano: laterofleksija i ipsilateralna rotacija.',
+        nerve: 'Rr. posteriores nn. spinalium.'
+      },
+      {
+        id: 'longissimus_cap', name: 'M. longissimus capitis', group: 'erector', groupLabel: 'Erector spinae', nerveKey: 'post_spinal',
+        origo: 'Proc. transversus C4–Th4 (Pravilo „CAPITIS”).',
+        insertio: 'Processus mastoideus.',
+        func: 'Obostrano: ekstenzija glave. Jednostrano: laterofleksija i ipsilateralna rotacija.',
+        nerve: 'Rr. posteriores nn. spinalium.'
+      },
+      {
+        id: 'spinalis_thor', name: 'M. spinalis thoracis', group: 'erector', groupLabel: 'Erector spinae', nerveKey: 'post_spinal',
+        origo: 'Proc. spinosus Th10–L3.',
+        insertio: 'Proc. spinosus Th2–Th8.',
+        func: 'Obostrano: ekstenzija prsne kralježnice.',
+        nerve: 'Rr. posteriores nn. spinalium.'
+      },
+      {
+        id: 'spinalis_colli', name: 'M. spinalis colli', group: 'erector', groupLabel: 'Erector spinae', nerveKey: 'post_spinal',
+        origo: 'Lig. nuchae, proc. spinosus C6–Th2.',
+        insertio: 'Processus spinosus C2–C4.',
+        func: 'Obostrano: ekstenzija vratne kralježnice.',
+        nerve: 'Rr. posteriores nn. spinalium.'
+      },
+      {
+        id: 'spinalis_cap', name: 'M. spinalis capitis', group: 'erector', groupLabel: 'Erector spinae', nerveKey: 'post_spinal',
+        origo: 'Spaja se s m. semispinalis capitis.',
+        insertio: 'Zatiljna kost (zajedno s m. semispinalis capitis).',
+        func: 'Pomaže ekstenziju glave.',
+        nerve: 'Rr. posteriores nn. spinalium.'
+      },
+      // Spinotransversales (2)
+      {
+        id: 'splenius_cap', name: 'M. splenius capitis', group: 'spino', groupLabel: 'Spinotransversales', nerveKey: 'post_spinal',
+        origo: 'Procc. spinosi C4–Th3 i lig. supraspinale.',
+        insertio: 'Proc. mastoideus i lateralna 1/3 linea nuchalis superior.',
+        func: 'Jednostrano: laterofleksija i ipsilateralna rotacija glave i vrata. Obostrano: fleksija glave i vrata prema natrag (ekstenzija).',
+        nerve: 'Rr. posteriores nn. spinalium (C1–C6).'
+      },
+      {
+        id: 'splenius_colli', name: 'M. splenius colli', group: 'spino', groupLabel: 'Spinotransversales', nerveKey: 'post_spinal',
+        origo: 'Procc. spinosi Th3–Th6.',
+        insertio: 'Tubercula posteriora procc. transversi C1–C3.',
+        func: 'Jednostrano: laterofleksija i ipsilateralna rotacija vrata. Obostrano: fleksija vrata prema natrag (ekstenzija).',
+        nerve: 'Rr. posteriores nn. spinalium (C1–C6).'
+      },
+      // Transversospinales (5)
+      {
+        id: 'multifidi', name: 'Mm. multifidi (lumb., thor., colli)', group: 'transverso', groupLabel: 'Transversospinales', nerveKey: 'post_spinal',
+        origo: 'Poprečni nastavak kralješka (od križne kosti do C2, axis).',
+        insertio: 'Spinozni nastavak 2–4 intervertebralna spoja iznad.',
+        func: 'Jednostrano: laterofleksija na svoju i kontralateralna rotacija. Obostrano: uspravljaju trup i stabiliziraju kralježnicu.',
+        nerve: 'Rr. posteriores nn. spinalium.'
+      },
+      {
+        id: 'semispinalis_cap', name: 'M. semispinalis capitis', group: 'transverso', groupLabel: 'Transversospinales', nerveKey: 'post_spinal',
+        origo: 'Proc. transversus C4–Th4 (Pravilo „CAPITIS”).',
+        insertio: 'Između linea nuchalis superior et inferior.',
+        func: 'Fleksija glave prema natrag (ekstenzija) i na svoju stranu (ipsilateralna laterofleksija), a rotira glavu na suprotnu (kontralateralnu) stranu.',
+        nerve: 'Rr. posteriores nn. spinalium odgovarajućih segmenata.'
+      },
+      {
+        id: 'semispinalis_colli', name: 'M. semispinalis colli', group: 'transverso', groupLabel: 'Transversospinales', nerveKey: 'post_spinal',
+        origo: 'Proc. transversus Th1–Th6.',
+        insertio: 'Proc. spinosus C2–C5 (> 4 segmenta).',
+        func: 'Obostrano: uspravlja kralježnicu i održava zavojitost. Jednostrano: ipsilateralna laterofleksija (na svoju stranu) i kontralateralna rotacija.',
+        nerve: 'Rr. posteriores nn. spinalium odgovarajućih segmenata.'
+      },
+      {
+        id: 'semispinalis_thor', name: 'M. semispinalis thoracis', group: 'transverso', groupLabel: 'Transversospinales', nerveKey: 'post_spinal',
+        origo: 'Proc. transversus Th6–Th12.',
+        insertio: 'Proc. spinosus C6–Th4.',
+        func: 'Obostrano: uspravlja kralježnicu i održava zavojitost. Jednostrano: ipsilateralna laterofleksija (na svoju stranu) i kontralateralna rotacija.',
+        nerve: 'Rr. posteriores nn. spinalium odgovarajućih segmenata.'
+      },
+      {
+        id: 'rotatores', name: 'Mm. rotatores (breves & longi)', group: 'transverso', groupLabel: 'Transversospinales', nerveKey: 'post_spinal',
+        origo: 'Procc. mamillares (L) i procc. transversi (Th i C).',
+        insertio: 'Proc. spinosus 1. višeg (breves) ili 2. višeg kralješka (longi).',
+        func: 'Kontralateralna rotacija kralježnice (pomažu m. iliocostalis rotirati rebra); obostrano stabilizacija segmenata.',
+        nerve: 'Rr. posteriores nn. spinalium odgovarajućih segmenata.'
+      },
+      // Segmentalni (2)
+      {
+        id: 'intertransversarii', name: 'Mm. intertransversarii (C & L)', group: 'segm', groupLabel: 'Segmentalni', nerveKey: 'post_spinal',
+        origo: 'Poprečni nastavak kralješka (anteriores/posteriores cervicis; mediales/laterales lumborum).',
+        insertio: 'Poprečni nastavak susjednog kralješka.',
+        func: 'Stabilizacija segmenata i pomoć pri laterofleksiji.',
+        nerve: 'Prednji, stražnji i lateralni: rr. anteriores (C3–L3). Medijalni (L): rr. posteriores (L1–L5).'
+      },
+      {
+        id: 'interspinales', name: 'Mm. interspinales (C, Th, L)', group: 'segm', groupLabel: 'Segmentalni', nerveKey: 'post_spinal',
+        origo: 'Trnasti nastavak kralješka (u prsnom dijelu ponegdje nedostaju).',
+        insertio: 'Trnasti nastavak susjednog kralješka.',
+        func: 'Stabiliziraju kralježnicu i pomažu uspravljanje (ekstenziju).',
+        nerve: 'Rr. posteriores nn. spinalium.'
+      }
+    ];
+
+    // Dodatni podaci za klikabilne čvorove na Tabu 5 (N. accessorius) i Flashcards
+    const accessoriusNodes = {
+      acc_cran: { name: 'Kranijalni (bulbarni) korijen n. XI', groupLabel: 'N. accessorius (XI)', origo: 'Kaudalni dio nucleus ambiguus (medulla oblongata).', insertio: 'Pridružuje se n. vagusu (X) odmah nakon izlaza iz foramen jugulare.', func: 'Motorička inervacija mekog nepca (osim m. tensor veli palatini), ždrijela (osim m. stylopharyngeus) i intrinzičnih mišića larinksa (osim m. cricothyroideus).', nerve: 'Posebna visceralna eferentna vlakna (funkcionalno dio n. X).' },
+      acc_spin: { name: 'Spinalni korijen n. accessorius (pravi n. XI)', groupLabel: 'N. accessorius (XI)', origo: 'Prednji rogovi (lamina IX) segmenata C1–C5(C6).', insertio: 'M. sternocleidomastoideus i m. trapezius (sva 3 dijela).', func: 'Čisto motorička inervacija SCM-a i m. trapeziusa.', nerve: 'Somatska eferentna vlakna (pravi n. XI).' },
+      acc_fm: { name: 'Foramen magnum', groupLabel: 'Topografija n. XI', origo: 'Veliki zatiljni otvor na bazi lubanje.', insertio: 'Ulaz spinalnog korijena n. XI u lubanjsku šupljinu.', func: 'Prolaz spinalnog korijena prema mjestu spajanja s kranijalnim korijenom.', nerve: '—' },
+      acc_fj: { name: 'Foramen jugulare', groupLabel: 'Topografija n. XI', origo: 'Izlazni otvor na bazi lubanje.', insertio: 'Zajednički izlaz za n. IX, n. X, n. XI i v. jugularis interna.', func: 'Odmah ispod otvora kranijalni dio prelazi u vagus, a spinalni nastavlja kroz vrat.', nerve: '—' },
+      acc_vagus: { name: 'Vagalna veza (n. vagus, X)', groupLabel: 'N. accessorius (XI)', origo: 'Kranijalni korijen n. XI.', insertio: 'N. laryngeus recurrens i faringealne grane vagusa.', func: 'Opskrbljuje mišiće nepca, ždrijela i grkljana.', nerve: 'N. vagus (X).' },
+      acc_scm: { name: 'M. sternocleidomastoideus (SCM)', groupLabel: 'N. accessorius (XI)', origo: 'Manubrium sterni i sternalni kraj klavikule.', insertio: 'Proc. mastoideus i linea nuchalis superior.', func: 'Testira se okretanjem glave protiv otpora.', nerve: 'N. accessorius (motorika) + plexus cervicalis C2–C3 (propriocepcija).' },
+      acc_trig: { name: 'Trigonum colli posterius & m. levator scapulae', groupLabel: 'Topografija n. XI', origo: 'Stražnji trokut vrata.', insertio: 'N. XI leži vrlo površno i prelazi preko m. levator scapulae.', func: 'Klinički osjetljivo mjesto pri biopsijama i limfadenektomijama.', nerve: 'Spinalni n. XI + C2–C4 grane.' },
+      acc_plexus: { name: 'Plexus cervicalis (C2–C4 anastomoze)', groupLabel: 'N. accessorius (XI)', origo: 'Prednji ogranci spinalnih živaca C1–C4 (najviše C3–C4).', insertio: 'Stražnji rub SCM-a i subtrapezni pleksus.', func: 'Pretežno proprioceptivna (senzorička) vlakna koja prate konačni anatomski položaj mišića.', nerve: 'C2–C4 (plexus cervicalis).' },
+      acc_trap: { name: 'M. trapezius (subtrapezni pleksus)', groupLabel: 'N. accessorius (XI)', origo: 'Ulaz s duboke (prednje) strane mišića.', insertio: 'Sva tri dijela trapeziusa.', func: 'Testira se slijeganjem ramenima; ozljeda uzrokuje „krilastu lopaticu”.', nerve: 'N. accessorius (motorika) + C3–C4 (propriocepcija).' }
+    };
+
+    const nerveColors = {
+      accessorius: '#ef4444',
+      thoracodorsalis: '#f97316',
+      dorsalis_scapulae: '#eab308',
+      intercostales: '#8b5cf6',
+      post_spinal: '#0ea5e9',
+      suboccipitalis: '#10b981'
+    };
+
+    // TEMA (SVIJETLI / TAMNI)
+    const btnTheme = document.getElementById('btnTheme');
+    btnTheme.addEventListener('click', () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      btnTheme.textContent = isDark ? 'Tamni prikaz' : 'Svijetli prikaz';
+    });
+
+    // TABOVI DIJAGRAMA
+    document.querySelectorAll('#diagTabs .pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#diagTabs .pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.diag;
+        ['hypaxial', 'erector', 'sustavi', 'suboccipital', 'accessorius_svg'].forEach(id => {
+          document.getElementById('diag-' + id).classList.toggle('hidden', id !== target);
+        });
+        clearSvgSelection();
+      });
+    });
+
+    // IZOLACIJA SKUPINA
+    document.querySelectorAll('[data-iso]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-iso]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const iso = btn.dataset.iso;
+        document.querySelectorAll('svg .svg-item').forEach(el => {
+          if (iso === 'all' || el.dataset.group === iso) el.classList.remove('svg-dimmed');
+          else el.classList.add('svg-dimmed');
+        });
+      });
+    });
+
+    // SAKRIJ / PRIKAŽI DUBOKI SLOJ
+    let deepHidden = false;
+    const btnToggleDeep = document.getElementById('btnToggleDeep');
+    btnToggleDeep.addEventListener('click', () => {
+      deepHidden = !deepHidden;
+      document.querySelectorAll('svg .deep-layer').forEach(el => {
+        el.classList.toggle('svg-deep-hidden', deepHidden);
+      });
+      btnToggleDeep.textContent = deepHidden ? 'Prikaži duboki sloj' : 'Sakrij duboki sloj';
+    });
+
+    // BOJANJE PREMA INERVACIJI
+    let nerveMode = false;
+    const btnNerveMode = document.getElementById('btnNerveMode');
+    const nerveLegend = document.getElementById('nerveLegend');
+    btnNerveMode.addEventListener('click', () => {
+      nerveMode = !nerveMode;
+      nerveLegend.classList.toggle('hidden', !nerveMode);
+      nerveLegend.classList.toggle('flex', nerveMode);
+      btnNerveMode.style.backgroundColor = nerveMode ? '#0f766e' : 'var(--surface)';
+      btnNerveMode.style.color = nerveMode ? '#ffffff' : 'inherit';
+      document.querySelectorAll('svg .svg-item').forEach(g => {
+        g.querySelectorAll('path, rect, circle, ellipse').forEach(s => {
+          if (nerveMode) {
+            if (!s.dataset.origFill) s.dataset.origFill = s.getAttribute('fill') || '';
+            if (s.dataset.origFill && s.dataset.origFill !== 'none') {
+              s.setAttribute('fill', nerveColors[g.dataset.nerve] || '#64748b');
+            }
+          } else if (s.dataset.origFill) {
+            s.setAttribute('fill', s.dataset.origFill);
+          }
+        });
+      });
+    });
+
+    // ODABIR NA SVG-U (BEZ ŽUTE BOJE I GLOWA)
+    function clearSvgSelection() {
+      document.querySelectorAll('svg').forEach(svg => svg.classList.remove('has-selection'));
+      document.querySelectorAll('svg .svg-item.selected').forEach(el => el.classList.remove('selected'));
+    }
+
+    function showInfo(m) {
+      if (!m) return;
+      document.getElementById('infoGroup').textContent = m.groupLabel || '';
+      document.getElementById('infoNerveBadge').textContent = (m.nerve || '—').split('(')[0].trim();
+      document.getElementById('infoName').textContent = m.name || '';
+      document.getElementById('infoOrigo').textContent = m.origo || '—';
+      document.getElementById('infoInsertio').textContent = m.insertio || '—';
+      document.getElementById('infoFunc').textContent = m.func || '—';
+      document.getElementById('infoNerve').textContent = m.nerve || '—';
+    }
+
+    document.getElementById('btnClearSelection').addEventListener('click', clearSvgSelection);
+
+    document.querySelectorAll('svg').forEach(svg => {
+      svg.addEventListener('click', (e) => {
+        const item = e.target.closest('.svg-item');
+        if (!item) {
+          clearSvgSelection();
+          return;
+        }
+        const alreadySelected = item.classList.contains('selected');
+        clearSvgSelection();
+        if (!alreadySelected) {
+          item.classList.add('selected');
+          svg.classList.add('has-selection');
+          const id = item.dataset.id;
+          const data = muscles.find(m => m.id === id) || accessoriusNodes[id];
+          if (data) showInfo(data);
+        }
+      });
+    });
+
+    // TABLICA + ACTIVE RECALL
+    let currentList = muscles.slice();
+    let sortKey = null;
+    let sortAsc = true;
+    const maskedCols = new Set();
+
+    function renderTable() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const grp = document.getElementById('groupFilter').value;
+      const nrv = document.getElementById('nerveFilter').value;
+
+      const filtered = currentList.filter(m => {
+        const matchQ = !q || [m.name, m.groupLabel, m.origo, m.insertio, m.func, m.nerve].some(v => v.toLowerCase().includes(q));
+        const matchG = grp === 'all' || m.group === grp;
+        const matchN = nrv === 'all' || m.nerveKey === nrv;
+        return matchQ && matchG && matchN;
+      });
+
+      document.getElementById('rowCount').textContent = filtered.length;
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = filtered.map(m => `
+        <tr class="hover:bg-slate-500/5 transition-colors">
+          <td class="p-3 align-top"><span class="latin ${maskedCols.has('name') ? 'blur-cell' : ''}">${m.name}</span></td>
+          <td class="p-3 align-top"><span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-500/10 whitespace-nowrap">${m.groupLabel}</span></td>
+          <td class="p-3 align-top"><div class="${maskedCols.has('origo') ? 'blur-cell' : ''}">${m.origo}</div></td>
+          <td class="p-3 align-top"><div class="${maskedCols.has('insertio') ? 'blur-cell' : ''}">${m.insertio}</div></td>
+          <td class="p-3 align-top"><div class="${maskedCols.has('func') ? 'blur-cell' : ''}">${m.func}</div></td>
+          <td class="p-3 align-top"><div class="${maskedCols.has('nerve') ? 'blur-cell' : ''}">${m.nerve}</div></td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('.blur-cell').forEach(cell => {
+        cell.addEventListener('click', () => cell.classList.toggle('revealed'));
+      });
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderTable);
+    document.getElementById('groupFilter').addEventListener('change', renderTable);
+    document.getElementById('nerveFilter').addEventListener('change', renderTable);
+    document.querySelectorAll('.col-mask').forEach(cb => {
+      cb.addEventListener('change', () => {
+        if (cb.checked) maskedCols.add(cb.value);
+        else maskedCols.delete(cb.value);
+        renderTable();
+      });
+    });
+    document.getElementById('btnRevealAll').addEventListener('click', () => {
+      document.querySelectorAll('#tableBody .blur-cell').forEach(c => c.classList.add('revealed'));
+    });
+    document.getElementById('btnBlurAll').addEventListener('click', () => {
+      document.querySelectorAll('#tableBody .blur-cell').forEach(c => c.classList.remove('revealed'));
+    });
+    document.getElementById('btnShuffle').addEventListener('click', () => {
+      for (let i = currentList.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [currentList[i], currentList[j]] = [currentList[j], currentList[i]];
+      }
+      renderTable();
+    });
+    document.getElementById('btnRestoreOrder').addEventListener('click', () => {
+      currentList = muscles.slice();
+      renderTable();
+    });
+    document.querySelectorAll('th[data-sort]').forEach(th => {
+      th.addEventListener('click', () => {
+        const key = th.dataset.sort;
+        sortAsc = sortKey === key ? !sortAsc : true;
+        sortKey = key;
+        currentList.sort((a, b) => sortAsc ? a[key].localeCompare(b[key], 'hr') : b[key].localeCompare(a[key], 'hr'));
+        renderTable();
+      });
+    });
+
+    // 3D FLASHCARDS (31 mišić + 2 kartice za n. accessorius)
+    const accFlashcards = [
+      { id: 'fc_acc_1', name: 'N. accessorius (XI) — spinalni vs. kranijalni korijen', group: 'acc', groupLabel: 'N. accessorius (XI)', origo: 'Spinalni: C1–C5(C6) → foramen magnum. Kranijalni: nucleus ambiguus.', insertio: 'Spinalni: SCM i trapezius. Kranijalni: putem n. vagus (nepce, ždrijelo, larinks).', func: 'Slijeganje ramenima (trapezius) i okret glave protiv otpora (SCM).', nerve: 'Spinalni: pravi n. XI (čisto motorički).' },
+      { id: 'fc_acc_2', name: 'Zašto C3–C4 prate trapezius uz n. accessorius?', group: 'acc', groupLabel: 'N. accessorius (XI)', origo: 'Embrionalno podrijetlo (okcipitalni somiti / ždrijelni lukovi) vs. konačni anatomski položaj.', insertio: 'Subtrapezni pleksus i stražnji rub SCM-a.', func: 'N. XI = motorika (prati migraciju); C3–C4 = propriocepcija (odgovara odraslom položaju).', nerve: 'N. accessorius + plexus cervicalis (C2–C4).' }
+    ];
+    const allFcItems = muscles.concat(accFlashcards);
+    let fcDeck = allFcItems.slice();
+    let fcIndex = 0;
+    const mastered = new Set();
+    const reviewLater = new Set();
+    const fcCard = document.getElementById('fcCard');
+
+    function updateFcDeck() {
+      const grp = document.getElementById('fcGroup').value;
+      if (grp === 'all') fcDeck = allFcItems.slice();
+      else if (grp === 'review') fcDeck = allFcItems.filter(m => reviewLater.has(m.id));
+      else fcDeck = allFcItems.filter(m => m.group === grp);
+      fcIndex = 0;
+      renderFc();
+    }
+
+    function renderFc() {
+      fcCard.classList.remove('is-flipped');
+      document.getElementById('fcMasteredText').textContent = `Naučeno: ${mastered.size} / ${allFcItems.length}`;
+      document.getElementById('fcProgress').style.width = `${Math.round((mastered.size / allFcItems.length) * 100)}%`;
+
+      if (!fcDeck.length) {
+        document.getElementById('fcCounter').textContent = '0 / 0';
+        document.getElementById('fcFrontBadge').textContent = 'Prazno';
+        document.getElementById('fcFrontTitle').textContent = 'Nema kartica u ovoj skupini';
+        document.getElementById('fcBackContent').innerHTML = '';
+        return;
+      }
+
+      if (fcIndex >= fcDeck.length) fcIndex = 0;
+      const m = fcDeck[fcIndex];
+      const mode = document.getElementById('fcMode').value;
+      document.getElementById('fcCounter').textContent = `Kartica ${fcIndex + 1} / ${fcDeck.length}`;
+      document.getElementById('fcFrontBadge').textContent = m.groupLabel + (mastered.has(m.id) ? ' • Naučeno ✓' : '');
+      document.getElementById('fcFrontTitle').textContent = m.name;
+
+      const back = document.getElementById('fcBackContent');
+      if (mode === 'nerve') {
+        back.innerHTML = `<p class="text-xs font-bold uppercase text-teal-600">Inervacija</p><p class="text-base font-bold mt-2">${m.nerve}</p>`;
+      } else if (mode === 'func') {
+        back.innerHTML = `<p class="text-xs font-bold uppercase text-teal-600">Funkcija &amp; biomehanika</p><p class="mt-2">${m.func}</p>`;
+      } else {
+        back.innerHTML = `
+          <div><span class="text-[11px] font-bold uppercase text-teal-600">Polazište:</span> ${m.origo}</div>
+          <div><span class="text-[11px] font-bold uppercase text-teal-600">Hvatište:</span> ${m.insertio}</div>
+          <div><span class="text-[11px] font-bold uppercase text-teal-600">Funkcija:</span> ${m.func}</div>
+          <div><span class="text-[11px] font-bold uppercase text-teal-600">Inervacija:</span> <strong>${m.nerve}</strong></div>
+        `;
+      }
+    }
+
+    fcCard.addEventListener('click', () => fcCard.classList.toggle('is-flipped'));
+    document.getElementById('fcGroup').addEventListener('change', updateFcDeck);
+    document.getElementById('fcMode').addEventListener('change', renderFc);
+    document.getElementById('fcNext').addEventListener('click', () => { if (fcDeck.length) { fcIndex = (fcIndex + 1) % fcDeck.length; renderFc(); } });
+    document.getElementById('fcPrev').addEventListener('click', () => { if (fcDeck.length) { fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length; renderFc(); } });
+    document.getElementById('fcKnow').addEventListener('click', () => {
+      if (!fcDeck.length) return;
+      mastered.add(fcDeck[fcIndex].id);
+      reviewLater.delete(fcDeck[fcIndex].id);
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      renderFc();
+    });
+    document.getElementById('fcLater').addEventListener('click', () => {
+      if (!fcDeck.length) return;
+      reviewLater.add(fcDeck[fcIndex].id);
+      mastered.delete(fcDeck[fcIndex].id);
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      renderFc();
+    });
+    document.getElementById('fcShuffle').addEventListener('click', () => {
+      for (let i = fcDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+      }
+      fcIndex = 0;
+      renderFc();
+    });
+    document.getElementById('fcReset').addEventListener('click', () => {
+      mastered.clear();
+      reviewLater.clear();
+      renderFc();
+    });
+
+    // RESETIRAJ SVE
+    document.getElementById('btnResetAll').addEventListener('click', () => {
+      clearSvgSelection();
+      document.querySelector('[data-iso="all"]').click();
+      if (deepHidden) btnToggleDeep.click();
+      if (nerveMode) btnNerveMode.click();
+      document.getElementById('searchInput').value = '';
+      document.getElementById('groupFilter').value = 'all';
+      document.getElementById('nerveFilter').value = 'all';
+      document.querySelectorAll('.col-mask').forEach(cb => cb.checked = false);
+      maskedCols.clear();
+      currentList = muscles.slice();
+      renderTable();
+      mastered.clear();
+      reviewLater.clear();
+      document.getElementById('fcGroup').value = 'all';
+      updateFcDeck();
+      showInfo(muscles[0]);
+    });
+
+    // INICIJALIZACIJA
+    window.addEventListener('DOMContentLoaded', () => {
+      showInfo(muscles[0]);
+      renderTable();
+      renderFc();
+    });
+  </script>
+</body>
+</html>
